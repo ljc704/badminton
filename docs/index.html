@@ -437,7 +437,8 @@
       players: makePlayers(4),
       newPlayerName: "",
       courtFee: 1000,
-      shuttleFee: 180,
+      shuttleCount: 3,
+      shuttlePrice: 60,
       formError: "",
       statusFilter: "all",
       sortBy: "date_desc",
@@ -484,7 +485,7 @@
     function computeSimpleSplit() {
       const n = ui.players.length;
       const courtFee = Math.max(0, Math.round(Number(ui.courtFee) || 0));
-      const shuttleCost = Math.max(0, Math.round(Number(ui.shuttleFee) || 0));
+      const shuttleCost = Math.max(0, Math.round((Number(ui.shuttleCount) || 0) * (Number(ui.shuttlePrice) || 0)));
 
       const courtPayers = ui.players.filter(p => p.paidCourt);
       const shuttlePayers = ui.players.filter(p => p.paidShuttle);
@@ -610,21 +611,38 @@
       }
 
       if (ui.activeSheet.type === "amount") {
-        const { target, draft } = ui.activeSheet;
+        const { target, draft, draftCount } = ui.activeSheet;
         const isCourt = target === "court";
-        const presets = isCourt ? [600, 800, 1000, 1200, 1500, 2000] : [0, 100, 150, 200, 300, 500];
-        const displayVal = Number(draft || 0).toLocaleString();
+        const presets = isCourt ? [600, 800, 1000, 1200, 1500, 2000] : [50, 55, 60, 65, 70, 80];
+        const unitPrice = Number(draft || 0);
+        const totalDisplay = isCourt ? unitPrice : Math.round((draftCount || 0) * unitPrice);
         return `
           <div class="sheet-backdrop" data-close-sheet="true">
             <div class="sheet-panel">
               <div class="sheet-header">
-                <span class="sheet-title">${isCourt ? "輸入場地費 (NT$)" : "輸入球費 (NT$)"}</span>
+                <span class="sheet-title">${isCourt ? "輸入場地費 (NT$)" : "輸入球費（顆數 × 單價）"}</span>
                 <button type="button" class="btn btn-ghost btn-sm" data-close-sheet="true">${ICON.x}</button>
               </div>
-              <div class="keypad-display mono">NT$ ${displayVal}</div>
-              <div class="chip-row" style="margin-bottom:12px;">
+              <div class="keypad-display mono">
+                ${isCourt
+                  ? `NT$ ${totalDisplay.toLocaleString()}`
+                  : `<div style="font-size:0.8rem;color:var(--text-secondary);font-weight:600;margin-bottom:2px;">${draftCount} 顆 × $${unitPrice.toLocaleString()}</div>NT$ ${totalDisplay.toLocaleString()}`
+                }
+              </div>
+              ${!isCourt ? `
+                <div class="form-group" style="margin-bottom:12px;">
+                  <label class="form-label">用了幾顆球</label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-kp-count="-1" ${draftCount <= 0 ? "disabled" : ""}>${ICON.minus}</button>
+                    <span class="stepper-val mono">${draftCount} 顆</span>
+                    <button type="button" class="stepper-btn" data-kp-count="1">${ICON.plus}</button>
+                  </div>
+                </div>
+                <div class="form-label" style="margin-bottom:6px;">每顆單價 (NT$)</div>
+              ` : ""}
+              <div class="chip-row" style="margin-bottom:12px;margin-top:0;">
                 ${presets.map(p => `
-                  <button type="button" class="chip mono ${Number(draft || 0) === p ? "selected" : ""}" data-kp-preset="${p}">$${p}</button>
+                  <button type="button" class="chip mono ${unitPrice === p ? "selected" : ""}" data-kp-preset="${p}">$${p}</button>
                 `).join("")}
               </div>
               <div class="keypad-grid">
@@ -807,7 +825,7 @@
                 <div class="form-group">
                   <label class="form-label">球費 (NT$)</label>
                   <button type="button" id="shuttle-fee-btn" class="picker-btn" data-open-amount="shuttle">
-                    <span class="picker-left"><span class="picker-text mono">NT$ ${Number(ui.shuttleFee || 0).toLocaleString()}</span></span>
+                    <span class="picker-left"><span class="picker-text mono">NT$ ${split.shuttleCost.toLocaleString()}（${ui.shuttleCount}顆）</span></span>
                     ${ICON.chevron}
                   </button>
                 </div>
@@ -1068,8 +1086,16 @@
 
       if (target.dataset.openAmount) {
         const t = target.dataset.openAmount;
-        const cur = t === "court" ? ui.courtFee : ui.shuttleFee;
-        ui.activeSheet = { type: "amount", target: t, draft: cur > 0 ? String(cur) : "" };
+        if (t === "court") {
+          ui.activeSheet = { type: "amount", target: t, draft: ui.courtFee > 0 ? String(ui.courtFee) : "" };
+        } else {
+          ui.activeSheet = { type: "amount", target: t, draft: ui.shuttlePrice > 0 ? String(ui.shuttlePrice) : "", draftCount: ui.shuttleCount };
+        }
+        render();
+        return;
+      }
+      if (target.dataset.kpCount && ui.activeSheet?.type === "amount") {
+        ui.activeSheet.draftCount = Math.max(0, (ui.activeSheet.draftCount || 0) + Number(target.dataset.kpCount));
         render();
         return;
       }
@@ -1094,8 +1120,12 @@
           render();
         } else if (act === "confirm") {
           const val = Math.max(0, Math.round(Number(ui.activeSheet.draft) || 0));
-          if (ui.activeSheet.target === "court") ui.courtFee = val;
-          else ui.shuttleFee = val;
+          if (ui.activeSheet.target === "court") {
+            ui.courtFee = val;
+          } else {
+            ui.shuttlePrice = val;
+            ui.shuttleCount = Math.max(0, ui.activeSheet.draftCount || 0);
+          }
           ui.activeSheet = null;
           render();
         }
