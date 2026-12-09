@@ -365,29 +365,29 @@
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(15, 23, 42, 0.42);
-      backdrop-filter: blur(2px);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding: 18px;
       animation: fadeIn 0.16s ease;
     }
 
     .sheet-panel {
       width: 100%;
-      max-width: 480px;
+      max-width: 400px;
       background: var(--bg-surface);
-      border-radius: 20px 20px 0 0;
-      box-shadow: var(--shadow-sheet);
-      padding: 12px 18px calc(20px + env(safe-area-inset-bottom));
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.24);
+      padding: 18px 18px 20px;
       max-height: 82dvh;
       overflow-y: auto;
-      animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .sheet-handle {
-      width: 38px; height: 4px; border-radius: 99px;
-      background: var(--border-strong); margin: 0 auto 12px;
+      display: none;
     }
 
     .sheet-header {
@@ -1041,10 +1041,14 @@
                   </div>
                   <div class="form-group">
                     <label class="form-label">打球時段</label>
-                    <button type="button" class="picker-btn" data-open-select="lobby-time">
-                      <span class="picker-left">${ICON.clock} <span class="picker-text mono">${esc(ui.lobbyTime)}</span></span>
-                      ${ICON.chevron}
-                    </button>
+                    <input id="lobby-time-input" class="input mono" type="text" placeholder="19:30 - 21:30" value="${esc(ui.lobbyTime)}" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="chip-row" style="margin-top:0;">
+                    ${["09:00 - 11:00", "14:00 - 16:00", "19:00 - 21:00", "19:30 - 21:30", "20:00 - 22:00"].map(ts => `
+                      <button type="button" class="chip mono ${ui.lobbyTime === ts ? "selected" : ""}" data-pick-time="${ts}">${ts}</button>
+                    `).join("")}
                   </div>
                 </div>
                 <div class="form-group">
@@ -1144,7 +1148,7 @@
                     </div>
                     <div class="card-actions">
                       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                        ${(l.status === "open" || hasJoined) ? `
+                        ${(!isHost && (l.status === "open" || hasJoined)) ? `
                           <button type="button" class="btn btn-sm ${hasJoined ? "btn-secondary" : "btn-primary"}" data-join-lobby="${l.id}" ${!hasJoined && isFull ? "disabled" : ""}>
                             ${hasJoined ? `${ICON.x} 取消報名` : isFull ? "名額已滿" : `${ICON.plus} 我要 +1`}
                           </button>
@@ -1427,10 +1431,15 @@
         render();
         return;
       }
+      if (target.dataset.pickTime) {
+        ui.lobbyTime = target.dataset.pickTime;
+        render();
+        return;
+      }
       if (target.dataset.joinLobby) {
         const user = currentUser();
         const l = store.lobbies.find(x => x.id === target.dataset.joinLobby);
-        if (!l || !user) return;
+        if (!l || !user || l.hostUserId === user.id) return;
         const idx = l.signups.findIndex(s => s.userId === user.id);
         if (idx >= 0) l.signups.splice(idx, 1);
         else if (l.status === "open" && l.signups.length < l.maxPlayers) l.signups.push({ userId: user.id, playerName: user.displayName });
@@ -1476,6 +1485,7 @@
       if (t.id === "player-name-input") ui.playerInput = t.value;
       if (t.id === "search-matches-input") { ui.searchQuery = t.value; render(); }
       if (t.id === "lobby-title") ui.lobbyTitle = t.value;
+      if (t.id === "lobby-time-input") ui.lobbyTime = t.value;
       if (t.id === "lobby-venue-input") ui.lobbyVenue = t.value;
       if (t.id === "lobby-fee") ui.lobbyEstFee = Math.max(0, Number(t.value) || 0);
       if (t.id === "lobby-join-self") ui.lobbyJoinSelf = t.checked;
