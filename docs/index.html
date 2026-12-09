@@ -169,7 +169,8 @@
       display: inline-flex; align-items: center; gap: 5px;
       padding: 5px 10px; border-radius: var(--radius-full);
       border: 1px solid var(--border-light); background: var(--bg-subtle);
-      color: var(--text-secondary); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      color: var(--text-secondary); font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .chip.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
     .chip-x { display: inline-flex; opacity: 0.6; }
@@ -177,37 +178,48 @@
     .player-add-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .player-add-row .input { flex: 1; min-width: 0; }
 
+    .roster-box {
+      padding: 10px 12px; border-radius: var(--radius-md);
+      background: var(--bg-subtle); border: 1px solid var(--border-light);
+      margin-bottom: 12px;
+    }
+    .roster-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .roster-title { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+
     .player-check-list { display: flex; flex-direction: column; gap: 8px; }
     .player-check-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 10px; border-radius: var(--radius-md);
       background: var(--bg-subtle); border: 1px solid var(--border-light);
     }
     .player-check-name {
-      flex: 1; min-width: 0; height: 34px; padding: 0 8px;
+      flex: 1; min-width: 60px; height: 34px; padding: 0 8px;
       border: 1px solid transparent; border-radius: 7px;
-      background: transparent; font-size: 0.92rem; font-weight: 600; color: var(--text-primary);
+      background: transparent; font-size: 0.9rem; font-weight: 600; color: var(--text-primary);
     }
     .player-check-name:focus {
       outline: none; background: var(--bg-surface); border-color: var(--accent);
     }
-    .check-pills { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .check-pills { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .check-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      height: 32px; padding: 0 10px; border-radius: var(--radius-full);
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 30px; padding: 0 9px; border-radius: var(--radius-full);
       border: 1px solid var(--border-strong); background: var(--bg-surface);
-      color: var(--text-secondary); font-size: 0.78rem; font-weight: 600;
-      cursor: pointer; white-space: nowrap; transition: all 0.14s ease;
+      color: var(--text-secondary); font-size: 0.75rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.14s ease;
     }
     .check-pill.checked {
       background: var(--accent); border-color: var(--accent); color: #fff;
     }
     .check-box-icon {
-      width: 14px; height: 14px; border-radius: 4px;
-      border: 1.5px solid currentColor; display: grid; place-items: center;
+      width: 13px; height: 13px; border-radius: 4px;
+      border: 1.5px solid currentColor; display: grid; place-items: center; flex-shrink: 0;
     }
     .row-del-btn {
-      width: 28px; height: 28px; border: none; border-radius: 7px;
+      width: 26px; height: 26px; border: none; border-radius: 7px;
       background: transparent; color: var(--text-muted);
       display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
     }
@@ -431,11 +443,9 @@
       activeTab: "split",
       activeSheet: null,
       playDate: formatDate(new Date()),
-      venue: "",
-      courtCount: 1,
-      hours: 2,
       players: makePlayers(4),
       newPlayerName: "",
+      rosterInput: "",
       courtFee: 1000,
       shuttleCount: 3,
       shuttlePrice: 60,
@@ -458,20 +468,24 @@
       return store.users.find(u => u.id === store.currentUserId) || null;
     }
 
-    function getUserVenues(userId) {
-      return (store.savedVenuesByUser && store.savedVenuesByUser[userId]) || [];
-    }
-
-    function rememberVenue(userId, venueName) {
-      const clean = venueName.trim();
-      if (!clean) return;
-      if (!store.savedVenuesByUser) store.savedVenuesByUser = {};
-      const list = store.savedVenuesByUser[userId] || [];
-      store.savedVenuesByUser[userId] = [clean, ...list.filter(v => v !== clean)].slice(0, 8);
-    }
-
     function getUserFriends(userId) {
       return (store.savedFriendsByUser && store.savedFriendsByUser[userId]) || [];
+    }
+
+    function addFriendToList(userId, name) {
+      const clean = name.trim();
+      if (!clean || /^球友\s*\d+$/.test(clean)) return;
+      if (!store.savedFriendsByUser) store.savedFriendsByUser = {};
+      const existing = store.savedFriendsByUser[userId] || [];
+      if (!existing.includes(clean)) {
+        store.savedFriendsByUser[userId] = [clean, ...existing].slice(0, 24);
+      }
+    }
+
+    function removeFriendFromList(userId, name) {
+      if (!store.savedFriendsByUser) return;
+      store.savedFriendsByUser[userId] = (store.savedFriendsByUser[userId] || []).filter(x => x !== name);
+      saveStore();
     }
 
     function rememberFriends(userId, names) {
@@ -479,7 +493,7 @@
       const existing = store.savedFriendsByUser[userId] || [];
       const customNames = names.map(n => n.trim()).filter(n => n && !/^球友\s*\d+$/.test(n));
       const merged = [...customNames, ...existing.filter(x => !customNames.includes(x))];
-      store.savedFriendsByUser[userId] = merged.slice(0, 12);
+      store.savedFriendsByUser[userId] = merged.slice(0, 24);
     }
 
     function computeSimpleSplit() {
@@ -662,6 +676,40 @@
         `;
       }
 
+      if (ui.activeSheet.type === "roster") {
+        const user = currentUser();
+        const savedFriends = getUserFriends(user.id);
+        return `
+          <div class="sheet-backdrop" data-close-sheet="true">
+            <div class="sheet-panel">
+              <div class="sheet-header">
+                <span class="sheet-title">球友清單管理</span>
+                <button type="button" class="btn btn-ghost btn-sm" data-close-sheet="true">${ICON.x}</button>
+              </div>
+              <div class="player-add-row">
+                <input id="roster-add-input" class="input" type="text" placeholder="輸入球友名字加入清單..." value="${esc(ui.rosterInput)}" />
+                <button type="button" id="roster-add-btn" class="btn btn-primary">${ICON.plus} 新增</button>
+              </div>
+              ${savedFriends.length === 0 ? `
+                <div class="empty-state" style="padding:20px 12px;">
+                  <strong>清單目前是空的</strong>
+                  <p>新增常用球友後，記帳時就能一鍵點選加入。</p>
+                </div>
+              ` : `
+                <div class="chip-row" style="margin-top:8px;">
+                  ${savedFriends.map(f => `
+                    <span class="chip">
+                      <span>${esc(f)}</span>
+                      <span class="chip-x" data-del-roster-friend="${esc(f)}" title="從清單移除">${ICON.x}</span>
+                    </span>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
       if (ui.activeSheet.type === "select") {
         const { id, title, options, currentValue } = ui.activeSheet;
         return `
@@ -737,7 +785,6 @@
         return;
       }
 
-      const savedVenues = getUserVenues(user.id);
       const savedFriends = getUserFriends(user.id);
       const myRecords = (store.records || []).filter(r => r.userId === user.id);
 
@@ -757,7 +804,7 @@
         if (ui.statusFilter === "settled" && pending > 0) return false;
         const q = ui.searchQuery.trim().toLowerCase();
         if (!q) return true;
-        return r.venue.toLowerCase().includes(q) || r.playerNames.some(n => n.toLowerCase().includes(q));
+        return r.playDate.includes(q) || r.playerNames.some(n => n.toLowerCase().includes(q));
       }).sort((a, b) => {
         const penA = a.transfers.filter(t => !t.isPaid).reduce((s, t) => s + t.amount, 0);
         const penB = b.transfers.filter(t => !t.isPaid).reduce((s, t) => s + t.amount, 0);
@@ -783,40 +830,6 @@
                 </button>
               </div>
 
-              <div class="form-group">
-                <label class="form-label">場館名稱（記憶常用）</label>
-                <input id="venue-input" class="input" type="text" placeholder="請輸入場館名稱" value="${esc(ui.venue)}" />
-                ${savedVenues.length > 0 ? `
-                  <div class="chip-row">
-                    ${savedVenues.map(v => `
-                      <span class="chip ${ui.venue === v ? "selected" : ""}">
-                        <span data-pick-venue="${esc(v)}">${esc(v)}</span>
-                        <span class="chip-x" data-del-venue="${esc(v)}">${ICON.x}</span>
-                      </span>
-                    `).join("")}
-                  </div>
-                ` : ""}
-              </div>
-
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label">場地數</label>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" data-step-court="-1" ${ui.courtCount <= 1 ? "disabled" : ""}>${ICON.minus}</button>
-                    <span class="stepper-val mono">${ui.courtCount} 面</span>
-                    <button type="button" class="stepper-btn" data-step-court="1">${ICON.plus}</button>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">打球時數（0.5 hr）</label>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" data-step-hours="-0.5" ${ui.hours <= 0.5 ? "disabled" : ""}>${ICON.minus}</button>
-                    <span class="stepper-val mono">${ui.hours} hr</span>
-                    <button type="button" class="stepper-btn" data-step-hours="0.5">${ICON.plus}</button>
-                  </div>
-                </div>
-              </div>
-
               <div class="grid-2">
                 <div class="form-group">
                   <label class="form-label">場地費 (NT$)</label>
@@ -834,20 +847,29 @@
                 </div>
               </div>
 
+              <div class="roster-box">
+                <div class="roster-head">
+                  <span class="roster-title">球友清單（${savedFriends.length} 人）</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-open-roster="true">管理清單</button>
+                </div>
+                ${savedFriends.length === 0 ? `
+                  <div style="font-size:0.78rem;color:var(--text-muted);">點右上角「管理清單」可先建立常用球友，記帳時一鍵帶入。</div>
+                ` : `
+                  <div class="chip-row" style="margin-top:0;">
+                    ${savedFriends.map(f => {
+                      const exists = ui.players.some(p => p.name === f);
+                      return `<button type="button" class="chip ${exists ? "selected" : ""}" data-add-saved-friend="${esc(f)}">${exists ? "已加入 " : "+ "}${esc(f)}</button>`;
+                    }).join("")}
+                  </div>
+                `}
+              </div>
+
               <div class="form-group">
-                <label class="form-label">球友名單（共 ${ui.players.length} 人 · 直接打勾誰出場地／誰出球）</label>
+                <label class="form-label">本次打球名單（共 ${ui.players.length} 人 · 打勾誰出場地／誰出球）</label>
                 <div class="player-add-row">
                   <input id="new-player-input" class="input" type="text" placeholder="輸入球友名字新增..." value="${esc(ui.newPlayerName)}" />
                   <button type="button" id="add-player-btn" class="btn btn-secondary">${ICON.plus} 加人</button>
                 </div>
-                ${savedFriends.length > 0 ? `
-                  <div class="chip-row" style="margin-bottom:8px;">
-                    ${savedFriends.map(f => {
-                      const exists = ui.players.some(p => p.name === f);
-                      return `<button type="button" class="chip ${exists ? "selected" : ""}" data-add-saved-friend="${esc(f)}">${exists ? "已在名單 " : "+ "}${esc(f)}</button>`;
-                    }).join("")}
-                  </div>
-                ` : ""}
                 <div class="player-check-list">
                   ${ui.players.map((p, idx) => `
                     <div class="player-check-row">
@@ -909,7 +931,7 @@
             <div class="toolbar-row">
               <div class="search-box">
                 <span class="search-icon">${ICON.search}</span>
-                <input id="search-input" class="input" type="search" placeholder="搜尋場館或球友..." value="${esc(ui.searchQuery)}" />
+                <input id="search-input" class="input" type="search" placeholder="搜尋日期或球友..." value="${esc(ui.searchQuery)}" />
               </div>
               <div style="width:136px;flex-shrink:0;">
                 <button type="button" class="picker-btn compact" data-open-select="sort-matches">
@@ -935,10 +957,10 @@
                   <article class="item-card">
                     <div class="item-head">
                       <div>
-                        <h3 class="item-title">${esc(r.venue || `${r.playDate} 羽球記帳`)}</h3>
+                        <h3 class="item-title">${esc(r.playDate)} 羽球記帳</h3>
                         <div class="item-meta">
                           <span class="meta-tag">${ICON.calendar} ${esc(r.playDate)}</span>
-                          <span class="meta-tag">${ICON.clock} ${r.courtCount}面 · ${r.hours}hr · ${r.playerNames.length}人</span>
+                          <span class="meta-tag">共 ${r.playerNames.length} 人</span>
                         </div>
                       </div>
                       <div class="fee-col">
@@ -1135,15 +1157,24 @@
         return;
       }
 
-      if (target.dataset.stepCourt) { ui.courtCount = Math.max(1, Math.min(20, ui.courtCount + Number(target.dataset.stepCourt))); render(); return; }
-      if (target.dataset.stepHours) {
-        const next = Math.max(0.5, Math.min(12, ui.hours + Number(target.dataset.stepHours)));
-        ui.hours = Math.round(next * 2) / 2;
+      if (target.dataset.openRoster) {
+        ui.activeSheet = { type: "roster" };
         render();
         return;
       }
-      if (target.dataset.stepShuttle) {
-        ui.shuttleCount = Math.max(0, ui.shuttleCount + Number(target.dataset.stepShuttle));
+      if (target.id === "roster-add-btn") {
+        const user = currentUser();
+        if (user && ui.rosterInput.trim()) {
+          addFriendToList(user.id, ui.rosterInput);
+          ui.rosterInput = "";
+          saveStore();
+          render();
+        }
+        return;
+      }
+      if (target.dataset.delRosterFriend) {
+        const user = currentUser();
+        if (user) removeFriendFromList(user.id, target.dataset.delRosterFriend);
         render();
         return;
       }
@@ -1181,17 +1212,6 @@
         return;
       }
 
-      if (target.dataset.pickVenue) { ui.venue = target.dataset.pickVenue; render(); return; }
-      if (target.dataset.delVenue) {
-        const user = currentUser();
-        if (user) {
-          store.savedVenuesByUser[user.id] = getUserVenues(user.id).filter(v => v !== target.dataset.delVenue);
-          saveStore();
-        }
-        render();
-        return;
-      }
-
       if (target.dataset.statusFilter) { ui.statusFilter = target.dataset.statusFilter; render(); return; }
 
       if (target.dataset.toggleTransfer) {
@@ -1216,7 +1236,7 @@
         const r = store.records.find(x => x.id === target.dataset.copyRecord);
         if (r && navigator.clipboard) {
           const lines = [
-            `[羽球記帳] ${r.venue || r.playDate} (${r.playDate})`,
+            `[羽球記帳] ${r.playDate}`,
             r.courtFee > 0 ? `場地：${r.courtPayer} 先付 $${r.courtFee}` : "",
             r.shuttleCost > 0 ? `出球：${r.shuttlePayer} 出 $${r.shuttleCost}` : "",
             `總花費：$${r.totalCost} / ${r.playerNames.length}人 = 每人 $${r.perPerson}`,
@@ -1233,8 +1253,8 @@
 
     document.addEventListener("input", (e) => {
       const t = e.target;
-      if (t.id === "venue-input") ui.venue = t.value;
       if (t.id === "new-player-input") ui.newPlayerName = t.value;
+      if (t.id === "roster-add-input") ui.rosterInput = t.value;
       if (t.id === "kp-unit-input" && ui.activeSheet?.type === "amount") {
         ui.activeSheet.draft = t.value;
         const isCourt = ui.activeSheet.target === "court";
@@ -1262,6 +1282,16 @@
         e.preventDefault();
         addPlayerByName(ui.newPlayerName);
         render();
+      }
+      if (e.key === "Enter" && e.target.id === "roster-add-input") {
+        e.preventDefault();
+        const user = currentUser();
+        if (user && ui.rosterInput.trim()) {
+          addFriendToList(user.id, ui.rosterInput);
+          ui.rosterInput = "";
+          saveStore();
+          render();
+        }
       }
     });
 
@@ -1297,8 +1327,6 @@
           render();
           return;
         }
-        const cleanVenue = ui.venue.trim();
-        if (cleanVenue) rememberVenue(user.id, cleanVenue);
         const cleanNames = ui.players.map((p, i) => p.name.trim() || `球友 ${i + 1}`);
         rememberFriends(user.id, cleanNames);
 
@@ -1306,9 +1334,6 @@
           id: uid(),
           userId: user.id,
           playDate: ui.playDate,
-          venue: cleanVenue,
-          courtCount: ui.courtCount,
-          hours: ui.hours,
           playerNames: cleanNames,
           courtFee: split.courtFee,
           courtPayer: split.courtPayerNames.join("、") || "無",
