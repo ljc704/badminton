@@ -29,7 +29,6 @@
       --danger-bg: hsl(350, 88%, 95%);
       --danger-text: hsl(346, 76%, 40%);
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 18px;
@@ -49,10 +48,7 @@
 
     button, input { font-family: inherit; }
 
-    .mono {
-      font-family: "JetBrains Mono", monospace;
-      font-variant-numeric: tabular-nums;
-    }
+    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
 
     .phone-shell {
       max-width: 480px;
@@ -66,24 +62,16 @@
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-light);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
 
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
       width: 34px; height: 34px; border-radius: 10px;
-      background: var(--accent); color: #fff;
-      display: grid; place-items: center; flex-shrink: 0;
+      background: var(--accent); color: #fff; display: grid; place-items: center; flex-shrink: 0;
     }
     .brand-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
     .brand-sub { font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: -2px; }
@@ -91,20 +79,12 @@
     .main-scroll { flex: 1; padding: 16px 16px 96px; }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(16px);
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; z-index: 40;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-light);
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
-      gap: 6px;
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); gap: 6px;
     }
 
     .bnav-btn {
@@ -163,13 +143,11 @@
       border: 1px solid var(--border-light); border-radius: var(--radius-sm);
       background: var(--bg-surface); padding: 4px;
     }
-    .stepper.compact { height: 34px; padding: 2px; }
     .stepper-btn {
       width: 32px; height: 32px; border: none; border-radius: 7px;
       background: var(--bg-subtle); color: var(--text-primary);
       display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
     }
-    .stepper.compact .stepper-btn { width: 28px; height: 28px; }
     .stepper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .stepper-val { font-size: 0.88rem; font-weight: 700; white-space: nowrap; }
 
@@ -196,38 +174,20 @@
     .chip.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
     .chip-x { display: inline-flex; opacity: 0.6; }
 
-    /* Player Contribution Cards */
-    .player-card-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-    .player-contrib-card {
+    .payer-block {
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
       padding: 12px;
-    }
-    .player-contrib-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
-    }
-    .player-name-edit {
-      flex: 1; min-width: 0; height: 36px; padding: 0 10px;
-      border: 1px solid var(--border-light); border-radius: 8px;
-      background: var(--bg-surface); font-size: 0.9rem; font-weight: 600;
-    }
-    .net-pill {
-      font-size: 0.76rem; font-weight: 700; padding: 4px 9px; border-radius: var(--radius-full); white-space: nowrap;
-    }
-    .net-pill.receive { background: var(--paid-bg); color: var(--paid-text); }
-    .net-pill.owe { background: var(--unpaid-bg); color: var(--unpaid-text); }
-    .net-pill.even { background: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border-light); }
-
-    .contrib-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .mini-label { font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; display: block; }
-    .mini-input {
-      width: 100%; height: 34px; padding: 0 9px;
-      border: 1px solid var(--border-light); border-radius: 8px;
-      background: var(--bg-surface); font-size: 0.88rem;
+      margin-bottom: 12px;
     }
 
-    /* Split Summary & Transfers */
+    .name-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
     .summary-box {
       margin: 16px 0; padding: 14px; border-radius: var(--radius-md);
       background: var(--bg-subtle); border: 1px solid var(--border-light);
@@ -241,19 +201,12 @@
       background: var(--bg-surface); border: 1px solid var(--border-light);
       font-size: 0.84rem; font-weight: 600;
     }
-    .transfer-btn {
-      width: 100%; cursor: pointer; text-align: left;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
+    .transfer-btn { width: 100%; cursor: pointer; text-align: left; }
     .transfer-btn.paid { background: var(--paid-bg); border-color: hsl(142, 48%, 80%); color: var(--paid-text); }
     .transfer-btn.unpaid { background: var(--unpaid-bg); border-color: hsl(40, 70%, 80%); color: var(--unpaid-text); }
 
-    /* Stats & History */
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .stat-card {
-      background: var(--bg-surface); border: 1px solid var(--border-light);
-      border-radius: var(--radius-md); padding: 12px 14px;
-    }
+    .stat-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px 14px; }
     .stat-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
     .stat-val { font-size: 1.2rem; font-weight: 700; margin-top: 2px; }
     .stat-val.accent { color: var(--accent); }
@@ -274,10 +227,7 @@
     .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     .list-stack { display: flex; flex-direction: column; gap: 12px; }
-    .item-card {
-      background: var(--bg-surface); border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm);
-    }
+    .item-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); }
     .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .item-title { font-size: 1rem; font-weight: 700; }
     .item-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 5px; font-size: 0.78rem; color: var(--text-secondary); }
@@ -354,7 +304,7 @@
   <div id="app" class="phone-shell"></div>
 
   <script>
-    const STORAGE_KEY = "courtsplit_ledger_v4";
+    const STORAGE_KEY = "courtsplit_simple_v5";
 
     const ICON = {
       shuttle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="M9.5 18.5 5 5l4 1.5L12 3l3 3.5L19 5l-4.5 13.5"/><path d="M7.5 11.5h9"/></svg>`,
@@ -406,9 +356,7 @@
         try { return JSON.parse(raw); } catch {}
       }
       const seeded = {
-        users: [
-          { id: "u_demo", username: "demo", displayName: "示範帳號", password: "demo1234" }
-        ],
+        users: [{ id: "u_demo", username: "demo", displayName: "示範帳號", password: "demo1234" }],
         currentUserId: null,
         savedVenuesByUser: {},
         savedFriendsByUser: {},
@@ -424,28 +372,26 @@
 
     let store = loadStore();
 
-    function makeDefaultPlayers(count) {
-      return Array.from({ length: count }, (_, idx) => ({
-        id: uid(),
-        name: `球友 ${idx + 1}`,
-        paidCash: 0,
-        shuttles: 0
-      }));
+    function makeNames(count) {
+      return Array.from({ length: count }, (_, idx) => `球友 ${idx + 1}`);
     }
 
     const ui = {
       authMode: "login",
       authError: "",
-      activeTab: "split", // "split" | "history"
+      activeTab: "split",
       activeSheet: null,
       playDate: formatDate(new Date()),
       venue: "",
-      title: "",
       courtCount: 1,
       hours: 2,
-      shuttlePrice: 60,
       playerCount: 4,
-      players: makeDefaultPlayers(4),
+      playerNames: makeNames(4),
+      courtFee: 1000,
+      courtPayerIdx: 0,
+      shuttleCount: 3,
+      shuttlePrice: 60,
+      shuttlePayerIdx: 1,
       formError: "",
       statusFilter: "all",
       sortBy: "date_desc",
@@ -489,70 +435,54 @@
       store.savedFriendsByUser[userId] = merged.slice(0, 12);
     }
 
-    // Core Settlement Algorithm: handles 出錢 (cash) + 出球 (shuttles * price) + 沒出 (0) -> 平分
-    function computeSettlement(players, shuttlePrice) {
-      const count = players.length;
-      if (count === 0) return { totalCash: 0, totalShuttleCost: 0, totalCost: 0, perPerson: 0, items: [], transfers: [] };
-
-      let totalCash = 0;
-      let totalShuttleCost = 0;
-
-      const items = players.map(p => {
-        const cash = Math.max(0, Math.round(Number(p.paidCash) || 0));
-        const shuttles = Math.max(0, Number(p.shuttles) || 0);
-        const shuttleVal = Math.round(shuttles * shuttlePrice);
-        const contributed = cash + shuttleVal;
-        totalCash += cash;
-        totalShuttleCost += shuttleVal;
-        return { ...p, cash, shuttles, shuttleVal, contributed, net: 0 };
-      });
-
-      const totalCost = totalCash + totalShuttleCost;
-      const perPerson = Math.round(totalCost / count);
-
-      items.forEach(item => {
-        item.net = item.contributed - perPerson;
-      });
-
-      // Greedy debt simplification: debtors pay creditors
-      const creditors = items.filter(i => i.net > 0).map(i => ({ name: i.name, amount: i.net })).sort((a, b) => b.amount - a.amount);
-      const debtors = items.filter(i => i.net < 0).map(i => ({ name: i.name, amount: -i.net })).sort((a, b) => b.amount - a.amount);
-
-      const transfers = [];
-      let ci = 0;
-      let di = 0;
-      while (ci < creditors.length && di < debtors.length) {
-        const c = creditors[ci];
-        const d = debtors[di];
-        const amt = Math.min(c.amount, d.amount);
-        if (amt > 0) {
-          transfers.push({
-            id: uid(),
-            from: d.name,
-            to: c.name,
-            amount: amt,
-            isPaid: false
-          });
-        }
-        c.amount -= amt;
-        d.amount -= amt;
-        if (c.amount <= 1) ci++;
-        if (d.amount <= 1) di++;
-      }
-
-      return { totalCash, totalShuttleCost, totalCost, perPerson, items, transfers };
-    }
-
     function setPlayerCount(newCount) {
       const target = Math.max(2, Math.min(24, newCount));
       ui.playerCount = target;
-      if (ui.players.length < target) {
-        while (ui.players.length < target) {
-          ui.players.push({ id: uid(), name: `球友 ${ui.players.length + 1}`, paidCash: 0, shuttles: 0 });
+      if (ui.playerNames.length < target) {
+        while (ui.playerNames.length < target) {
+          ui.playerNames.push(`球友 ${ui.playerNames.length + 1}`);
         }
-      } else if (ui.players.length > target) {
-        ui.players = ui.players.slice(0, target);
+      } else if (ui.playerNames.length > target) {
+        ui.playerNames = ui.playerNames.slice(0, target);
       }
+      if (ui.courtPayerIdx >= target) ui.courtPayerIdx = 0;
+      if (ui.shuttlePayerIdx >= target) ui.shuttlePayerIdx = Math.min(1, target - 1);
+    }
+
+    // Simple 2-payer settlement: 1 court payer + 1 shuttle payer -> everyone splits evenly
+    function computeSimpleSplit() {
+      const n = ui.playerNames.length;
+      const courtFee = Math.max(0, Math.round(Number(ui.courtFee) || 0));
+      const shuttleCost = Math.max(0, Math.round((Number(ui.shuttleCount) || 0) * (Number(ui.shuttlePrice) || 0)));
+      const totalCost = courtFee + shuttleCost;
+      const perPerson = n > 0 ? Math.round(totalCost / n) : 0;
+
+      const balances = ui.playerNames.map((name, idx) => {
+        let paid = 0;
+        if (idx === ui.courtPayerIdx) paid += courtFee;
+        if (idx === ui.shuttlePayerIdx && shuttleCost > 0) paid += shuttleCost;
+        return { name: name.trim() || `球友 ${idx + 1}`, paid, net: paid - perPerson };
+      });
+
+      const creditors = balances.filter(b => b.net > 0).map(b => ({ ...b })).sort((a, b) => b.net - a.net);
+      const debtors = balances.filter(b => b.net < 0).map(b => ({ name: b.name, owe: -b.net })).sort((a, b) => b.owe - a.owe);
+
+      const transfers = [];
+      let ci = 0, di = 0;
+      while (ci < creditors.length && di < debtors.length) {
+        const c = creditors[ci];
+        const d = debtors[di];
+        const amt = Math.min(c.net, d.owe);
+        if (amt > 0) {
+          transfers.push({ id: uid(), from: d.name, to: c.name, amount: amt, isPaid: false });
+        }
+        c.net -= amt;
+        d.owe -= amt;
+        if (c.net <= 1) ci++;
+        if (d.owe <= 1) di++;
+      }
+
+      return { courtFee, shuttleCost, totalCost, perPerson, transfers };
     }
 
     function renderBottomSheet() {
@@ -582,7 +512,6 @@
         const currentVal = ui.playDate;
         const today = formatDate(new Date());
         const tomorrow = addDays(today, 1);
-
         const firstDay = new Date(year, month, 1);
         const startOffset = firstDay.getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -669,7 +598,7 @@
               <div class="brand-mark">${ICON.shuttle}</div>
               <div>
                 <span class="brand-title">羽球記帳 CourtSplit</span>
-                <span class="brand-sub">手機版分錢與收款帳本</span>
+                <span class="brand-sub">簡單分錢與收款帳本</span>
               </div>
             </div>
           </header>
@@ -677,7 +606,7 @@
             <div class="card">
               <div style="text-align:center;margin-bottom:18px;">
                 <h1 style="font-size:1.3rem;font-weight:700;">${ui.authMode === "login" ? "登入羽球記帳" : "註冊新帳號"}</h1>
-                <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">出錢、出球、沒出都能自動平分結算</p>
+                <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">一個出場地、一個出球，全員自動平分</p>
               </div>
               <div class="segmented">
                 <button type="button" class="segmented-btn ${ui.authMode === "login" ? "active" : ""}" data-auth-mode="login">帳號登入</button>
@@ -719,7 +648,7 @@
       const paidTransfers = myRecords.reduce((s, r) => s + r.transfers.filter(t => t.isPaid).length, 0);
       const collectionRate = totalTransfers > 0 ? Math.round((paidTransfers / totalTransfers) * 100) : 100;
 
-      const settlement = computeSettlement(ui.players, ui.shuttlePrice);
+      const split = computeSimpleSplit();
       const initial = user.displayName.slice(0, 1).toUpperCase();
       const sortLabel = SORT_OPTIONS.find(o => o.value === ui.sortBy)?.label || "排序";
 
@@ -729,7 +658,7 @@
         if (ui.statusFilter === "settled" && pending > 0) return false;
         const q = ui.searchQuery.trim().toLowerCase();
         if (!q) return true;
-        return r.title.toLowerCase().includes(q) || r.venue.toLowerCase().includes(q) || r.players.some(p => p.name.toLowerCase().includes(q));
+        return r.venue.toLowerCase().includes(q) || r.playerNames.some(n => n.toLowerCase().includes(q));
       }).sort((a, b) => {
         const penA = a.transfers.filter(t => !t.isPaid).reduce((s, t) => s + t.amount, 0);
         const penB = b.transfers.filter(t => !t.isPaid).reduce((s, t) => s + t.amount, 0);
@@ -744,7 +673,7 @@
       if (ui.activeTab === "split") {
         mainHtml = `
           <div class="card">
-            <h2 class="section-title">${ICON.calc} 羽球記帳與平分</h2>
+            <h2 class="section-title">${ICON.calc} 羽球記帳</h2>
             ${ui.formError ? `<div class="alert-error">${esc(ui.formError)}</div>` : ""}
             <form id="record-form">
               <div class="grid-2">
@@ -784,19 +713,10 @@
                 </div>
               </div>
 
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label">場館名稱（記憶常用）</label>
-                  <input id="venue-input" class="input" type="text" placeholder="輸入場館名稱" value="${esc(ui.venue)}" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">每顆球單價 (NT$)</label>
-                  <input id="shuttle-price-input" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.shuttlePrice}" />
-                </div>
-              </div>
-
-              ${savedVenues.length > 0 ? `
-                <div class="form-group" style="margin-top:-6px;">
+              <div class="form-group">
+                <label class="form-label">場館名稱（記憶常用）</label>
+                <input id="venue-input" class="input" type="text" placeholder="請輸入場館名稱" value="${esc(ui.venue)}" />
+                ${savedVenues.length > 0 ? `
                   <div class="chip-row">
                     ${savedVenues.map(v => `
                       <span class="chip ${ui.venue === v ? "selected" : ""}">
@@ -805,70 +725,71 @@
                       </span>
                     `).join("")}
                   </div>
-                </div>
-              ` : ""}
+                ` : ""}
+              </div>
 
               <div class="form-group">
-                <label class="form-label">球友出資明細（填入出錢、出球，沒出留 0）</label>
+                <label class="form-label">球友名單（可修改名字）</label>
                 ${savedFriends.length > 0 ? `
                   <div class="chip-row" style="margin-bottom:6px;">
                     ${savedFriends.map(f => `<button type="button" class="chip" data-fill-friend="${esc(f)}">+ ${esc(f)}</button>`).join("")}
                   </div>
                 ` : ""}
-                <div class="player-card-list">
-                  ${settlement.items.map((item, idx) => {
-                    const pillCls = item.net > 0 ? "receive" : item.net < 0 ? "owe" : "even";
-                    const pillText = item.net > 0 ? `應收 +$${item.net}` : item.net < 0 ? `應付 -$${Math.abs(item.net)}` : "已扯平";
-                    return `
-                      <div class="player-contrib-card">
-                        <div class="player-contrib-top">
-                          <input class="player-name-edit" type="text" data-player-name="${idx}" value="${esc(item.name)}" placeholder="球友名稱" />
-                          <span class="net-pill mono ${pillCls}">${pillText}</span>
-                        </div>
-                        <div class="contrib-inputs">
-                          <div>
-                            <span class="mini-label">出錢（場地/現金 NT$）</span>
-                            <input class="mini-input mono" type="number" inputmode="numeric" min="0" data-player-cash="${idx}" value="${item.cash || ""}" placeholder="0" />
-                          </div>
-                          <div>
-                            <span class="mini-label">出球（顆數 · 折 $${item.shuttleVal}）</span>
-                            <div class="stepper compact">
-                              <button type="button" class="stepper-btn" data-step-shuttle="${idx}:-1" ${item.shuttles <= 0 ? "disabled" : ""}>${ICON.minus}</button>
-                              <span class="stepper-val mono">${item.shuttles} 顆</span>
-                              <button type="button" class="stepper-btn" data-step-shuttle="${idx}:1">${ICON.plus}</button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
+                <div class="name-grid">
+                  ${ui.playerNames.map((name, idx) => `
+                    <input class="input" style="height:38px;font-size:0.88rem;" type="text" data-player-name="${idx}" value="${esc(name)}" placeholder="球友 ${idx + 1}" />
+                  `).join("")}
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="form-label">記帳標題 / 備註（選填）</label>
-                <input id="title-input" class="input" type="text" placeholder="例如：週三晚間場地費" value="${esc(ui.title)}" />
+              <div class="payer-block">
+                <div class="form-group" style="margin-bottom:10px;">
+                  <label class="form-label">場地費 (NT$)</label>
+                  <input id="court-fee-input" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.courtFee || ""}" placeholder="0" />
+                </div>
+                <span class="form-label">誰出場地費？</span>
+                <div class="chip-row">
+                  ${ui.playerNames.map((name, idx) => `
+                    <button type="button" class="chip ${ui.courtPayerIdx === idx ? "selected" : ""}" data-court-payer="${idx}">${esc(name.trim() || `球友 ${idx + 1}`)}</button>
+                  `).join("")}
+                </div>
               </div>
 
-              <div class="summary-box">
-                <div class="summary-row">
-                  <span>出錢合計（場地/現金）</span>
-                  <span class="mono" style="font-weight:700;">NT$ ${settlement.totalCash.toLocaleString()}</span>
+              <div class="payer-block">
+                <div class="grid-2" style="margin-bottom:10px;">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">用球數（顆）</label>
+                    <div class="stepper">
+                      <button type="button" class="stepper-btn" data-step-shuttle="-1" ${ui.shuttleCount <= 0 ? "disabled" : ""}>${ICON.minus}</button>
+                      <span class="stepper-val mono">${ui.shuttleCount} 顆</span>
+                      <button type="button" class="stepper-btn" data-step-shuttle="1">${ICON.plus}</button>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">每顆單價 (NT$)</label>
+                    <input id="shuttle-price-input" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.shuttlePrice || ""}" placeholder="60" />
+                  </div>
                 </div>
-                <div class="summary-row">
-                  <span>出球合計（${settlement.items.reduce((s, i) => s + i.shuttles, 0)} 顆 × $${ui.shuttlePrice}）</span>
-                  <span class="mono" style="font-weight:700;">NT$ ${settlement.totalShuttleCost.toLocaleString()}</span>
+                <span class="form-label">誰出羽毛球？（共 $${split.shuttleCost.toLocaleString()}）</span>
+                <div class="chip-row">
+                  ${ui.playerNames.map((name, idx) => `
+                    <button type="button" class="chip ${ui.shuttlePayerIdx === idx ? "selected" : ""}" data-shuttle-payer="${idx}">${esc(name.trim() || `球友 ${idx + 1}`)}</button>
+                  `).join("")}
                 </div>
+              </div>
+
+              <div class="summary-box" id="split-summary-box">
+                <div class="summary-row"><span>場地費（${esc(ui.playerNames[ui.courtPayerIdx] || "球友 1")} 先付）</span><span class="mono" style="font-weight:700;">NT$ ${split.courtFee.toLocaleString()}</span></div>
+                <div class="summary-row"><span>球費（${esc(ui.playerNames[ui.shuttlePayerIdx] || "球友 2")} 出 ${ui.shuttleCount} 顆）</span><span class="mono" style="font-weight:700;">NT$ ${split.shuttleCost.toLocaleString()}</span></div>
                 <div class="summary-row" style="padding-top:6px;border-top:1px solid var(--border-light);font-weight:700;">
-                  <span>總花費 / ${ui.playerCount} 人平分</span>
-                  <span class="mono" style="color:var(--accent);font-size:1.15rem;">每人 NT$ ${settlement.perPerson.toLocaleString()}</span>
+                  <span>總花費 $${split.totalCost.toLocaleString()} / ${ui.playerCount} 人平分</span>
+                  <span class="mono" style="color:var(--accent);font-size:1.15rem;">每人 NT$ ${split.perPerson.toLocaleString()}</span>
                 </div>
-
-                ${settlement.transfers.length > 0 ? `
+                ${split.transfers.length > 0 ? `
                   <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-light);">
-                    <div style="font-size:0.78rem;font-weight:600;color:var(--text-secondary);">平分轉帳建議</div>
+                    <div style="font-size:0.78rem;font-weight:600;color:var(--text-secondary);">平分轉帳清單</div>
                     <div class="transfer-list">
-                      ${settlement.transfers.map(t => `
+                      ${split.transfers.map(t => `
                         <div class="transfer-item">
                           <span>${esc(t.from)} ${ICON.arrowRight} ${esc(t.to)}</span>
                           <span class="mono" style="color:var(--accent-ink);">NT$ ${t.amount.toLocaleString()}</span>
@@ -896,7 +817,7 @@
             <div class="toolbar-row">
               <div class="search-box">
                 <span class="search-icon">${ICON.search}</span>
-                <input id="search-input" class="input" type="search" placeholder="搜尋場館、標題或球友..." value="${esc(ui.searchQuery)}" />
+                <input id="search-input" class="input" type="search" placeholder="搜尋場館或球友..." value="${esc(ui.searchQuery)}" />
               </div>
               <div style="width:136px;flex-shrink:0;">
                 <button type="button" class="picker-btn compact" data-open-select="sort-matches">
@@ -913,7 +834,7 @@
           </div>
 
           ${filteredRecords.length === 0 ? `
-            <div class="empty-state"><strong>尚無記帳紀錄</strong><p>前往「記帳」分頁新增第一筆平分紀錄。</p></div>
+            <div class="empty-state"><strong>尚無記帳紀錄</strong><p>前往「記帳」分頁新增第一筆紀錄。</p></div>
           ` : `
             <div class="list-stack">
               ${filteredRecords.map(r => {
@@ -922,11 +843,10 @@
                   <article class="item-card">
                     <div class="item-head">
                       <div>
-                        <h3 class="item-title">${esc(r.title)}</h3>
+                        <h3 class="item-title">${esc(r.venue || `${r.playDate} 羽球記帳`)}</h3>
                         <div class="item-meta">
                           <span class="meta-tag">${ICON.calendar} ${esc(r.playDate)}</span>
-                          ${r.venue ? `<span class="meta-tag">${ICON.pin} ${esc(r.venue)}</span>` : ""}
-                          <span class="meta-tag">${ICON.clock} ${r.courtCount}面 · ${r.hours}hr · ${r.players.length}人</span>
+                          <span class="meta-tag">${ICON.clock} ${r.courtCount}面 · ${r.hours}hr · ${r.playerNames.length}人</span>
                         </div>
                       </div>
                       <div class="fee-col">
@@ -935,14 +855,9 @@
                       </div>
                     </div>
 
-                    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
-                      ${r.players.map(p => {
-                        const detail = [];
-                        if (p.cash > 0) detail.push(`出錢$${p.cash}`);
-                        if (p.shuttles > 0) detail.push(`出${p.shuttles}球`);
-                        if (detail.length === 0) detail.push("沒出");
-                        return `<span class="chip">${esc(p.name)}（${detail.join("+")}）</span>`;
-                      }).join("")}
+                    <div class="chip-row" style="margin-top:8px;">
+                      <span class="chip">場地：${esc(r.courtPayer)} ($${r.courtFee})</span>
+                      ${r.shuttleCost > 0 ? `<span class="chip">出球：${esc(r.shuttlePayer)} ($${r.shuttleCost})</span>` : ""}
                     </div>
 
                     ${r.transfers.length > 0 ? `
@@ -1004,57 +919,43 @@
       `;
     }
 
+    function updateSummaryOnly() {
+      const s = computeSimpleSplit();
+      const box = document.getElementById("split-summary-box");
+      if (!box) return;
+      box.innerHTML = `
+        <div class="summary-row"><span>場地費（${esc(ui.playerNames[ui.courtPayerIdx] || "球友 1")} 先付）</span><span class="mono" style="font-weight:700;">NT$ ${s.courtFee.toLocaleString()}</span></div>
+        <div class="summary-row"><span>球費（${esc(ui.playerNames[ui.shuttlePayerIdx] || "球友 2")} 出 ${ui.shuttleCount} 顆）</span><span class="mono" style="font-weight:700;">NT$ ${s.shuttleCost.toLocaleString()}</span></div>
+        <div class="summary-row" style="padding-top:6px;border-top:1px solid var(--border-light);font-weight:700;">
+          <span>總花費 $${s.totalCost.toLocaleString()} / ${ui.playerCount} 人平分</span>
+          <span class="mono" style="color:var(--accent);font-size:1.15rem;">每人 NT$ ${s.perPerson.toLocaleString()}</span>
+        </div>
+        ${s.transfers.length > 0 ? `
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-light);">
+            <div style="font-size:0.78rem;font-weight:600;color:var(--text-secondary);">平分轉帳清單</div>
+            <div class="transfer-list">
+              ${s.transfers.map(t => `<div class="transfer-item"><span>${esc(t.from)} ${ICON.arrowRight} ${esc(t.to)}</span><span class="mono" style="color:var(--accent-ink);">NT$ ${t.amount.toLocaleString()}</span></div>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+      `;
+    }
+
     document.addEventListener("click", (e) => {
-      if (e.target.dataset && e.target.dataset.closeSheet) {
-        ui.activeSheet = null;
-        render();
-        return;
-      }
+      if (e.target.dataset && e.target.dataset.closeSheet) { ui.activeSheet = null; render(); return; }
       const closeBtn = e.target.closest("[data-close-sheet]");
-      if (closeBtn && !e.target.closest(".sheet-panel")) {
-        ui.activeSheet = null;
-        render();
-        return;
-      }
-      if (closeBtn && closeBtn.tagName === "BUTTON") {
-        ui.activeSheet = null;
-        render();
-        return;
-      }
+      if (closeBtn && !e.target.closest(".sheet-panel")) { ui.activeSheet = null; render(); return; }
+      if (closeBtn && closeBtn.tagName === "BUTTON") { ui.activeSheet = null; render(); return; }
 
       const target = e.target.closest("button, [data-pick-venue], [data-del-venue]");
       if (!target) return;
 
-      if (target.dataset.authMode) {
-        ui.authMode = target.dataset.authMode;
-        ui.authError = "";
-        render();
-        return;
-      }
-      if (target.id === "demo-login-btn") {
-        store.currentUserId = "u_demo";
-        saveStore();
-        render();
-        return;
-      }
-      if (target.id === "logout-btn") {
-        store.currentUserId = null;
-        ui.activeSheet = null;
-        saveStore();
-        render();
-        return;
-      }
-      if (target.dataset.openUser) {
-        ui.activeSheet = { type: "user" };
-        render();
-        return;
-      }
-      if (target.dataset.tab) {
-        ui.activeTab = target.dataset.tab;
-        window.scrollTo({ top: 0 });
-        render();
-        return;
-      }
+      if (target.dataset.authMode) { ui.authMode = target.dataset.authMode; ui.authError = ""; render(); return; }
+      if (target.id === "demo-login-btn") { store.currentUserId = "u_demo"; saveStore(); render(); return; }
+      if (target.id === "logout-btn") { store.currentUserId = null; ui.activeSheet = null; saveStore(); render(); return; }
+      if (target.dataset.openUser) { ui.activeSheet = { type: "user" }; render(); return; }
+      if (target.dataset.tab) { ui.activeTab = target.dataset.tab; window.scrollTo({ top: 0 }); render(); return; }
+
       if (target.dataset.openDate) {
         const [y, m] = ui.playDate.split("-").map(Number);
         ui.activeSheet = { type: "date", year: y, month: m - 1 };
@@ -1086,16 +987,8 @@
         return;
       }
 
-      if (target.dataset.stepPlayers) {
-        setPlayerCount(ui.playerCount + Number(target.dataset.stepPlayers));
-        render();
-        return;
-      }
-      if (target.dataset.stepCourt) {
-        ui.courtCount = Math.max(1, Math.min(20, ui.courtCount + Number(target.dataset.stepCourt)));
-        render();
-        return;
-      }
+      if (target.dataset.stepPlayers) { setPlayerCount(ui.playerCount + Number(target.dataset.stepPlayers)); render(); return; }
+      if (target.dataset.stepCourt) { ui.courtCount = Math.max(1, Math.min(20, ui.courtCount + Number(target.dataset.stepCourt))); render(); return; }
       if (target.dataset.stepHours) {
         const next = Math.max(0.5, Math.min(12, ui.hours + Number(target.dataset.stepHours)));
         ui.hours = Math.round(next * 2) / 2;
@@ -1103,20 +996,15 @@
         return;
       }
       if (target.dataset.stepShuttle) {
-        const [idxStr, deltaStr] = target.dataset.stepShuttle.split(":");
-        const p = ui.players[Number(idxStr)];
-        if (p) {
-          p.shuttles = Math.max(0, (p.shuttles || 0) + Number(deltaStr));
-          render();
-        }
-        return;
-      }
-
-      if (target.dataset.pickVenue) {
-        ui.venue = target.dataset.pickVenue;
+        ui.shuttleCount = Math.max(0, ui.shuttleCount + Number(target.dataset.stepShuttle));
         render();
         return;
       }
+
+      if (target.dataset.courtPayer !== undefined) { ui.courtPayerIdx = Number(target.dataset.courtPayer); render(); return; }
+      if (target.dataset.shuttlePayer !== undefined) { ui.shuttlePayerIdx = Number(target.dataset.shuttlePayer); render(); return; }
+
+      if (target.dataset.pickVenue) { ui.venue = target.dataset.pickVenue; render(); return; }
       if (target.dataset.delVenue) {
         const user = currentUser();
         if (user) {
@@ -1127,12 +1015,11 @@
         return;
       }
 
-      // Quick fill a remembered friend name into first default "球友 X" slot
       if (target.dataset.fillFriend) {
         const fname = target.dataset.fillFriend;
-        if (!ui.players.some(p => p.name === fname)) {
-          const slot = ui.players.find(p => /^球友\s*\d+$/.test(p.name));
-          if (slot) slot.name = fname;
+        if (!ui.playerNames.includes(fname)) {
+          const idx = ui.playerNames.findIndex(n => /^球友\s*\d+$/.test(n));
+          if (idx >= 0) ui.playerNames[idx] = fname;
         }
         render();
         return;
@@ -1162,12 +1049,13 @@
         const r = store.records.find(x => x.id === target.dataset.copyRecord);
         if (r && navigator.clipboard) {
           const lines = [
-            `[羽球記帳] ${r.title} (${r.playDate})`,
-            r.venue ? `場館：${r.venue}（${r.courtCount}面 / ${r.hours}小時）` : `規格：${r.courtCount}面 / ${r.hours}小時`,
-            `總花費：$${r.totalCost} / ${r.players.length}人 = 每人 $${r.perPerson}`,
+            `[羽球記帳] ${r.venue || r.playDate} (${r.playDate})`,
+            `場地：${r.courtPayer} 先付 $${r.courtFee}`,
+            r.shuttleCost > 0 ? `出球：${r.shuttlePayer} 出 $${r.shuttleCost}` : "",
+            `總花費：$${r.totalCost} / ${r.playerNames.length}人 = 每人 $${r.perPerson}`,
             "",
             ...r.transfers.map(t => `- ${t.from} 給 ${t.to}：$${t.amount}（${t.isPaid ? "已付" : "未付"}）`)
-          ];
+          ].filter(Boolean);
           navigator.clipboard.writeText(lines.join("\n"));
           ui.copiedId = r.id;
           render();
@@ -1179,53 +1067,24 @@
     document.addEventListener("input", (e) => {
       const t = e.target;
       if (t.id === "venue-input") ui.venue = t.value;
-      if (t.id === "title-input") ui.title = t.value;
-      if (t.id === "shuttle-price-input") { ui.shuttlePrice = Math.max(0, Number(t.value) || 0); render(); }
+      if (t.id === "court-fee-input") { ui.courtFee = Math.max(0, Number(t.value) || 0); updateSummaryOnly(); }
+      if (t.id === "shuttle-price-input") { ui.shuttlePrice = Math.max(0, Number(t.value) || 0); updateSummaryOnly(); }
       if (t.id === "search-input") { ui.searchQuery = t.value; render(); }
 
       if (t.dataset.playerName !== undefined) {
         const idx = Number(t.dataset.playerName);
-        if (ui.players[idx]) ui.players[idx].name = t.value;
-      }
-      if (t.dataset.playerCash !== undefined) {
-        const idx = Number(t.dataset.playerCash);
-        if (ui.players[idx]) {
-          ui.players[idx].paidCash = Math.max(0, Number(t.value) || 0);
-          // Re-render only summary & net pills without losing input focus
-          const s = computeSettlement(ui.players, ui.shuttlePrice);
-          const cards = document.querySelectorAll(".player-contrib-card");
-          s.items.forEach((item, i) => {
-            const pill = cards[i]?.querySelector(".net-pill");
-            if (pill) {
-              pill.className = `net-pill mono ${item.net > 0 ? "receive" : item.net < 0 ? "owe" : "even"}`;
-              pill.textContent = item.net > 0 ? `應收 +$${item.net}` : item.net < 0 ? `應付 -$${Math.abs(item.net)}` : "已扯平";
-            }
-          });
-          const summaryBox = document.querySelector(".summary-box");
-          if (summaryBox) {
-            summaryBox.innerHTML = `
-              <div class="summary-row"><span>出錢合計（場地/現金）</span><span class="mono" style="font-weight:700;">NT$ ${s.totalCash.toLocaleString()}</span></div>
-              <div class="summary-row"><span>出球合計（${s.items.reduce((acc, i) => acc + i.shuttles, 0)} 顆 × $${ui.shuttlePrice}）</span><span class="mono" style="font-weight:700;">NT$ ${s.totalShuttleCost.toLocaleString()}</span></div>
-              <div class="summary-row" style="padding-top:6px;border-top:1px solid var(--border-light);font-weight:700;"><span>總花費 / ${ui.playerCount} 人平分</span><span class="mono" style="color:var(--accent);font-size:1.15rem;">每人 NT$ ${s.perPerson.toLocaleString()}</span></div>
-              ${s.transfers.length > 0 ? `
-                <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-light);">
-                  <div style="font-size:0.78rem;font-weight:600;color:var(--text-secondary);">平分轉帳建議</div>
-                  <div class="transfer-list">
-                    ${s.transfers.map(tr => `<div class="transfer-item"><span>${esc(tr.from)} ${ICON.arrowRight} ${esc(tr.to)}</span><span class="mono" style="color:var(--accent-ink);">NT$ ${tr.amount.toLocaleString()}</span></div>`).join("")}
-                  </div>
-                </div>
-              ` : ""}
-            `;
-          }
-        }
+        ui.playerNames[idx] = t.value;
+        const cBtn = document.querySelector(`[data-court-payer="${idx}"]`);
+        const sBtn = document.querySelector(`[data-shuttle-payer="${idx}"]`);
+        const label = t.value.trim() || `球友 ${idx + 1}`;
+        if (cBtn) cBtn.textContent = label;
+        if (sBtn) sBtn.textContent = label;
+        updateSummaryOnly();
       }
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && ui.activeSheet) {
-        ui.activeSheet = null;
-        render();
-      }
+      if (e.key === "Escape" && ui.activeSheet) { ui.activeSheet = null; render(); }
     });
 
     document.addEventListener("submit", (e) => {
@@ -1254,33 +1113,35 @@
 
       if (e.target.id === "record-form") {
         const user = currentUser();
-        const s = computeSettlement(ui.players, ui.shuttlePrice);
-        if (s.totalCost <= 0) {
-          ui.formError = "請至少填入一位球友的「出錢」或「出球」";
+        const split = computeSimpleSplit();
+        if (split.totalCost <= 0) {
+          ui.formError = "場地費或球費合計需大於 0";
           render();
           return;
         }
         const cleanVenue = ui.venue.trim();
         if (cleanVenue) rememberVenue(user.id, cleanVenue);
-        rememberFriends(user.id, s.items.map(i => i.name));
+        const cleanNames = ui.playerNames.map((n, i) => n.trim() || `球友 ${i + 1}`);
+        rememberFriends(user.id, cleanNames);
 
         store.records.unshift({
           id: uid(),
           userId: user.id,
-          title: ui.title.trim() || (cleanVenue ? `${cleanVenue} 羽球記帳` : `${ui.playDate} 羽球記帳`),
           playDate: ui.playDate,
           venue: cleanVenue,
           courtCount: ui.courtCount,
           hours: ui.hours,
-          totalCost: s.totalCost,
-          perPerson: s.perPerson,
-          players: s.items.map(i => ({ name: i.name.trim() || "球友", cash: i.cash, shuttles: i.shuttles })),
-          transfers: s.transfers
+          playerNames: cleanNames,
+          courtFee: split.courtFee,
+          courtPayer: cleanNames[ui.courtPayerIdx] || cleanNames[0],
+          shuttleCost: split.shuttleCost,
+          shuttlePayer: cleanNames[ui.shuttlePayerIdx] || cleanNames[0],
+          totalCost: split.totalCost,
+          perPerson: split.perPerson,
+          transfers: split.transfers
         });
 
-        ui.title = "";
         ui.formError = "";
-        ui.players = makeDefaultPlayers(ui.playerCount);
         ui.activeTab = "history";
         saveStore();
         render();
