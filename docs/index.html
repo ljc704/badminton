@@ -450,7 +450,7 @@
   <div id="app" class="phone-shell"></div>
 
   <script>
-    const STORAGE_KEY = "courtsplit_mobile_v2";
+    const STORAGE_KEY = "courtsplit_mobile_v3";
 
     // Crisp inline SVG icons (zero emojis)
     const ICON = {
@@ -535,39 +535,12 @@
       }
       const seeded = {
         users: [
-          { id: "u_demo", username: "demo", displayName: "阿傑", password: "demo1234" },
-          { id: "u_amy", username: "amy_lin", displayName: "Amy", password: "demo1234" }
+          { id: "u_demo", username: "demo", displayName: "示範帳號", password: "demo1234" }
         ],
         currentUserId: null,
-        savedVenuesByUser: {
-          u_demo: ["大安運動中心", "內湖運動中心"]
-        },
-        matches: [
-          {
-            id: "m_1", userId: "u_demo", title: "週三晚間暢打團", playDate: "2026-12-02",
-            venue: "大安運動中心", courtCount: 2, hours: 2, totalCourtFee: 1400,
-            notes: "2面場打2小時",
-            participants: [
-              { id: "p1", name: "阿傑", amountDue: 200, isPaid: true },
-              { id: "p2", name: "小宇", amountDue: 200, isPaid: true },
-              { id: "p3", name: "怡君", amountDue: 200, isPaid: true },
-              { id: "p4", name: "志豪", amountDue: 200, isPaid: false },
-              { id: "p5", name: "Kevin", amountDue: 200, isPaid: false },
-              { id: "p6", name: "佩珊", amountDue: 200, isPaid: true },
-              { id: "p7", name: "大頭", amountDue: 200, isPaid: true }
-            ]
-          }
-        ],
-        lobbies: [
-          {
-            id: "l_1", hostUserId: "u_amy", hostName: "Amy",
-            title: "週五晚間歡樂雙打團（缺 3 人）", playDate: "2026-12-11",
-            playTime: "19:30 - 21:30", venue: "內湖運動中心",
-            levelNote: "初階～中下（懂基本輪轉）", maxPlayers: 8, estimatedCourtFee: 1200,
-            status: "open",
-            signups: [{ userId: "u_amy", playerName: "Amy" }]
-          }
-        ]
+        savedVenuesByUser: {},
+        matches: [],
+        lobbies: []
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
       return seeded;
@@ -862,7 +835,7 @@
       if (ui.activeTab === "split") {
         mainHtml = `
           <div class="card">
-            <h2 class="section-title">${ICON.calc} 新增開團分帳</h2>
+            <h2 class="section-title">${ICON.calc} 新增分帳記帳</h2>
             ${ui.formError ? `<div class="alert-error">${esc(ui.formError)}</div>` : ""}
             <form id="match-form">
               <div class="grid-2">
@@ -900,11 +873,12 @@
 
               <div class="grid-2">
                 <div class="form-group">
-                  <label class="form-label">打球時數</label>
-                  <button type="button" class="picker-btn" data-open-select="match-hours">
-                    <span class="picker-left">${ICON.clock} <span class="picker-text">${esc(hourLabel)}</span></span>
-                    ${ICON.chevron}
-                  </button>
+                  <label class="form-label">打球時數（0.5 hr 單位）</label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-step-hours="-0.5" ${Number(ui.hours) <= 0.5 ? "disabled" : ""}>${ICON.minus}</button>
+                    <span class="stepper-val mono">${Number(ui.hours)} hr</span>
+                    <button type="button" class="stepper-btn" data-step-hours="0.5">${ICON.plus}</button>
+                  </div>
                 </div>
                 <div class="form-group">
                   <label class="form-label">總場地費 (NT$)</label>
@@ -941,8 +915,8 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label">開團標題 / 備註（選填）</label>
-                <input id="match-title" class="input" type="text" placeholder="例如：週三晚間歡樂局" value="${esc(ui.title)}" />
+                <label class="form-label">記帳標題 / 備註（選填）</label>
+                <input id="match-title" class="input" type="text" placeholder="例如：週三晚間場地費" value="${esc(ui.title)}" />
               </div>
 
               <div class="split-preview">
@@ -953,7 +927,7 @@
                 <div class="split-amount mono">NT$ ${roundedPerPerson.toLocaleString()}</div>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-full">儲存本次開團紀錄</button>
+              <button type="submit" class="btn btn-primary btn-full">儲存這筆記帳</button>
             </form>
           </div>
         `;
@@ -1213,15 +1187,15 @@
         <nav class="bottom-nav">
           <button type="button" class="bnav-btn ${ui.activeTab === "split" ? "active" : ""}" data-tab="split">
             ${ICON.calc}
-            <span>開團分帳</span>
+            <span>記帳</span>
           </button>
           <button type="button" class="bnav-btn ${ui.activeTab === "history" ? "active" : ""}" data-tab="history">
             ${ICON.history}
-            <span>歷史紀錄</span>
+            <span>帳本</span>
           </button>
           <button type="button" class="bnav-btn ${ui.activeTab === "plaza" ? "active" : ""}" data-tab="plaza">
             ${ICON.plaza}
-            <span>揪團廣場</span>
+            <span>開團廣場</span>
             ${openLobbyCount > 0 ? `<span class="bnav-badge mono">${openLobbyCount}</span>` : ""}
           </button>
         </nav>
@@ -1366,6 +1340,12 @@
       // Steppers & Presets
       if (target.dataset.stepCourt) {
         ui.courtCount = Math.max(1, Math.min(20, ui.courtCount + Number(target.dataset.stepCourt)));
+        render();
+        return;
+      }
+      if (target.dataset.stepHours) {
+        const next = Math.max(0.5, Math.min(12, Number(ui.hours) + Number(target.dataset.stepHours)));
+        ui.hours = String(Math.round(next * 2) / 2);
         render();
         return;
       }
