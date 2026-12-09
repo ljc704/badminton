@@ -638,8 +638,11 @@
                     <button type="button" class="stepper-btn" data-kp-count="1">${ICON.plus}</button>
                   </div>
                 </div>
-                <div class="form-label" style="margin-bottom:6px;">每顆單價 (NT$)</div>
               ` : ""}
+              <div class="form-group" style="margin-bottom:10px;">
+                <label class="form-label" for="kp-unit-input">${isCourt ? "直接輸入場地費 (NT$)" : "每顆單價 (NT$)"}</label>
+                <input id="kp-unit-input" class="input mono" type="number" inputmode="numeric" min="0" value="${esc(draft)}" placeholder="0" />
+              </div>
               <div class="chip-row" style="margin-bottom:12px;margin-top:0;">
                 ${presets.map(p => `
                   <button type="button" class="chip mono ${unitPrice === p ? "selected" : ""}" data-kp-preset="${p}">$${p}</button>
@@ -1232,8 +1235,18 @@
       const t = e.target;
       if (t.id === "venue-input") ui.venue = t.value;
       if (t.id === "new-player-input") ui.newPlayerName = t.value;
-      if (t.id === "court-fee-input") { ui.courtFee = Math.max(0, Number(t.value) || 0); updateSummaryOnly(); }
-      if (t.id === "shuttle-fee-input") { ui.shuttleFee = Math.max(0, Number(t.value) || 0); updateSummaryOnly(); }
+      if (t.id === "kp-unit-input" && ui.activeSheet?.type === "amount") {
+        ui.activeSheet.draft = t.value;
+        const isCourt = ui.activeSheet.target === "court";
+        const unitPrice = Math.max(0, Number(t.value) || 0);
+        const total = isCourt ? unitPrice : Math.round((ui.activeSheet.draftCount || 0) * unitPrice);
+        const disp = document.querySelector(".keypad-display");
+        if (disp) {
+          disp.innerHTML = isCourt
+            ? `NT$ ${total.toLocaleString()}`
+            : `<div style="font-size:0.8rem;color:var(--text-secondary);font-weight:600;margin-bottom:2px;">${ui.activeSheet.draftCount} 顆 × $${unitPrice.toLocaleString()}</div>NT$ ${total.toLocaleString()}`;
+        }
+      }
       if (t.id === "search-input") { ui.searchQuery = t.value; render(); }
 
       if (t.dataset.playerName !== undefined) {
