@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="羽球記帳" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>羽球記帳 CourtSplit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,6 +29,7 @@
       --accent-hover: hsl(174, 80%, 21%);
       --accent-soft: hsl(171, 68%, 94%);
       --accent-ink: hsl(174, 82%, 19%);
+      --shuttle-color: hsl(26, 86%, 46%);
       --paid-bg: hsl(142, 72%, 93%);
       --paid-text: hsl(142, 72%, 25%);
       --unpaid-bg: hsl(40, 92%, 92%);
@@ -39,6 +47,7 @@
 
     html, body {
       min-height: 100%;
+      overflow-x: hidden;
       background: var(--bg-outer);
       color: var(--text-primary);
       font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -48,7 +57,10 @@
 
     button, input { font-family: inherit; }
 
-    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
 
     .phone-shell {
       max-width: 480px;
@@ -58,6 +70,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
       box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
     }
 
@@ -73,8 +86,8 @@
       width: 34px; height: 34px; border-radius: 10px;
       background: var(--accent); color: #fff; display: grid; place-items: center; flex-shrink: 0;
     }
-    .brand-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
-    .brand-sub { font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: -2px; }
+    .brand-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: -2px; white-space: nowrap; }
 
     .main-scroll { flex: 1; padding: 16px 16px 96px; }
 
@@ -91,11 +104,9 @@
       border: none; background: transparent;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 3px; padding: 7px 4px; border-radius: var(--radius-sm);
-      color: var(--text-muted); font-size: 0.74rem; font-weight: 600; cursor: pointer;
+      color: var(--text-muted); font-size: 0.74rem; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
     .bnav-btn.active { color: var(--accent); background: var(--accent-soft); }
-
-    .auth-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 18px; }
 
     .card {
       background: var(--bg-surface); border: 1px solid var(--border-light);
@@ -104,52 +115,44 @@
 
     .section-title {
       font-size: 1rem; font-weight: 700; color: var(--text-primary);
-      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px; margin-bottom: 14px; white-space: nowrap;
     }
-
-    .segmented {
-      display: grid; grid-template-columns: 1fr 1fr;
-      background: var(--bg-subtle); padding: 4px; border-radius: var(--radius-sm); margin-bottom: 16px;
-    }
-    .segmented-btn {
-      border: none; background: transparent; padding: 9px 10px; border-radius: 7px;
-      font-size: 0.86rem; font-weight: 600; color: var(--text-secondary); cursor: pointer;
-    }
-    .segmented-btn.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
 
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .form-label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+
+    /* 16px font-size prevents iOS Safari auto-zoom / screen jump on focus */
     .input {
-      width: 100%; height: 42px; padding: 0 12px;
+      width: 100%; height: 44px; padding: 0 12px;
       border: 1px solid var(--border-light); border-radius: var(--radius-sm);
-      background: var(--bg-surface); color: var(--text-primary); font-size: 0.92rem;
+      background: var(--bg-surface); color: var(--text-primary); font-size: 16px;
     }
     .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .picker-btn {
-      width: 100%; height: 42px; padding: 0 12px;
+      width: 100%; height: 44px; padding: 0 12px;
       border: 1px solid var(--border-light); border-radius: var(--radius-sm);
-      background: var(--bg-surface); color: var(--text-primary); font-size: 0.9rem; font-weight: 500;
+      background: var(--bg-surface); color: var(--text-primary); font-size: 0.92rem; font-weight: 500;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
     }
-    .picker-btn.compact { height: 36px; padding: 0 10px; font-size: 0.82rem; font-weight: 600; }
+    .picker-btn.compact { height: 38px; padding: 0 10px; font-size: 0.82rem; font-weight: 600; }
     .picker-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .picker-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .stepper {
-      height: 42px; display: flex; align-items: center; justify-content: space-between;
+      height: 44px; display: flex; align-items: center; justify-content: space-between;
       border: 1px solid var(--border-light); border-radius: var(--radius-sm);
       background: var(--bg-surface); padding: 4px;
     }
     .stepper-btn {
-      width: 32px; height: 32px; border: none; border-radius: 7px;
+      width: 34px; height: 34px; border: none; border-radius: 7px;
       background: var(--bg-subtle); color: var(--text-primary);
       display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
     }
     .stepper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .stepper-val { font-size: 0.88rem; font-weight: 700; white-space: nowrap; }
+    .stepper-val { font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
 
     .btn {
       height: 44px; padding: 0 16px; border-radius: var(--radius-sm);
@@ -181,12 +184,9 @@
     .roster-box {
       padding: 10px 12px; border-radius: var(--radius-md);
       background: var(--bg-subtle); border: 1px solid var(--border-light);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .roster-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 6px;
-    }
+    .roster-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     .roster-title { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
 
     .player-check-list { display: flex; flex-direction: column; gap: 8px; }
@@ -196,30 +196,31 @@
       background: var(--bg-subtle); border: 1px solid var(--border-light);
     }
     .player-check-name {
-      flex: 1; min-width: 60px; height: 34px; padding: 0 8px;
+      flex: 1; min-width: 60px; height: 36px; padding: 0 8px;
       border: 1px solid transparent; border-radius: 7px;
-      background: transparent; font-size: 0.9rem; font-weight: 600; color: var(--text-primary);
+      background: transparent; font-size: 16px; font-weight: 600; color: var(--text-primary);
     }
-    .player-check-name:focus {
-      outline: none; background: var(--bg-surface); border-color: var(--accent);
-    }
+    .player-check-name:focus { outline: none; background: var(--bg-surface); border-color: var(--accent); }
+
     .check-pills { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .check-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      height: 30px; padding: 0 9px; border-radius: var(--radius-full);
-      border: 1px solid var(--border-strong); background: var(--bg-surface);
-      color: var(--text-secondary); font-size: 0.75rem; font-weight: 600;
+
+    /* Color-only pills: no checkbox square */
+    .color-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 32px; padding: 0 11px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-light); background: var(--bg-surface);
+      color: var(--text-muted); font-size: 0.78rem; font-weight: 700;
       cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.14s ease;
     }
-    .check-pill.checked {
+    .color-pill.court-on {
       background: var(--accent); border-color: var(--accent); color: #fff;
     }
-    .check-box-icon {
-      width: 13px; height: 13px; border-radius: 4px;
-      border: 1.5px solid currentColor; display: grid; place-items: center; flex-shrink: 0;
+    .color-pill.shuttle-on {
+      background: var(--shuttle-color); border-color: var(--shuttle-color); color: #fff;
     }
+
     .row-del-btn {
-      width: 26px; height: 26px; border: none; border-radius: 7px;
+      width: 28px; height: 28px; border: none; border-radius: 7px;
       background: transparent; color: var(--text-muted);
       display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
     }
@@ -229,7 +230,7 @@
       margin: 16px 0; padding: 14px; border-radius: var(--radius-md);
       background: var(--bg-subtle); border: 1px solid var(--border-light);
     }
-    .summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; margin-bottom: 6px; }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; margin-bottom: 6px; gap: 8px; }
     .summary-row:last-child { margin-bottom: 0; }
     .transfer-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
     .transfer-item {
@@ -252,7 +253,7 @@
     .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .toolbar-row { display: flex; gap: 8px; align-items: center; }
     .search-box { position: relative; flex: 1; }
-    .search-box input { padding-left: 34px; height: 38px; font-size: 0.86rem; }
+    .search-box input { padding-left: 34px; height: 38px; font-size: 16px; }
     .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
 
     .filter-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
@@ -300,7 +301,7 @@
     .sheet-panel {
       width: 100%; max-width: 400px; background: var(--bg-surface);
       border-radius: 20px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.24);
-      padding: 18px 18px 20px; max-height: 82dvh; overflow-y: auto;
+      padding: 18px 18px 20px; max-height: 84dvh; overflow-y: auto;
       animation: slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
@@ -323,33 +324,26 @@
     .cal-day.today { border: 1px solid var(--accent); color: var(--accent); }
     .cal-day.selected { background: var(--accent); color: #fff; }
 
-    /* Built-in Numeric Keypad Modal */
     .keypad-display {
-      padding: 14px 16px; border-radius: var(--radius-md);
+      padding: 12px 16px; border-radius: var(--radius-md);
       background: var(--bg-subtle); border: 1px solid var(--border-light);
-      text-align: right; font-size: 1.75rem; font-weight: 700; color: var(--accent);
+      text-align: right; font-size: 1.65rem; font-weight: 700; color: var(--accent);
       margin-bottom: 12px;
     }
-    .keypad-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
-    }
+    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .keypad-key {
-      height: 48px; border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+      height: 46px; border: 1px solid var(--border-light); border-radius: var(--radius-sm);
       background: var(--bg-surface); color: var(--text-primary);
-      font-size: 1.1rem; font-weight: 700; cursor: pointer;
-      display: grid; place-items: center; transition: background 0.1s ease;
+      font-size: 1.1rem; font-weight: 700; cursor: pointer; display: grid; place-items: center;
     }
     .keypad-key:active { background: var(--bg-subtle); transform: scale(0.97); }
     .keypad-key.muted { background: var(--bg-subtle); font-size: 0.88rem; color: var(--text-secondary); }
 
-    .user-pill-btn {
-      display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 5px;
-      border-radius: var(--radius-full); border: 1px solid var(--border-light);
-      background: var(--bg-surface); font-size: 0.82rem; font-weight: 600; cursor: pointer;
-    }
-    .user-avatar {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700; display: grid; place-items: center;
+    .install-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 32px; padding: 0 11px; border-radius: var(--radius-full);
+      border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -360,15 +354,13 @@
   <div id="app" class="phone-shell"></div>
 
   <script>
-    const STORAGE_KEY = "courtsplit_simple_v5";
+    const STORAGE_KEY = "courtsplit_pwa_v6";
 
     const ICON = {
       shuttle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="M9.5 18.5 5 5l4 1.5L12 3l3 3.5L19 5l-4.5 13.5"/><path d="M7.5 11.5h9"/></svg>`,
       calc: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="14" y2="18"/><line x1="12" x2="12" y1="14" y2="14.01"/><line x1="16" x2="16" y1="14" y2="14.01"/><line x1="12" x2="12" y1="18" y2="18.01"/><line x1="16" x2="16" y1="18" y2="18.01"/></svg>`,
       history: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>`,
       calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
-      pin: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
-      clock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
       search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
       chevron: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
       chevLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
@@ -380,7 +372,8 @@
       trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
       x: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
       arrowRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
-      sort: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>`
+      sort: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>`,
+      download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>`
     };
 
     const SORT_OPTIONS = [
@@ -411,13 +404,7 @@
       if (raw) {
         try { return JSON.parse(raw); } catch {}
       }
-      const seeded = {
-        users: [{ id: "u_demo", username: "demo", displayName: "示範帳號", password: "demo1234" }],
-        currentUserId: null,
-        savedVenuesByUser: {},
-        savedFriendsByUser: {},
-        records: []
-      };
+      const seeded = { savedFriends: [], records: [] };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
       return seeded;
     }
@@ -427,6 +414,16 @@
     }
 
     let store = loadStore();
+    let deferredPrompt = null;
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
 
     function makePlayers(count) {
       return Array.from({ length: count }, (_, idx) => ({
@@ -438,15 +435,13 @@
     }
 
     const ui = {
-      authMode: "login",
-      authError: "",
       activeTab: "split",
       activeSheet: null,
       playDate: formatDate(new Date()),
       players: makePlayers(4),
       newPlayerName: "",
       rosterInput: "",
-      courtFee: 1000,
+      courtFee: 350,
       shuttleCount: 3,
       shuttlePrice: 60,
       formError: "",
@@ -464,36 +459,22 @@
         .replace(/"/g, "&quot;");
     }
 
-    function currentUser() {
-      return store.users.find(u => u.id === store.currentUserId) || null;
-    }
-
-    function getUserFriends(userId) {
-      return (store.savedFriendsByUser && store.savedFriendsByUser[userId]) || [];
-    }
-
-    function addFriendToList(userId, name) {
+    function addFriendToList(name) {
       const clean = name.trim();
       if (!clean || /^球友\s*\d+$/.test(clean)) return;
-      if (!store.savedFriendsByUser) store.savedFriendsByUser = {};
-      const existing = store.savedFriendsByUser[userId] || [];
-      if (!existing.includes(clean)) {
-        store.savedFriendsByUser[userId] = [clean, ...existing].slice(0, 24);
+      if (!store.savedFriends.includes(clean)) {
+        store.savedFriends = [clean, ...store.savedFriends].slice(0, 24);
       }
     }
 
-    function removeFriendFromList(userId, name) {
-      if (!store.savedFriendsByUser) return;
-      store.savedFriendsByUser[userId] = (store.savedFriendsByUser[userId] || []).filter(x => x !== name);
+    function removeFriendFromList(name) {
+      store.savedFriends = store.savedFriends.filter(x => x !== name);
       saveStore();
     }
 
-    function rememberFriends(userId, names) {
-      if (!store.savedFriendsByUser) store.savedFriendsByUser = {};
-      const existing = store.savedFriendsByUser[userId] || [];
+    function rememberFriends(names) {
       const customNames = names.map(n => n.trim()).filter(n => n && !/^球友\s*\d+$/.test(n));
-      const merged = [...customNames, ...existing.filter(x => !customNames.includes(x))];
-      store.savedFriendsByUser[userId] = merged.slice(0, 24);
+      store.savedFriends = [...customNames, ...store.savedFriends.filter(x => !customNames.includes(x))].slice(0, 24);
     }
 
     function computeSimpleSplit() {
@@ -549,20 +530,24 @@
     function renderBottomSheet() {
       if (!ui.activeSheet) return "";
 
-      if (ui.activeSheet.type === "user") {
-        const user = currentUser();
+      if (ui.activeSheet.type === "install") {
         return `
           <div class="sheet-backdrop" data-close-sheet="true">
             <div class="sheet-panel">
               <div class="sheet-header">
-                <span class="sheet-title">帳號資訊</span>
+                <span class="sheet-title">下載安裝為手機 App</span>
                 <button type="button" class="btn btn-ghost btn-sm" data-close-sheet="true">${ICON.x}</button>
               </div>
-              <div style="padding:10px 12px;background:var(--bg-subtle);border-radius:var(--radius-sm);margin-bottom:14px;">
-                <div style="font-weight:700;font-size:0.98rem;">${esc(user.displayName)}</div>
-                <div class="mono" style="font-size:0.78rem;color:var(--text-muted);">@${esc(user.username)}</div>
+              <div style="font-size:0.88rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:10px;">
+                <div style="padding:12px;background:var(--bg-subtle);border-radius:var(--radius-sm);">
+                  <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">iPhone / Safari</strong>
+                  點擊瀏覽器底部的「分享」圖示，往下滑選擇「加入主畫面」即可像 App 一樣從桌面開啟。
+                </div>
+                <div style="padding:12px;background:var(--bg-subtle);border-radius:var(--radius-sm);">
+                  <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">Android / Chrome</strong>
+                  點擊右上角選單，選擇「安裝應用程式」或「加到主畫面」即可離線使用。
+                </div>
               </div>
-              <button type="button" id="logout-btn" class="btn btn-full" style="background:var(--danger-bg);color:var(--danger-text);">登出帳號</button>
             </div>
           </div>
         `;
@@ -627,7 +612,7 @@
       if (ui.activeSheet.type === "amount") {
         const { target, draft, draftCount } = ui.activeSheet;
         const isCourt = target === "court";
-        const presets = isCourt ? [600, 800, 1000, 1200, 1500, 2000] : [50, 55, 60, 65, 70, 80];
+        const presets = isCourt ? [250, 300, 350, 400, 450, 500] : [50, 55, 60, 65, 70, 80];
         const unitPrice = Number(draft || 0);
         const totalDisplay = isCourt ? unitPrice : Math.round((draftCount || 0) * unitPrice);
         return `
@@ -677,8 +662,7 @@
       }
 
       if (ui.activeSheet.type === "roster") {
-        const user = currentUser();
-        const savedFriends = getUserFriends(user.id);
+        const savedFriends = store.savedFriends;
         return `
           <div class="sheet-backdrop" data-close-sheet="true">
             <div class="sheet-panel">
@@ -736,57 +720,8 @@
 
     function render() {
       const app = document.getElementById("app");
-      const user = currentUser();
-
-      if (!user) {
-        app.innerHTML = `
-          <header class="topbar">
-            <div class="brand">
-              <div class="brand-mark">${ICON.shuttle}</div>
-              <div>
-                <span class="brand-title">羽球記帳 CourtSplit</span>
-                <span class="brand-sub">簡單分錢與收款帳本</span>
-              </div>
-            </div>
-          </header>
-          <main class="auth-wrap">
-            <div class="card">
-              <div style="text-align:center;margin-bottom:18px;">
-                <h1 style="font-size:1.3rem;font-weight:700;">${ui.authMode === "login" ? "登入羽球記帳" : "註冊新帳號"}</h1>
-                <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">一個出場地、一個出球，全員自動平分</p>
-              </div>
-              <div class="segmented">
-                <button type="button" class="segmented-btn ${ui.authMode === "login" ? "active" : ""}" data-auth-mode="login">帳號登入</button>
-                <button type="button" class="segmented-btn ${ui.authMode === "register" ? "active" : ""}" data-auth-mode="register">免費註冊</button>
-              </div>
-              ${ui.authError ? `<div class="alert-error">${esc(ui.authError)}</div>` : ""}
-              <form id="auth-form">
-                <div class="form-group">
-                  <label class="form-label">帳號</label>
-                  <input id="auth-username" class="input" type="text" placeholder="請輸入英文或數字帳號" required />
-                </div>
-                ${ui.authMode === "register" ? `
-                  <div class="form-group">
-                    <label class="form-label">顯示名稱（暱稱）</label>
-                    <input id="auth-displayname" class="input" type="text" placeholder="例如：阿傑" required />
-                  </div>
-                ` : ""}
-                <div class="form-group">
-                  <label class="form-label">密碼</label>
-                  <input id="auth-password" class="input" type="password" placeholder="至少 4 個字元" required />
-                </div>
-                <button type="submit" class="btn btn-primary btn-full">${ui.authMode === "login" ? "登入" : "註冊並開始"}</button>
-              </form>
-              <div style="text-align:center;margin:14px 0;font-size:0.78rem;color:var(--text-muted);">或</div>
-              <button type="button" id="demo-login-btn" class="btn btn-secondary btn-full">使用示範帳號登入（demo / demo1234）</button>
-            </div>
-          </main>
-        `;
-        return;
-      }
-
-      const savedFriends = getUserFriends(user.id);
-      const myRecords = (store.records || []).filter(r => r.userId === user.id);
+      const savedFriends = store.savedFriends;
+      const myRecords = store.records;
 
       const totalSpent = myRecords.reduce((s, r) => s + r.totalCost, 0);
       const totalPending = myRecords.reduce((s, r) => s + r.transfers.filter(t => !t.isPaid).reduce((ts, t) => ts + t.amount, 0), 0);
@@ -795,7 +730,6 @@
       const collectionRate = totalTransfers > 0 ? Math.round((paidTransfers / totalTransfers) * 100) : 100;
 
       const split = computeSimpleSplit();
-      const initial = user.displayName.slice(0, 1).toUpperCase();
       const sortLabel = SORT_OPTIONS.find(o => o.value === ui.sortBy)?.label || "排序";
 
       const filteredRecords = myRecords.filter(r => {
@@ -865,7 +799,7 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label">本次打球名單（共 ${ui.players.length} 人 · 打勾誰出場地／誰出球）</label>
+                <label class="form-label">本次打球名單（共 ${ui.players.length} 人 · 點色塊選出場地／出球）</label>
                 <div class="player-add-row">
                   <input id="new-player-input" class="input" type="text" placeholder="輸入球友名字新增..." value="${esc(ui.newPlayerName)}" />
                   <button type="button" id="add-player-btn" class="btn btn-secondary">${ICON.plus} 加人</button>
@@ -875,14 +809,8 @@
                     <div class="player-check-row">
                       <input class="player-check-name" type="text" data-player-name="${idx}" value="${esc(p.name)}" placeholder="球友 ${idx + 1}" />
                       <div class="check-pills">
-                        <button type="button" class="check-pill ${p.paidCourt ? "checked" : ""}" data-toggle-court="${idx}" aria-pressed="${p.paidCourt}">
-                          <span class="check-box-icon">${p.paidCourt ? ICON.check : ""}</span>
-                          <span>出場地</span>
-                        </button>
-                        <button type="button" class="check-pill ${p.paidShuttle ? "checked" : ""}" data-toggle-shuttle="${idx}" aria-pressed="${p.paidShuttle}">
-                          <span class="check-box-icon">${p.paidShuttle ? ICON.check : ""}</span>
-                          <span>出球</span>
-                        </button>
+                        <button type="button" class="color-pill ${p.paidCourt ? "court-on" : ""}" data-toggle-court="${idx}" aria-pressed="${p.paidCourt}">出場地</button>
+                        <button type="button" class="color-pill ${p.paidShuttle ? "shuttle-on" : ""}" data-toggle-shuttle="${idx}" aria-pressed="${p.paidShuttle}">出球</button>
                         ${ui.players.length > 2 ? `
                           <button type="button" class="row-del-btn" data-del-player="${idx}" title="移除">${ICON.x}</button>
                         ` : ""}
@@ -893,8 +821,8 @@
               </div>
 
               <div class="summary-box" id="split-summary-box">
-                <div class="summary-row"><span>場地費（${split.courtPayerNames.length > 0 ? esc(split.courtPayerNames.join("、")) : "未勾選"}）</span><span class="mono" style="font-weight:700;">NT$ ${split.courtFee.toLocaleString()}</span></div>
-                <div class="summary-row"><span>球費（${split.shuttlePayerNames.length > 0 ? esc(split.shuttlePayerNames.join("、")) : "未勾選"}）</span><span class="mono" style="font-weight:700;">NT$ ${split.shuttleCost.toLocaleString()}</span></div>
+                <div class="summary-row"><span>場地費（${split.courtPayerNames.length > 0 ? esc(split.courtPayerNames.join("、")) : "未選"}）</span><span class="mono" style="font-weight:700;">NT$ ${split.courtFee.toLocaleString()}</span></div>
+                <div class="summary-row"><span>球費（${split.shuttlePayerNames.length > 0 ? esc(split.shuttlePayerNames.join("、")) : "未選"}）</span><span class="mono" style="font-weight:700;">NT$ ${split.shuttleCost.toLocaleString()}</span></div>
                 <div class="summary-row" style="padding-top:6px;border-top:1px solid var(--border-light);font-weight:700;">
                   <span>總花費 $${split.totalCost.toLocaleString()} / ${ui.players.length} 人平分</span>
                   <span class="mono" style="color:var(--accent);font-size:1.15rem;">每人 NT$ ${split.perPerson.toLocaleString()}</span>
@@ -1009,11 +937,7 @@
               <span class="brand-sub">CourtSplit</span>
             </div>
           </div>
-          <button type="button" class="user-pill-btn" data-open-user="true">
-            <span class="user-avatar">${esc(initial)}</span>
-            <span>${esc(user.displayName)}</span>
-            ${ICON.chevron}
-          </button>
+          <button type="button" class="install-btn" id="install-app-btn">${ICON.download} 下載 App</button>
         </header>
 
         <main class="main-scroll">${mainHtml}</main>
@@ -1038,8 +962,8 @@
       const box = document.getElementById("split-summary-box");
       if (!box) return;
       box.innerHTML = `
-        <div class="summary-row"><span>場地費（${s.courtPayerNames.length > 0 ? esc(s.courtPayerNames.join("、")) : "未勾選"}）</span><span class="mono" style="font-weight:700;">NT$ ${s.courtFee.toLocaleString()}</span></div>
-        <div class="summary-row"><span>球費（${s.shuttlePayerNames.length > 0 ? esc(s.shuttlePayerNames.join("、")) : "未勾選"}）</span><span class="mono" style="font-weight:700;">NT$ ${s.shuttleCost.toLocaleString()}</span></div>
+        <div class="summary-row"><span>場地費（${s.courtPayerNames.length > 0 ? esc(s.courtPayerNames.join("、")) : "未選"}）</span><span class="mono" style="font-weight:700;">NT$ ${s.courtFee.toLocaleString()}</span></div>
+        <div class="summary-row"><span>球費（${s.shuttlePayerNames.length > 0 ? esc(s.shuttlePayerNames.join("、")) : "未選"}）</span><span class="mono" style="font-weight:700;">NT$ ${s.shuttleCost.toLocaleString()}</span></div>
         <div class="summary-row" style="padding-top:6px;border-top:1px solid var(--border-light);font-weight:700;">
           <span>總花費 $${s.totalCost.toLocaleString()} / ${ui.players.length} 人平分</span>
           <span class="mono" style="color:var(--accent);font-size:1.15rem;">每人 NT$ ${s.perPerson.toLocaleString()}</span>
@@ -1063,19 +987,27 @@
       ui.formError = "";
     }
 
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click", async (e) => {
       if (e.target.dataset && e.target.dataset.closeSheet) { ui.activeSheet = null; render(); return; }
       const closeBtn = e.target.closest("[data-close-sheet]");
       if (closeBtn && !e.target.closest(".sheet-panel")) { ui.activeSheet = null; render(); return; }
       if (closeBtn && closeBtn.tagName === "BUTTON") { ui.activeSheet = null; render(); return; }
 
-      const target = e.target.closest("button, [data-pick-venue], [data-del-venue]");
+      const target = e.target.closest("button, [data-del-roster-friend]");
       if (!target) return;
 
-      if (target.dataset.authMode) { ui.authMode = target.dataset.authMode; ui.authError = ""; render(); return; }
-      if (target.id === "demo-login-btn") { store.currentUserId = "u_demo"; saveStore(); render(); return; }
-      if (target.id === "logout-btn") { store.currentUserId = null; ui.activeSheet = null; saveStore(); render(); return; }
-      if (target.dataset.openUser) { ui.activeSheet = { type: "user" }; render(); return; }
+      if (target.id === "install-app-btn") {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else {
+          ui.activeSheet = { type: "install" };
+          render();
+        }
+        return;
+      }
+
       if (target.dataset.tab) { ui.activeTab = target.dataset.tab; window.scrollTo({ top: 0 }); render(); return; }
 
       if (target.dataset.openDate) {
@@ -1157,15 +1089,10 @@
         return;
       }
 
-      if (target.dataset.openRoster) {
-        ui.activeSheet = { type: "roster" };
-        render();
-        return;
-      }
+      if (target.dataset.openRoster) { ui.activeSheet = { type: "roster" }; render(); return; }
       if (target.id === "roster-add-btn") {
-        const user = currentUser();
-        if (user && ui.rosterInput.trim()) {
-          addFriendToList(user.id, ui.rosterInput);
+        if (ui.rosterInput.trim()) {
+          addFriendToList(ui.rosterInput);
           ui.rosterInput = "";
           saveStore();
           render();
@@ -1173,8 +1100,7 @@
         return;
       }
       if (target.dataset.delRosterFriend) {
-        const user = currentUser();
-        if (user) removeFriendFromList(user.id, target.dataset.delRosterFriend);
+        removeFriendFromList(target.dataset.delRosterFriend);
         render();
         return;
       }
@@ -1285,9 +1211,8 @@
       }
       if (e.key === "Enter" && e.target.id === "roster-add-input") {
         e.preventDefault();
-        const user = currentUser();
-        if (user && ui.rosterInput.trim()) {
-          addFriendToList(user.id, ui.rosterInput);
+        if (ui.rosterInput.trim()) {
+          addFriendToList(ui.rosterInput);
           ui.rosterInput = "";
           saveStore();
           render();
@@ -1297,42 +1222,18 @@
 
     document.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (e.target.id === "auth-form") {
-        const username = document.getElementById("auth-username").value.trim().toLowerCase();
-        const password = document.getElementById("auth-password").value;
-        if (ui.authMode === "login") {
-          const found = store.users.find(u => u.username === username && u.password === password);
-          if (!found) { ui.authError = "帳號或密碼錯誤"; render(); return; }
-          store.currentUserId = found.id;
-          ui.authError = "";
-          saveStore();
-          render();
-        } else {
-          const displayName = document.getElementById("auth-displayname").value.trim();
-          if (store.users.some(u => u.username === username)) { ui.authError = "此帳號已被註冊"; render(); return; }
-          const newUser = { id: uid(), username, displayName, password };
-          store.users.push(newUser);
-          store.currentUserId = newUser.id;
-          ui.authError = "";
-          saveStore();
-          render();
-        }
-      }
-
       if (e.target.id === "record-form") {
-        const user = currentUser();
         const split = computeSimpleSplit();
         if (split.totalCost <= 0) {
-          ui.formError = "請勾選誰「出場地」或誰「出球」，並確認金額大於 0";
+          ui.formError = "請點選誰「出場地」或誰「出球」，並確認金額大於 0";
           render();
           return;
         }
         const cleanNames = ui.players.map((p, i) => p.name.trim() || `球友 ${i + 1}`);
-        rememberFriends(user.id, cleanNames);
+        rememberFriends(cleanNames);
 
         store.records.unshift({
           id: uid(),
-          userId: user.id,
           playDate: ui.playDate,
           playerNames: cleanNames,
           courtFee: split.courtFee,
