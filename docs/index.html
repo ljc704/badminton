@@ -311,6 +311,25 @@
     .cal-day.today { border: 1px solid var(--accent); color: var(--accent); }
     .cal-day.selected { background: var(--accent); color: #fff; }
 
+    /* Built-in Numeric Keypad Modal */
+    .keypad-display {
+      padding: 14px 16px; border-radius: var(--radius-md);
+      background: var(--bg-subtle); border: 1px solid var(--border-light);
+      text-align: right; font-size: 1.75rem; font-weight: 700; color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .keypad-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .keypad-key {
+      height: 48px; border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+      background: var(--bg-surface); color: var(--text-primary);
+      font-size: 1.1rem; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center; transition: background 0.1s ease;
+    }
+    .keypad-key:active { background: var(--bg-subtle); transform: scale(0.97); }
+    .keypad-key.muted { background: var(--bg-subtle); font-size: 0.88rem; color: var(--text-secondary); }
+
     .user-pill-btn {
       display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 5px;
       border-radius: var(--radius-full); border: 1px solid var(--border-light);
@@ -590,6 +609,38 @@
         `;
       }
 
+      if (ui.activeSheet.type === "amount") {
+        const { target, draft } = ui.activeSheet;
+        const isCourt = target === "court";
+        const presets = isCourt ? [600, 800, 1000, 1200, 1500, 2000] : [0, 100, 150, 200, 300, 500];
+        const displayVal = Number(draft || 0).toLocaleString();
+        return `
+          <div class="sheet-backdrop" data-close-sheet="true">
+            <div class="sheet-panel">
+              <div class="sheet-header">
+                <span class="sheet-title">${isCourt ? "輸入場地費 (NT$)" : "輸入球費 (NT$)"}</span>
+                <button type="button" class="btn btn-ghost btn-sm" data-close-sheet="true">${ICON.x}</button>
+              </div>
+              <div class="keypad-display mono">NT$ ${displayVal}</div>
+              <div class="chip-row" style="margin-bottom:12px;">
+                ${presets.map(p => `
+                  <button type="button" class="chip mono ${Number(draft || 0) === p ? "selected" : ""}" data-kp-preset="${p}">$${p}</button>
+                `).join("")}
+              </div>
+              <div class="keypad-grid">
+                ${["1","2","3","4","5","6","7","8","9"].map(d => `
+                  <button type="button" class="keypad-key mono" data-kp-digit="${d}">${d}</button>
+                `).join("")}
+                <button type="button" class="keypad-key muted" data-kp-action="clear">清除</button>
+                <button type="button" class="keypad-key mono" data-kp-digit="0">0</button>
+                <button type="button" class="keypad-key muted" data-kp-action="back">退格</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-full" data-kp-action="confirm">確定</button>
+            </div>
+          </div>
+        `;
+      }
+
       if (ui.activeSheet.type === "select") {
         const { id, title, options, currentValue } = ui.activeSheet;
         return `
@@ -747,12 +798,18 @@
 
               <div class="grid-2">
                 <div class="form-group">
-                  <label class="form-label" for="court-fee-input">場地費 (NT$)</label>
-                  <input id="court-fee-input" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.courtFee || ""}" placeholder="0" />
+                  <label class="form-label">場地費 (NT$)</label>
+                  <button type="button" id="court-fee-btn" class="picker-btn" data-open-amount="court">
+                    <span class="picker-left"><span class="picker-text mono">NT$ ${Number(ui.courtFee || 0).toLocaleString()}</span></span>
+                    ${ICON.chevron}
+                  </button>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="shuttle-fee-input">球費 (NT$)</label>
-                  <input id="shuttle-fee-input" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.shuttleFee || ""}" placeholder="0" />
+                  <label class="form-label">球費 (NT$)</label>
+                  <button type="button" id="shuttle-fee-btn" class="picker-btn" data-open-amount="shuttle">
+                    <span class="picker-left"><span class="picker-text mono">NT$ ${Number(ui.shuttleFee || 0).toLocaleString()}</span></span>
+                    ${ICON.chevron}
+                  </button>
                 </div>
               </div>
 
@@ -1006,6 +1063,42 @@
         ui.sortBy = target.dataset.value;
         ui.activeSheet = null;
         render();
+        return;
+      }
+
+      if (target.dataset.openAmount) {
+        const t = target.dataset.openAmount;
+        const cur = t === "court" ? ui.courtFee : ui.shuttleFee;
+        ui.activeSheet = { type: "amount", target: t, draft: cur > 0 ? String(cur) : "" };
+        render();
+        return;
+      }
+      if (target.dataset.kpPreset !== undefined && ui.activeSheet?.type === "amount") {
+        ui.activeSheet.draft = String(target.dataset.kpPreset);
+        render();
+        return;
+      }
+      if (target.dataset.kpDigit && ui.activeSheet?.type === "amount") {
+        const next = (ui.activeSheet.draft === "0" ? "" : ui.activeSheet.draft) + target.dataset.kpDigit;
+        if (next.length <= 6) ui.activeSheet.draft = next;
+        render();
+        return;
+      }
+      if (target.dataset.kpAction && ui.activeSheet?.type === "amount") {
+        const act = target.dataset.kpAction;
+        if (act === "clear") {
+          ui.activeSheet.draft = "";
+          render();
+        } else if (act === "back") {
+          ui.activeSheet.draft = ui.activeSheet.draft.slice(0, -1);
+          render();
+        } else if (act === "confirm") {
+          const val = Math.max(0, Math.round(Number(ui.activeSheet.draft) || 0));
+          if (ui.activeSheet.target === "court") ui.courtFee = val;
+          else ui.shuttleFee = val;
+          ui.activeSheet = null;
+          render();
+        }
         return;
       }
 
