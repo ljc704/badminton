@@ -1226,7 +1226,7 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && ui.activeSheet) { ui.activeSheet = null; render(); }
+      if (e.key === "Escape" && ui.activeSheet) { ui.activeSheet = null; renderSheet(); }
       if (e.key === "Enter" && e.target.id === "new-player-input") {
         e.preventDefault();
         addPlayerByName(ui.newPlayerName);
@@ -1238,6 +1238,7 @@
           addFriendToList(ui.rosterInput);
           ui.rosterInput = "";
           saveStore();
+          renderSheet(false);
           render();
         }
       }
