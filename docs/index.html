@@ -428,9 +428,9 @@
     function makePlayers(count) {
       return Array.from({ length: count }, (_, idx) => ({
         id: uid(),
-        name: `球友 ${idx + 1}`,
+        name: idx === 0 ? "我" : `球友 ${idx + 1}`,
         paidCourt: idx === 0,
-        paidShuttle: idx === 1
+        paidShuttle: false
       }));
     }
 
@@ -438,7 +438,7 @@
       activeTab: "split",
       activeSheet: null,
       playDate: formatDate(new Date()),
-      players: makePlayers(4),
+      players: makePlayers(1),
       newPlayerName: "",
       rosterInput: "",
       courtFee: 350,
@@ -811,7 +811,7 @@
                       <div class="check-pills">
                         <button type="button" class="color-pill ${p.paidCourt ? "court-on" : ""}" data-toggle-court="${idx}" aria-pressed="${p.paidCourt}">出場地</button>
                         <button type="button" class="color-pill ${p.paidShuttle ? "shuttle-on" : ""}" data-toggle-shuttle="${idx}" aria-pressed="${p.paidShuttle}">出球</button>
-                        ${ui.players.length > 2 ? `
+                        ${ui.players.length > 1 ? `
                           <button type="button" class="row-del-btn" data-del-player="${idx}" title="移除">${ICON.x}</button>
                         ` : ""}
                       </div>
@@ -1121,7 +1121,7 @@
         return;
       }
       if (target.dataset.delPlayer !== undefined) {
-        if (ui.players.length > 2) {
+        if (ui.players.length > 1) {
           ui.players.splice(Number(target.dataset.delPlayer), 1);
           render();
         }
