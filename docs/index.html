@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>羽球分帳 CourtSplit</title>
+  <title>羽球記帳 CourtSplit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -30,7 +30,6 @@
       --danger-text: hsl(346, 76%, 40%);
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
-      --shadow-sheet: 0 -8px 32px rgba(15, 23, 42, 0.14);
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 18px;
@@ -55,7 +54,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Mobile-First App Shell */
     .phone-shell {
       max-width: 480px;
       min-height: 100dvh;
@@ -67,7 +65,6 @@
       box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
     }
 
-    /* Top Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -91,12 +88,8 @@
     .brand-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
     .brand-sub { font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: -2px; }
 
-    .main-scroll {
-      flex: 1;
-      padding: 16px 16px 96px;
-    }
+    .main-scroll { flex: 1; padding: 16px 16px 96px; }
 
-    /* Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -109,75 +102,29 @@
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-light);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-      gap: 4px;
+      grid-template-columns: repeat(2, 1fr);
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+      gap: 6px;
     }
 
     .bnav-btn {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 6px 4px;
-      border-radius: var(--radius-sm);
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      position: relative;
-      transition: color 0.15s ease, background 0.15s ease;
+      border: none; background: transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 7px 4px; border-radius: var(--radius-sm);
+      color: var(--text-muted); font-size: 0.74rem; font-weight: 600; cursor: pointer;
     }
+    .bnav-btn.active { color: var(--accent); background: var(--accent-soft); }
 
-    .bnav-btn.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .bnav-badge {
-      position: absolute;
-      top: 4px;
-      right: 22%;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
-      border-radius: var(--radius-full);
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-    }
-
-    /* Auth Screen */
-    .auth-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 24px 18px;
-    }
+    .auth-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 18px; }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      padding: 18px;
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 18px;
     }
 
     .section-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
+      font-size: 1rem; font-weight: 700; color: var(--text-primary);
+      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
     }
 
     .segmented {
@@ -190,95 +137,118 @@
     }
     .segmented-btn.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
 
-    /* Form Controls */
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .form-label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
     .input {
-      width: 100%; height: 44px; padding: 0 12px;
+      width: 100%; height: 42px; padding: 0 12px;
       border: 1px solid var(--border-light); border-radius: var(--radius-sm);
-      background: var(--bg-surface); color: var(--text-primary); font-size: 0.94rem;
+      background: var(--bg-surface); color: var(--text-primary); font-size: 0.92rem;
     }
     .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* Custom Picker Trigger */
     .picker-btn {
-      width: 100%; height: 44px; padding: 0 12px;
+      width: 100%; height: 42px; padding: 0 12px;
       border: 1px solid var(--border-light); border-radius: var(--radius-sm);
-      background: var(--bg-surface); color: var(--text-primary); font-size: 0.92rem; font-weight: 500;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      cursor: pointer; text-align: left;
+      background: var(--bg-surface); color: var(--text-primary); font-size: 0.9rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
     }
     .picker-btn.compact { height: 36px; padding: 0 10px; font-size: 0.82rem; font-weight: 600; }
-    .picker-btn:active { background: var(--bg-subtle); }
     .picker-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .picker-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .picker-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-    /* Stepper */
     .stepper {
-      height: 44px; display: flex; align-items: center; justify-content: space-between;
+      height: 42px; display: flex; align-items: center; justify-content: space-between;
       border: 1px solid var(--border-light); border-radius: var(--radius-sm);
       background: var(--bg-surface); padding: 4px;
     }
+    .stepper.compact { height: 34px; padding: 2px; }
     .stepper-btn {
-      width: 34px; height: 34px; border: none; border-radius: 7px;
+      width: 32px; height: 32px; border: none; border-radius: 7px;
       background: var(--bg-subtle); color: var(--text-primary);
       display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
     }
+    .stepper.compact .stepper-btn { width: 28px; height: 28px; }
     .stepper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .stepper-val { font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+    .stepper-val { font-size: 0.88rem; font-weight: 700; white-space: nowrap; }
 
-    /* Buttons */
     .btn {
       height: 44px; padding: 0 16px; border-radius: var(--radius-sm);
       font-size: 0.92rem; font-weight: 600; border: 1px solid transparent;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .btn-sm { height: 36px; padding: 0 12px; font-size: 0.82rem; }
+    .btn-sm { height: 34px; padding: 0 11px; font-size: 0.8rem; }
     .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:active { background: var(--accent-hover); }
     .btn-secondary { background: var(--bg-surface); border-color: var(--border-light); color: var(--text-primary); }
     .btn-ghost { background: transparent; color: var(--text-secondary); padding: 0 10px; }
     .btn-danger-ghost { background: transparent; color: var(--danger-text); padding: 0 10px; }
     .btn-full { width: 100%; }
 
-    /* Chips */
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .chip {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 11px; border-radius: var(--radius-full);
+      padding: 5px 10px; border-radius: var(--radius-full);
       border: 1px solid var(--border-light); background: var(--bg-subtle);
-      color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      color: var(--text-secondary); font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
     .chip.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
-    .chip-x {
-      display: inline-flex; align-items: center; justify-content: center;
-      margin-left: 2px; opacity: 0.6;
+    .chip-x { display: inline-flex; opacity: 0.6; }
+
+    /* Player Contribution Cards */
+    .player-card-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .player-contrib-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+    .player-contrib-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .player-name-edit {
+      flex: 1; min-width: 0; height: 36px; padding: 0 10px;
+      border: 1px solid var(--border-light); border-radius: 8px;
+      background: var(--bg-surface); font-size: 0.9rem; font-weight: 600;
+    }
+    .net-pill {
+      font-size: 0.76rem; font-weight: 700; padding: 4px 9px; border-radius: var(--radius-full); white-space: nowrap;
+    }
+    .net-pill.receive { background: var(--paid-bg); color: var(--paid-text); }
+    .net-pill.owe { background: var(--unpaid-bg); color: var(--unpaid-text); }
+    .net-pill.even { background: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border-light); }
+
+    .contrib-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini-label { font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; display: block; }
+    .mini-input {
+      width: 100%; height: 34px; padding: 0 9px;
+      border: 1px solid var(--border-light); border-radius: 8px;
+      background: var(--bg-surface); font-size: 0.88rem;
     }
 
-    .player-add-row { display: flex; gap: 8px; }
-    .player-add-row .input { flex: 1; min-width: 0; }
-
-    .player-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .player-tag {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
-      border-radius: var(--radius-full); background: var(--accent-soft); color: var(--accent-ink);
+    /* Split Summary & Transfers */
+    .summary-box {
+      margin: 16px 0; padding: 14px; border-radius: var(--radius-md);
+      background: var(--bg-subtle); border: 1px solid var(--border-light);
+    }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; margin-bottom: 6px; }
+    .summary-row:last-child { margin-bottom: 0; }
+    .transfer-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .transfer-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: var(--radius-sm);
+      background: var(--bg-surface); border: 1px solid var(--border-light);
       font-size: 0.84rem; font-weight: 600;
     }
-    .player-tag button { border: none; background: transparent; color: var(--accent-ink); cursor: pointer; display: inline-flex; }
-
-    /* Split Preview */
-    .split-preview {
-      margin: 16px 0; padding: 14px 16px; border-radius: var(--radius-md);
-      background: var(--bg-subtle); border: 1px solid var(--border-light);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    .transfer-btn {
+      width: 100%; cursor: pointer; text-align: left;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
-    .split-amount { font-size: 1.55rem; font-weight: 700; color: var(--accent); }
+    .transfer-btn.paid { background: var(--paid-bg); border-color: hsl(142, 48%, 80%); color: var(--paid-text); }
+    .transfer-btn.unpaid { background: var(--unpaid-bg); border-color: hsl(40, 70%, 80%); color: var(--unpaid-text); }
 
-    /* Stats Strip (2x2 on mobile) */
+    /* Stats & History */
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .stat-card {
       background: var(--bg-surface); border: 1px solid var(--border-light);
@@ -289,7 +259,6 @@
     .stat-val.accent { color: var(--accent); }
     .stat-val.warn { color: var(--unpaid-text); }
 
-    /* Filter Bar */
     .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .toolbar-row { display: flex; gap: 8px; align-items: center; }
     .search-box { position: relative; flex: 1; }
@@ -300,12 +269,10 @@
     .filter-pill {
       padding: 6px 12px; border-radius: var(--radius-full);
       border: 1px solid var(--border-light); background: var(--bg-surface);
-      color: var(--text-secondary); font-size: 0.8rem; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
+      color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
     .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    /* Match & Lobby Cards */
     .list-stack { display: flex; flex-direction: column; gap: 12px; }
     .item-card {
       background: var(--bg-surface); border: 1px solid var(--border-light);
@@ -319,34 +286,10 @@
     .fee-total { font-size: 1.05rem; font-weight: 700; }
     .fee-sub { font-size: 0.76rem; color: var(--accent-ink); font-weight: 600; }
 
-    .progress-wrap { margin: 12px 0; }
-    .progress-head { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; }
-    .progress-track { height: 6px; border-radius: var(--radius-full); background: var(--bg-subtle); overflow: hidden; }
-    .progress-fill { height: 100%; border-radius: var(--radius-full); background: var(--accent); transition: width 0.25s ease; }
-
-    .participant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .participant-btn {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-light);
-      cursor: pointer; text-align: left;
-    }
-    .participant-btn.paid { background: var(--paid-bg); border-color: hsl(142, 48%, 80%); color: var(--paid-text); }
-    .participant-btn.unpaid { background: var(--unpaid-bg); border-color: hsl(40, 70%, 80%); color: var(--unpaid-text); }
-    .p-name { font-size: 0.84rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .p-stat { font-size: 0.74rem; font-weight: 700; flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; }
-
     .card-actions {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-light); flex-wrap: wrap;
     }
-
-    .status-badge {
-      display: inline-flex; align-items: center; padding: 2px 8px;
-      border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 700;
-    }
-    .status-badge.open { background: var(--paid-bg); color: var(--paid-text); }
-    .status-badge.closed { background: var(--bg-subtle); color: var(--text-secondary); }
-    .status-badge.converted { background: var(--accent-soft); color: var(--accent-ink); }
 
     .alert-error {
       padding: 10px 12px; border-radius: var(--radius-sm);
@@ -360,73 +303,35 @@
     }
     .empty-state p { font-size: 0.84rem; color: var(--text-muted); margin-top: 4px; }
 
-    /* Bottom Sheet Backdrop & Modal (for Menus & Custom Calendar) */
+    /* Floating Centered Modal */
     .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(3px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
       animation: fadeIn 0.16s ease;
     }
-
     .sheet-panel {
-      width: 100%;
-      max-width: 400px;
-      background: var(--bg-surface);
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.24);
-      padding: 18px 18px 20px;
-      max-height: 82dvh;
-      overflow-y: auto;
+      width: 100%; max-width: 400px; background: var(--bg-surface);
+      border-radius: 20px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.24);
+      padding: 18px 18px 20px; max-height: 82dvh; overflow-y: auto;
       animation: slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    .sheet-handle {
-      display: none;
-    }
-
-    .sheet-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .sheet-title { font-size: 1rem; font-weight: 700; }
-
     .sheet-option {
       width: 100%; padding: 12px; border: none; border-radius: var(--radius-sm);
-      background: transparent; color: var(--text-primary);
-      font-size: 0.92rem; font-weight: 500;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      cursor: pointer; text-align: left;
+      background: transparent; color: var(--text-primary); font-size: 0.92rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; text-align: left;
     }
-    .sheet-option:active, .sheet-option:hover { background: var(--bg-subtle); }
+    .sheet-option:hover { background: var(--bg-subtle); }
     .sheet-option.selected { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
 
-    /* Custom Calendar inside Bottom Sheet */
-    .cal-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .cal-month { font-size: 1rem; font-weight: 700; }
     .cal-nav { display: flex; gap: 6px; }
-    .cal-weekdays {
-      display: grid; grid-template-columns: repeat(7, 1fr);
-      text-align: center; font-size: 0.76rem; font-weight: 600; color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-    .cal-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
-    }
-    .cal-day {
-      height: 40px; border: none; border-radius: 10px;
-      background: transparent; color: var(--text-primary);
-      font-size: 0.9rem; font-weight: 600; cursor: pointer;
-      display: grid; place-items: center;
-    }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.76rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-day { height: 40px; border: none; border-radius: 10px; background: transparent; color: var(--text-primary); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: grid; place-items: center; }
     .cal-day.muted { color: var(--text-muted); opacity: 0.45; }
     .cal-day.today { border: 1px solid var(--accent); color: var(--accent); }
     .cal-day.selected { background: var(--accent); color: #fff; }
@@ -438,30 +343,26 @@
     }
     .user-avatar {
       width: 24px; height: 24px; border-radius: 50%;
-      background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700;
-      display: grid; place-items: center;
+      background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700; display: grid; place-items: center;
     }
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes slideUp { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(16px) scale(0.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
   </style>
 </head>
 <body>
   <div id="app" class="phone-shell"></div>
 
   <script>
-    const STORAGE_KEY = "courtsplit_mobile_v3";
+    const STORAGE_KEY = "courtsplit_ledger_v4";
 
-    // Crisp inline SVG icons (zero emojis)
     const ICON = {
       shuttle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="M9.5 18.5 5 5l4 1.5L12 3l3 3.5L19 5l-4.5 13.5"/><path d="M7.5 11.5h9"/></svg>`,
       calc: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="14" y2="18"/><line x1="12" x2="12" y1="14" y2="14.01"/><line x1="16" x2="16" y1="14" y2="14.01"/><line x1="12" x2="12" y1="18" y2="18.01"/><line x1="16" x2="16" y1="18" y2="18.01"/></svg>`,
       history: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>`,
-      plaza: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
       calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
       pin: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
       clock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-      users: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
       search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
       chevron: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
       chevLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
@@ -472,44 +373,16 @@
       copy: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
       trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
       x: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
-      arrowRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="m12 16 4-4-4-4"/></svg>`,
+      arrowRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
       sort: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>`
     };
-
-    const HOUR_OPTIONS = [
-      { value: "1", label: "1 小時" },
-      { value: "1.5", label: "1.5 小時" },
-      { value: "2", label: "2 小時" },
-      { value: "3", label: "3 小時" },
-      { value: "4", label: "4 小時" }
-    ];
-
-    const TIME_SLOT_OPTIONS = [
-      { value: "08:00 - 10:00", label: "08:00 - 10:00" },
-      { value: "09:00 - 11:00", label: "09:00 - 11:00" },
-      { value: "14:00 - 16:00", label: "14:00 - 16:00" },
-      { value: "18:00 - 20:00", label: "18:00 - 20:00" },
-      { value: "19:00 - 21:00", label: "19:00 - 21:00" },
-      { value: "19:30 - 21:30", label: "19:30 - 21:30" },
-      { value: "20:00 - 22:00", label: "20:00 - 22:00" }
-    ];
-
-    const LEVEL_OPTIONS = [
-      { value: "新手友善（歡樂流汗）", label: "新手友善（歡樂流汗）", dotColor: "#16a34a" },
-      { value: "初階～中下（懂基本輪轉）", label: "初階～中下（懂基本輪轉）", dotColor: "#0d9488" },
-      { value: "中階雙打（有來回多拍）", label: "中階雙打（有來回多拍）", dotColor: "#d97706" },
-      { value: "中高～進階（競技強度）", label: "中高～進階（競技強度）", dotColor: "#dc2626" },
-      { value: "不限程度皆歡迎", label: "不限程度皆歡迎", dotColor: "#64748b" }
-    ];
 
     const SORT_OPTIONS = [
       { value: "date_desc", label: "日期：新到舊" },
       { value: "date_asc", label: "日期：舊到新" },
       { value: "unpaid_desc", label: "待收款：高到低" },
-      { value: "fee_desc", label: "總金額：高到低" }
+      { value: "fee_desc", label: "總花費：高到低" }
     ];
-
-    const FEE_PRESETS = [600, 800, 900, 1000, 1200, 1400, 1600];
 
     function formatDate(d) {
       const y = d.getFullYear();
@@ -520,8 +393,7 @@
 
     function addDays(baseStr, days) {
       const [y, m, d] = baseStr.split("-").map(Number);
-      const dt = new Date(y, m - 1, d + days);
-      return formatDate(dt);
+      return formatDate(new Date(y, m - 1, d + days));
     }
 
     function uid() {
@@ -539,8 +411,8 @@
         ],
         currentUserId: null,
         savedVenuesByUser: {},
-        matches: [],
-        lobbies: []
+        savedFriendsByUser: {},
+        records: []
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
       return seeded;
@@ -552,40 +424,33 @@
 
     let store = loadStore();
 
+    function makeDefaultPlayers(count) {
+      return Array.from({ length: count }, (_, idx) => ({
+        id: uid(),
+        name: `球友 ${idx + 1}`,
+        paidCash: 0,
+        shuttles: 0
+      }));
+    }
+
     const ui = {
       authMode: "login",
       authError: "",
-      activeTab: "split", // "split" | "history" | "plaza"
-      activeSheet: null, // null | { type: "date", target: "match" | "lobby", year, month } | { type: "select", id, title, options, allowCustom } | { type: "user" }
-      // Split form
+      activeTab: "split", // "split" | "history"
+      activeSheet: null,
       playDate: formatDate(new Date()),
       venue: "",
       title: "",
       courtCount: 1,
-      hours: "2",
-      totalCourtFee: 1000,
-      notes: "",
-      playerInput: "",
-      players: [],
+      hours: 2,
+      shuttlePrice: 60,
+      playerCount: 4,
+      players: makeDefaultPlayers(4),
       formError: "",
-      // History
       statusFilter: "all",
       sortBy: "date_desc",
       searchQuery: "",
-      copiedId: null,
-      // Plaza
-      lobbyShowForm: false,
-      lobbyTitle: "",
-      lobbyDate: formatDate(new Date()),
-      lobbyTime: "19:30 - 21:30",
-      lobbyVenue: "",
-      lobbyMaxPlayers: 8,
-      lobbyEstFee: 1200,
-      lobbyLevel: "新手友善（歡樂流汗）",
-      lobbyJoinSelf: true,
-      lobbyError: "",
-      lobbyFilter: "all",
-      lobbySearch: ""
+      copiedId: null
     };
 
     function esc(str) {
@@ -601,8 +466,7 @@
     }
 
     function getUserVenues(userId) {
-      if (!store.savedVenuesByUser) store.savedVenuesByUser = {};
-      return store.savedVenuesByUser[userId] || [];
+      return (store.savedVenuesByUser && store.savedVenuesByUser[userId]) || [];
     }
 
     function rememberVenue(userId, venueName) {
@@ -613,10 +477,82 @@
       store.savedVenuesByUser[userId] = [clean, ...list.filter(v => v !== clean)].slice(0, 8);
     }
 
-    function removeSavedVenue(userId, venueName) {
-      if (!store.savedVenuesByUser) return;
-      store.savedVenuesByUser[userId] = (store.savedVenuesByUser[userId] || []).filter(v => v !== venueName);
-      saveStore();
+    function getUserFriends(userId) {
+      return (store.savedFriendsByUser && store.savedFriendsByUser[userId]) || [];
+    }
+
+    function rememberFriends(userId, names) {
+      if (!store.savedFriendsByUser) store.savedFriendsByUser = {};
+      const existing = store.savedFriendsByUser[userId] || [];
+      const customNames = names.map(n => n.trim()).filter(n => n && !/^球友\s*\d+$/.test(n));
+      const merged = [...customNames, ...existing.filter(x => !customNames.includes(x))];
+      store.savedFriendsByUser[userId] = merged.slice(0, 12);
+    }
+
+    // Core Settlement Algorithm: handles 出錢 (cash) + 出球 (shuttles * price) + 沒出 (0) -> 平分
+    function computeSettlement(players, shuttlePrice) {
+      const count = players.length;
+      if (count === 0) return { totalCash: 0, totalShuttleCost: 0, totalCost: 0, perPerson: 0, items: [], transfers: [] };
+
+      let totalCash = 0;
+      let totalShuttleCost = 0;
+
+      const items = players.map(p => {
+        const cash = Math.max(0, Math.round(Number(p.paidCash) || 0));
+        const shuttles = Math.max(0, Number(p.shuttles) || 0);
+        const shuttleVal = Math.round(shuttles * shuttlePrice);
+        const contributed = cash + shuttleVal;
+        totalCash += cash;
+        totalShuttleCost += shuttleVal;
+        return { ...p, cash, shuttles, shuttleVal, contributed, net: 0 };
+      });
+
+      const totalCost = totalCash + totalShuttleCost;
+      const perPerson = Math.round(totalCost / count);
+
+      items.forEach(item => {
+        item.net = item.contributed - perPerson;
+      });
+
+      // Greedy debt simplification: debtors pay creditors
+      const creditors = items.filter(i => i.net > 0).map(i => ({ name: i.name, amount: i.net })).sort((a, b) => b.amount - a.amount);
+      const debtors = items.filter(i => i.net < 0).map(i => ({ name: i.name, amount: -i.net })).sort((a, b) => b.amount - a.amount);
+
+      const transfers = [];
+      let ci = 0;
+      let di = 0;
+      while (ci < creditors.length && di < debtors.length) {
+        const c = creditors[ci];
+        const d = debtors[di];
+        const amt = Math.min(c.amount, d.amount);
+        if (amt > 0) {
+          transfers.push({
+            id: uid(),
+            from: d.name,
+            to: c.name,
+            amount: amt,
+            isPaid: false
+          });
+        }
+        c.amount -= amt;
+        d.amount -= amt;
+        if (c.amount <= 1) ci++;
+        if (d.amount <= 1) di++;
+      }
+
+      return { totalCash, totalShuttleCost, totalCost, perPerson, items, transfers };
+    }
+
+    function setPlayerCount(newCount) {
+      const target = Math.max(2, Math.min(24, newCount));
+      ui.playerCount = target;
+      if (ui.players.length < target) {
+        while (ui.players.length < target) {
+          ui.players.push({ id: uid(), name: `球友 ${ui.players.length + 1}`, paidCash: 0, shuttles: 0 });
+        }
+      } else if (ui.players.length > target) {
+        ui.players = ui.players.slice(0, target);
+      }
     }
 
     function renderBottomSheet() {
@@ -627,7 +563,6 @@
         return `
           <div class="sheet-backdrop" data-close-sheet="true">
             <div class="sheet-panel">
-              <div class="sheet-handle"></div>
               <div class="sheet-header">
                 <span class="sheet-title">帳號資訊</span>
                 <button type="button" class="btn btn-ghost btn-sm" data-close-sheet="true">${ICON.x}</button>
@@ -643,8 +578,8 @@
       }
 
       if (ui.activeSheet.type === "date") {
-        const { target, year, month } = ui.activeSheet;
-        const currentVal = target === "match" ? ui.playDate : ui.lobbyDate;
+        const { year, month } = ui.activeSheet;
+        const currentVal = ui.playDate;
         const today = formatDate(new Date());
         const tomorrow = addDays(today, 1);
 
@@ -671,7 +606,6 @@
         return `
           <div class="sheet-backdrop" data-close-sheet="true">
             <div class="sheet-panel">
-              <div class="sheet-handle"></div>
               <div class="sheet-header">
                 <span class="sheet-title">選擇打球日期</span>
                 <button type="button" class="btn btn-ghost btn-sm" data-close-sheet="true">${ICON.x}</button>
@@ -701,11 +635,10 @@
       }
 
       if (ui.activeSheet.type === "select") {
-        const { id, title, options, currentValue, allowCustom, customPlaceholder } = ui.activeSheet;
+        const { id, title, options, currentValue } = ui.activeSheet;
         return `
           <div class="sheet-backdrop" data-close-sheet="true">
             <div class="sheet-panel">
-              <div class="sheet-handle"></div>
               <div class="sheet-header">
                 <span class="sheet-title">${esc(title)}</span>
                 <button type="button" class="btn btn-ghost btn-sm" data-close-sheet="true">${ICON.x}</button>
@@ -713,20 +646,11 @@
               <div style="display:flex;flex-direction:column;gap:4px;">
                 ${options.map(opt => `
                   <button type="button" class="sheet-option ${opt.value === currentValue ? "selected" : ""}" data-sheet-select="${id}" data-value="${esc(opt.value)}">
-                    <span style="display:flex;align-items:center;gap:10px;">
-                      ${opt.dotColor ? `<span class="picker-dot" style="background:${opt.dotColor}"></span>` : ""}
-                      <span>${esc(opt.label)}</span>
-                    </span>
+                    <span>${esc(opt.label)}</span>
                     ${opt.value === currentValue ? ICON.check : ""}
                   </button>
                 `).join("")}
               </div>
-              ${allowCustom ? `
-                <div style="display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-light);">
-                  <input type="text" class="input" id="sheet-custom-input" placeholder="${esc(customPlaceholder || "自訂內容...")}" />
-                  <button type="button" class="btn btn-primary" data-sheet-custom-apply="${id}">套用</button>
-                </div>
-              ` : ""}
             </div>
           </div>
         `;
@@ -744,16 +668,16 @@
             <div class="brand">
               <div class="brand-mark">${ICON.shuttle}</div>
               <div>
-                <span class="brand-title">羽球分帳 CourtSplit</span>
-                <span class="brand-sub">手機版場地分帳與揪團</span>
+                <span class="brand-title">羽球記帳 CourtSplit</span>
+                <span class="brand-sub">手機版分錢與收款帳本</span>
               </div>
             </div>
           </header>
           <main class="auth-wrap">
             <div class="card">
               <div style="text-align:center;margin-bottom:18px;">
-                <h1 style="font-size:1.3rem;font-weight:700;">${ui.authMode === "login" ? "登入羽球分帳" : "註冊新帳號"}</h1>
-                <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">輕鬆計算場地費、追蹤收款與揪團</p>
+                <h1 style="font-size:1.3rem;font-weight:700;">${ui.authMode === "login" ? "登入羽球記帳" : "註冊新帳號"}</h1>
+                <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">出錢、出球、沒出都能自動平分結算</p>
               </div>
               <div class="segmented">
                 <button type="button" class="segmented-btn ${ui.authMode === "login" ? "active" : ""}" data-auth-mode="login">帳號登入</button>
@@ -767,7 +691,7 @@
                 </div>
                 ${ui.authMode === "register" ? `
                   <div class="form-group">
-                    <label class="form-label">顯示名稱（球友暱稱）</label>
+                    <label class="form-label">顯示名稱（暱稱）</label>
                     <input id="auth-displayname" class="input" type="text" placeholder="例如：阿傑" required />
                   </div>
                 ` : ""}
@@ -786,66 +710,62 @@
       }
 
       const savedVenues = getUserVenues(user.id);
-      const myMatches = store.matches.filter(m => m.userId === user.id);
-      const freqMap = new Map();
-      myMatches.forEach(m => m.participants.forEach(p => freqMap.set(p.name, (freqMap.get(p.name) || 0) + 1)));
-      const frequentPlayers = Array.from(freqMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([n]) => n);
+      const savedFriends = getUserFriends(user.id);
+      const myRecords = (store.records || []).filter(r => r.userId === user.id);
 
-      const totalSpent = myMatches.reduce((s, m) => s + m.totalCourtFee, 0);
-      const totalUnpaid = myMatches.reduce((s, m) => s + m.participants.filter(p => !p.isPaid).reduce((ps, p) => ps + p.amountDue, 0), 0);
-      const totalSlots = myMatches.reduce((s, m) => s + m.participants.length, 0);
-      const paidSlots = myMatches.reduce((s, m) => s + m.participants.filter(p => p.isPaid).length, 0);
-      const collectionRate = totalSlots > 0 ? Math.round((paidSlots / totalSlots) * 100) : 100;
-      const openLobbyCount = store.lobbies.filter(l => l.status === "open").length;
+      const totalSpent = myRecords.reduce((s, r) => s + r.totalCost, 0);
+      const totalPending = myRecords.reduce((s, r) => s + r.transfers.filter(t => !t.isPaid).reduce((ts, t) => ts + t.amount, 0), 0);
+      const totalTransfers = myRecords.reduce((s, r) => s + r.transfers.length, 0);
+      const paidTransfers = myRecords.reduce((s, r) => s + r.transfers.filter(t => t.isPaid).length, 0);
+      const collectionRate = totalTransfers > 0 ? Math.round((paidTransfers / totalTransfers) * 100) : 100;
+
+      const settlement = computeSettlement(ui.players, ui.shuttlePrice);
       const initial = user.displayName.slice(0, 1).toUpperCase();
+      const sortLabel = SORT_OPTIONS.find(o => o.value === ui.sortBy)?.label || "排序";
 
-      const filteredMatches = myMatches.filter(m => {
-        const unpaid = m.participants.filter(p => !p.isPaid).reduce((s, p) => s + p.amountDue, 0);
-        if (ui.statusFilter === "unpaid" && unpaid === 0) return false;
-        if (ui.statusFilter === "settled" && unpaid > 0) return false;
+      const filteredRecords = myRecords.filter(r => {
+        const pending = r.transfers.filter(t => !t.isPaid).reduce((s, t) => s + t.amount, 0);
+        if (ui.statusFilter === "unpaid" && pending === 0) return false;
+        if (ui.statusFilter === "settled" && pending > 0) return false;
         const q = ui.searchQuery.trim().toLowerCase();
         if (!q) return true;
-        return m.title.toLowerCase().includes(q) || m.venue.toLowerCase().includes(q) || m.participants.some(p => p.name.toLowerCase().includes(q));
+        return r.title.toLowerCase().includes(q) || r.venue.toLowerCase().includes(q) || r.players.some(p => p.name.toLowerCase().includes(q));
       }).sort((a, b) => {
-        const unpaidA = a.participants.filter(p => !p.isPaid).reduce((s, p) => s + p.amountDue, 0);
-        const unpaidB = b.participants.filter(p => !p.isPaid).reduce((s, p) => s + p.amountDue, 0);
+        const penA = a.transfers.filter(t => !t.isPaid).reduce((s, t) => s + t.amount, 0);
+        const penB = b.transfers.filter(t => !t.isPaid).reduce((s, t) => s + t.amount, 0);
         if (ui.sortBy === "date_asc") return a.playDate.localeCompare(b.playDate);
-        if (ui.sortBy === "unpaid_desc") return unpaidB - unpaidA;
-        if (ui.sortBy === "fee_desc") return b.totalCourtFee - a.totalCourtFee;
+        if (ui.sortBy === "unpaid_desc") return penB - penA;
+        if (ui.sortBy === "fee_desc") return b.totalCost - a.totalCost;
         return b.playDate.localeCompare(a.playDate);
       });
-
-      const filteredLobbies = store.lobbies.filter(l => {
-        const isHost = l.hostUserId === user.id;
-        const hasJoined = l.signups.some(s => s.userId === user.id);
-        if (ui.lobbyFilter === "open" && l.status !== "open") return false;
-        if (ui.lobbyFilter === "mine" && !isHost && !hasJoined) return false;
-        const q = ui.lobbySearch.trim().toLowerCase();
-        if (!q) return true;
-        return l.title.toLowerCase().includes(q) || l.venue.toLowerCase().includes(q) || l.hostName.toLowerCase().includes(q);
-      });
-
-      const roundedPerPerson = ui.players.length > 0 ? Math.round(ui.totalCourtFee / ui.players.length) : 0;
-      const sortLabel = SORT_OPTIONS.find(o => o.value === ui.sortBy)?.label || "排序";
-      const hourLabel = HOUR_OPTIONS.find(o => o.value === ui.hours)?.label || `${ui.hours} 小時`;
-      const levelOpt = LEVEL_OPTIONS.find(o => o.value === ui.lobbyLevel);
 
       let mainHtml = "";
 
       if (ui.activeTab === "split") {
         mainHtml = `
           <div class="card">
-            <h2 class="section-title">${ICON.calc} 新增分帳記帳</h2>
+            <h2 class="section-title">${ICON.calc} 羽球記帳與平分</h2>
             ${ui.formError ? `<div class="alert-error">${esc(ui.formError)}</div>` : ""}
-            <form id="match-form">
+            <form id="record-form">
               <div class="grid-2">
                 <div class="form-group">
                   <label class="form-label">打球日期</label>
-                  <button type="button" class="picker-btn" data-open-date="match">
+                  <button type="button" class="picker-btn" data-open-date="true">
                     <span class="picker-left">${ICON.calendar} <span class="picker-text mono">${esc(ui.playDate)}</span></span>
                     ${ICON.chevron}
                   </button>
                 </div>
+                <div class="form-group">
+                  <label class="form-label">打球人數</label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-step-players="-1" ${ui.playerCount <= 2 ? "disabled" : ""}>${ICON.minus}</button>
+                    <span class="stepper-val mono">${ui.playerCount} 人</span>
+                    <button type="button" class="stepper-btn" data-step-players="1">${ICON.plus}</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2">
                 <div class="form-group">
                   <label class="form-label">場地數</label>
                   <div class="stepper">
@@ -854,97 +774,129 @@
                     <button type="button" class="stepper-btn" data-step-court="1">${ICON.plus}</button>
                   </div>
                 </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">場館名稱（無預設，將自動記憶常用場館）</label>
-                <input id="match-venue-input" class="input" type="text" placeholder="請輸入場館名稱" value="${esc(ui.venue)}" />
-                ${savedVenues.length > 0 ? `
-                  <div class="chip-row">
-                    ${savedVenues.map(v => `
-                      <span class="chip ${ui.venue === v ? "selected" : ""}">
-                        <span data-pick-venue="${esc(v)}">${esc(v)}</span>
-                        <span class="chip-x" data-del-venue="${esc(v)}" title="移除記憶">${ICON.x}</span>
-                      </span>
-                    `).join("")}
+                <div class="form-group">
+                  <label class="form-label">打球時數（0.5 hr）</label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-step-hours="-0.5" ${ui.hours <= 0.5 ? "disabled" : ""}>${ICON.minus}</button>
+                    <span class="stepper-val mono">${ui.hours} hr</span>
+                    <button type="button" class="stepper-btn" data-step-hours="0.5">${ICON.plus}</button>
                   </div>
-                ` : ""}
+                </div>
               </div>
 
               <div class="grid-2">
                 <div class="form-group">
-                  <label class="form-label">打球時數（0.5 hr 單位）</label>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" data-step-hours="-0.5" ${Number(ui.hours) <= 0.5 ? "disabled" : ""}>${ICON.minus}</button>
-                    <span class="stepper-val mono">${Number(ui.hours)} hr</span>
-                    <button type="button" class="stepper-btn" data-step-hours="0.5">${ICON.plus}</button>
-                  </div>
+                  <label class="form-label">場館名稱（記憶常用）</label>
+                  <input id="venue-input" class="input" type="text" placeholder="輸入場館名稱" value="${esc(ui.venue)}" />
                 </div>
                 <div class="form-group">
-                  <label class="form-label">總場地費 (NT$)</label>
-                  <input id="match-fee" class="input mono" type="number" inputmode="numeric" min="1" value="${ui.totalCourtFee}" required />
+                  <label class="form-label">每顆球單價 (NT$)</label>
+                  <input id="shuttle-price-input" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.shuttlePrice}" />
                 </div>
               </div>
 
-              <div class="form-group">
-                <span class="form-label">場地費快選</span>
-                <div class="chip-row">
-                  ${FEE_PRESETS.map(p => `<button type="button" class="chip mono ${ui.totalCourtFee === p ? "selected" : ""}" data-fee-preset="${p}">$${p}</button>`).join("")}
+              ${savedVenues.length > 0 ? `
+                <div class="form-group" style="margin-top:-6px;">
+                  <div class="chip-row">
+                    ${savedVenues.map(v => `
+                      <span class="chip ${ui.venue === v ? "selected" : ""}">
+                        <span data-pick-venue="${esc(v)}">${esc(v)}</span>
+                        <span class="chip-x" data-del-venue="${esc(v)}">${ICON.x}</span>
+                      </span>
+                    `).join("")}
+                  </div>
                 </div>
-              </div>
+              ` : ""}
 
               <div class="form-group">
-                <label class="form-label">新增球友名單（目前 ${ui.players.length} 人）</label>
-                <div class="player-add-row">
-                  <input id="player-name-input" class="input" type="text" placeholder="輸入球友名稱後按加入" value="${esc(ui.playerInput)}" />
-                  <button type="button" id="add-player-btn" class="btn btn-secondary">加入</button>
+                <label class="form-label">球友出資明細（填入出錢、出球，沒出留 0）</label>
+                ${savedFriends.length > 0 ? `
+                  <div class="chip-row" style="margin-bottom:6px;">
+                    ${savedFriends.map(f => `<button type="button" class="chip" data-fill-friend="${esc(f)}">+ ${esc(f)}</button>`).join("")}
+                  </div>
+                ` : ""}
+                <div class="player-card-list">
+                  ${settlement.items.map((item, idx) => {
+                    const pillCls = item.net > 0 ? "receive" : item.net < 0 ? "owe" : "even";
+                    const pillText = item.net > 0 ? `應收 +$${item.net}` : item.net < 0 ? `應付 -$${Math.abs(item.net)}` : "已扯平";
+                    return `
+                      <div class="player-contrib-card">
+                        <div class="player-contrib-top">
+                          <input class="player-name-edit" type="text" data-player-name="${idx}" value="${esc(item.name)}" placeholder="球友名稱" />
+                          <span class="net-pill mono ${pillCls}">${pillText}</span>
+                        </div>
+                        <div class="contrib-inputs">
+                          <div>
+                            <span class="mini-label">出錢（場地/現金 NT$）</span>
+                            <input class="mini-input mono" type="number" inputmode="numeric" min="0" data-player-cash="${idx}" value="${item.cash || ""}" placeholder="0" />
+                          </div>
+                          <div>
+                            <span class="mini-label">出球（顆數 · 折 $${item.shuttleVal}）</span>
+                            <div class="stepper compact">
+                              <button type="button" class="stepper-btn" data-step-shuttle="${idx}:-1" ${item.shuttles <= 0 ? "disabled" : ""}>${ICON.minus}</button>
+                              <span class="stepper-val mono">${item.shuttles} 顆</span>
+                              <button type="button" class="stepper-btn" data-step-shuttle="${idx}:1">${ICON.plus}</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
                 </div>
-                ${frequentPlayers.length > 0 ? `
-                  <div class="chip-row" style="margin-top:8px;">
-                    ${frequentPlayers.map(fp => {
-                      const added = ui.players.includes(fp);
-                      return `<button type="button" class="chip ${added ? "selected" : ""}" data-toggle-fp="${esc(fp)}">${added ? "已選 " : "+ "}${esc(fp)}</button>`;
-                    }).join("")}
-                  </div>
-                ` : ""}
-                ${ui.players.length > 0 ? `
-                  <div class="player-tags">
-                    ${ui.players.map(p => `<span class="player-tag">${esc(p)} <button type="button" data-remove-player="${esc(p)}">${ICON.x}</button></span>`).join("")}
-                  </div>
-                ` : ""}
               </div>
 
               <div class="form-group">
                 <label class="form-label">記帳標題 / 備註（選填）</label>
-                <input id="match-title" class="input" type="text" placeholder="例如：週三晚間場地費" value="${esc(ui.title)}" />
+                <input id="title-input" class="input" type="text" placeholder="例如：週三晚間場地費" value="${esc(ui.title)}" />
               </div>
 
-              <div class="split-preview">
-                <div>
-                  <div style="font-size:0.8rem;font-weight:600;color:var(--text-secondary);">每人應付試算</div>
-                  <div class="mono" style="font-size:0.76rem;color:var(--text-muted);">${ui.players.length > 0 ? `$${ui.totalCourtFee.toLocaleString()} / ${ui.players.length} 人` : "請先加入球友"}</div>
+              <div class="summary-box">
+                <div class="summary-row">
+                  <span>出錢合計（場地/現金）</span>
+                  <span class="mono" style="font-weight:700;">NT$ ${settlement.totalCash.toLocaleString()}</span>
                 </div>
-                <div class="split-amount mono">NT$ ${roundedPerPerson.toLocaleString()}</div>
+                <div class="summary-row">
+                  <span>出球合計（${settlement.items.reduce((s, i) => s + i.shuttles, 0)} 顆 × $${ui.shuttlePrice}）</span>
+                  <span class="mono" style="font-weight:700;">NT$ ${settlement.totalShuttleCost.toLocaleString()}</span>
+                </div>
+                <div class="summary-row" style="padding-top:6px;border-top:1px solid var(--border-light);font-weight:700;">
+                  <span>總花費 / ${ui.playerCount} 人平分</span>
+                  <span class="mono" style="color:var(--accent);font-size:1.15rem;">每人 NT$ ${settlement.perPerson.toLocaleString()}</span>
+                </div>
+
+                ${settlement.transfers.length > 0 ? `
+                  <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-light);">
+                    <div style="font-size:0.78rem;font-weight:600;color:var(--text-secondary);">平分轉帳建議</div>
+                    <div class="transfer-list">
+                      ${settlement.transfers.map(t => `
+                        <div class="transfer-item">
+                          <span>${esc(t.from)} ${ICON.arrowRight} ${esc(t.to)}</span>
+                          <span class="mono" style="color:var(--accent-ink);">NT$ ${t.amount.toLocaleString()}</span>
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+                ` : ""}
               </div>
 
               <button type="submit" class="btn btn-primary btn-full">儲存這筆記帳</button>
             </form>
           </div>
         `;
-      } else if (ui.activeTab === "history") {
+      } else {
         mainHtml = `
           <section class="stats-grid">
-            <div class="stat-card"><div class="stat-label">開團次數</div><div class="stat-val mono">${myMatches.length} 場</div></div>
-            <div class="stat-card"><div class="stat-label">累計支出</div><div class="stat-val mono">$${totalSpent.toLocaleString()}</div></div>
-            <div class="stat-card"><div class="stat-label">尚待收款</div><div class="stat-val mono ${totalUnpaid > 0 ? "warn" : "accent"}">$${totalUnpaid.toLocaleString()}</div></div>
-            <div class="stat-card"><div class="stat-label">收款進度</div><div class="stat-val mono accent">${collectionRate}%</div></div>
+            <div class="stat-card"><div class="stat-label">記帳筆數</div><div class="stat-val mono">${myRecords.length} 筆</div></div>
+            <div class="stat-card"><div class="stat-label">累計總花費</div><div class="stat-val mono">$${totalSpent.toLocaleString()}</div></div>
+            <div class="stat-card"><div class="stat-label">尚待結清</div><div class="stat-val mono ${totalPending > 0 ? "warn" : "accent"}">$${totalPending.toLocaleString()}</div></div>
+            <div class="stat-card"><div class="stat-label">結清進度</div><div class="stat-val mono accent">${collectionRate}%</div></div>
           </section>
 
           <div class="toolbar">
             <div class="toolbar-row">
               <div class="search-box">
                 <span class="search-icon">${ICON.search}</span>
-                <input id="search-matches-input" class="input" type="search" placeholder="搜尋場館、團名或球友..." value="${esc(ui.searchQuery)}" />
+                <input id="search-input" class="input" type="search" placeholder="搜尋場館、標題或球友..." value="${esc(ui.searchQuery)}" />
               </div>
               <div style="width:136px;flex-shrink:0;">
                 <button type="button" class="picker-btn compact" data-open-select="sort-matches">
@@ -954,213 +906,62 @@
               </div>
             </div>
             <div class="filter-pills">
-              <button type="button" class="filter-pill ${ui.statusFilter === "all" ? "active" : ""}" data-status-filter="all">全部 (${myMatches.length})</button>
-              <button type="button" class="filter-pill ${ui.statusFilter === "unpaid" ? "active" : ""}" data-status-filter="unpaid">尚有未收</button>
-              <button type="button" class="filter-pill ${ui.statusFilter === "settled" ? "active" : ""}" data-status-filter="settled">已結清</button>
+              <button type="button" class="filter-pill ${ui.statusFilter === "all" ? "active" : ""}" data-status-filter="all">全部 (${myRecords.length})</button>
+              <button type="button" class="filter-pill ${ui.statusFilter === "unpaid" ? "active" : ""}" data-status-filter="unpaid">尚有未結清</button>
+              <button type="button" class="filter-pill ${ui.statusFilter === "settled" ? "active" : ""}" data-status-filter="settled">已全數結清</button>
             </div>
           </div>
 
-          ${filteredMatches.length === 0 ? `
-            <div class="empty-state"><strong>尚無開團紀錄</strong><p>前往「開團分帳」分頁建立第一筆紀錄。</p></div>
+          ${filteredRecords.length === 0 ? `
+            <div class="empty-state"><strong>尚無記帳紀錄</strong><p>前往「記帳」分頁新增第一筆平分紀錄。</p></div>
           ` : `
             <div class="list-stack">
-              ${filteredMatches.map(m => {
-                const paidCount = m.participants.filter(p => p.isPaid).length;
-                const unpaid = m.participants.filter(p => !p.isPaid).reduce((s, p) => s + p.amountDue, 0);
-                const pct = m.participants.length > 0 ? Math.round((paidCount / m.participants.length) * 100) : 100;
-                const perPerson = m.participants[0]?.amountDue || 0;
+              ${filteredRecords.map(r => {
+                const pending = r.transfers.filter(t => !t.isPaid).reduce((s, t) => s + t.amount, 0);
                 return `
                   <article class="item-card">
                     <div class="item-head">
                       <div>
-                        <h3 class="item-title">${esc(m.title)}</h3>
+                        <h3 class="item-title">${esc(r.title)}</h3>
                         <div class="item-meta">
-                          <span class="meta-tag">${ICON.calendar} ${esc(m.playDate)}</span>
-                          <span class="meta-tag">${ICON.pin} ${esc(m.venue)}</span>
-                          <span class="meta-tag">${ICON.clock} ${m.courtCount}面 · ${m.hours}hr</span>
+                          <span class="meta-tag">${ICON.calendar} ${esc(r.playDate)}</span>
+                          ${r.venue ? `<span class="meta-tag">${ICON.pin} ${esc(r.venue)}</span>` : ""}
+                          <span class="meta-tag">${ICON.clock} ${r.courtCount}面 · ${r.hours}hr · ${r.players.length}人</span>
                         </div>
                       </div>
                       <div class="fee-col">
-                        <div class="fee-total mono">$${m.totalCourtFee.toLocaleString()}</div>
-                        <div class="fee-sub mono">每人 $${perPerson.toLocaleString()}</div>
+                        <div class="fee-total mono">$${r.totalCost.toLocaleString()}</div>
+                        <div class="fee-sub mono">每人 $${r.perPerson.toLocaleString()}</div>
                       </div>
                     </div>
-                    <div class="progress-wrap">
-                      <div class="progress-head">
-                        <span>已收 ${paidCount} / ${m.participants.length} 人</span>
-                        <span class="mono">${unpaid > 0 ? `待收 $${unpaid.toLocaleString()}` : "全數結清"}</span>
-                      </div>
-                      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-                    </div>
-                    <div class="participant-grid">
-                      ${m.participants.map(p => `
-                        <button type="button" class="participant-btn ${p.isPaid ? "paid" : "unpaid"}" data-toggle-paid="${m.id}:${p.id}">
-                          <span class="p-name">${esc(p.name)}</span>
-                          <span class="p-stat mono">${p.isPaid ? `${ICON.check} 已付` : `$${p.amountDue}`}</span>
-                        </button>
-                      `).join("")}
-                    </div>
-                    <div class="card-actions">
-                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                        <button type="button" class="btn btn-secondary btn-sm" data-copy-match="${m.id}">${ICON.copy} ${ui.copiedId === m.id ? "已複製" : "複製明細"}</button>
-                        ${unpaid > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-mark-all="${m.id}">${ICON.check} 全部已付</button>` : ""}
-                      </div>
-                      <button type="button" class="btn btn-danger-ghost btn-sm" data-delete-match="${m.id}">${ICON.trash} 刪除</button>
-                    </div>
-                  </article>
-                `;
-              }).join("")}
-            </div>
-          `}
-        `;
-      } else {
-        mainHtml = `
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-            <h2 style="font-size:1.05rem;font-weight:700;">揪團廣場</h2>
-            <button type="button" id="toggle-lobby-form" class="btn btn-sm ${ui.lobbyShowForm ? "btn-secondary" : "btn-primary"}">
-              ${ui.lobbyShowForm ? "收起表單" : `${ICON.plus} 我要開團`}
-            </button>
-          </div>
 
-          ${ui.lobbyShowForm ? `
-            <div class="card" style="margin-bottom:16px;">
-              <h3 class="section-title">發起新揪團</h3>
-              ${ui.lobbyError ? `<div class="alert-error">${esc(ui.lobbyError)}</div>` : ""}
-              <form id="lobby-form">
-                <div class="form-group">
-                  <label class="form-label">揪團標題</label>
-                  <input id="lobby-title" class="input" type="text" placeholder="例如：週五晚上歡樂雙打（缺3人）" value="${esc(ui.lobbyTitle)}" />
-                </div>
-                <div class="grid-2">
-                  <div class="form-group">
-                    <label class="form-label">打球日期</label>
-                    <button type="button" class="picker-btn" data-open-date="lobby">
-                      <span class="picker-left">${ICON.calendar} <span class="picker-text mono">${esc(ui.lobbyDate)}</span></span>
-                      ${ICON.chevron}
-                    </button>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">打球時段</label>
-                    <input id="lobby-time-input" class="input mono" type="text" placeholder="19:30 - 21:30" value="${esc(ui.lobbyTime)}" required />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <div class="chip-row" style="margin-top:0;">
-                    ${["09:00 - 11:00", "14:00 - 16:00", "19:00 - 21:00", "19:30 - 21:30", "20:00 - 22:00"].map(ts => `
-                      <button type="button" class="chip mono ${ui.lobbyTime === ts ? "selected" : ""}" data-pick-time="${ts}">${ts}</button>
-                    `).join("")}
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">場館地點（輸入後將記憶常用）</label>
-                  <input id="lobby-venue-input" class="input" type="text" placeholder="請輸入場館名稱" value="${esc(ui.lobbyVenue)}" />
-                  ${savedVenues.length > 0 ? `
-                    <div class="chip-row">
-                      ${savedVenues.map(v => `<button type="button" class="chip ${ui.lobbyVenue === v ? "selected" : ""}" data-pick-lobby-venue="${esc(v)}">${esc(v)}</button>`).join("")}
+                    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
+                      ${r.players.map(p => {
+                        const detail = [];
+                        if (p.cash > 0) detail.push(`出錢$${p.cash}`);
+                        if (p.shuttles > 0) detail.push(`出${p.shuttles}球`);
+                        if (detail.length === 0) detail.push("沒出");
+                        return `<span class="chip">${esc(p.name)}（${detail.join("+")}）</span>`;
+                      }).join("")}
                     </div>
-                  ` : ""}
-                </div>
-                <div class="grid-2">
-                  <div class="form-group">
-                    <label class="form-label">人數上限</label>
-                    <div class="stepper">
-                      <button type="button" class="stepper-btn" data-step-max="-1" ${ui.lobbyMaxPlayers <= 2 ? "disabled" : ""}>${ICON.minus}</button>
-                      <span class="stepper-val mono">${ui.lobbyMaxPlayers} 人</span>
-                      <button type="button" class="stepper-btn" data-step-max="1">${ICON.plus}</button>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">預估總場地費</label>
-                    <input id="lobby-fee" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.lobbyEstFee}" />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">程度說明</label>
-                  <button type="button" class="picker-btn" data-open-select="lobby-level">
-                    <span class="picker-left">
-                      ${levelOpt?.dotColor ? `<span class="picker-dot" style="background:${levelOpt.dotColor}"></span>` : ""}
-                      <span class="picker-text">${esc(ui.lobbyLevel)}</span>
-                    </span>
-                    ${ICON.chevron}
-                  </button>
-                </div>
-                <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-secondary);margin-bottom:14px;cursor:pointer;">
-                  <input id="lobby-join-self" type="checkbox" ${ui.lobbyJoinSelf ? "checked" : ""} />
-                  發布時自己也先佔 1 個名額（+1）
-                </label>
-                <button type="submit" class="btn btn-primary btn-full">發布到揪團廣場</button>
-              </form>
-            </div>
-          ` : ""}
 
-          <div class="toolbar">
-            <div class="search-box">
-              <span class="search-icon">${ICON.search}</span>
-              <input id="search-lobbies-input" class="input" type="search" placeholder="搜尋場館、標題或團主..." value="${esc(ui.lobbySearch)}" />
-            </div>
-            <div class="filter-pills">
-              <button type="button" class="filter-pill ${ui.lobbyFilter === "all" ? "active" : ""}" data-lobby-filter="all">全部 (${store.lobbies.length})</button>
-              <button type="button" class="filter-pill ${ui.lobbyFilter === "open" ? "active" : ""}" data-lobby-filter="open">開放報名 (${openLobbyCount})</button>
-              <button type="button" class="filter-pill ${ui.lobbyFilter === "mine" ? "active" : ""}" data-lobby-filter="mine">我開的 / 已報名</button>
-            </div>
-          </div>
-
-          ${filteredLobbies.length === 0 ? `
-            <div class="empty-state"><strong>目前沒有揪團</strong><p>點擊右上角「我要開團」發起第一場揪團！</p></div>
-          ` : `
-            <div class="list-stack">
-              ${filteredLobbies.map(l => {
-                const isHost = l.hostUserId === user.id;
-                const hasJoined = l.signups.some(s => s.userId === user.id);
-                const count = l.signups.length;
-                const isFull = count >= l.maxPlayers;
-                const pct = Math.min(100, Math.round((count / l.maxPlayers) * 100));
-                const estPer = l.estimatedCourtFee > 0 ? Math.round(l.estimatedCourtFee / Math.max(1, count || l.maxPlayers)) : 0;
-                const badge = l.status === "converted" ? "已轉入分帳" : l.status === "closed" ? "已關閉" : isFull ? "已額滿" : `缺 ${l.maxPlayers - count} 人`;
-                return `
-                  <article class="item-card">
-                    <div class="item-head">
-                      <div>
-                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                          <h3 class="item-title">${esc(l.title)}</h3>
-                          <span class="status-badge ${l.status}">${badge}</span>
-                        </div>
-                        <div class="item-meta">
-                          <span class="meta-tag">${ICON.users} 團主：${esc(l.hostName)}</span>
-                          <span class="meta-tag">${ICON.calendar} ${esc(l.playDate)} · ${esc(l.playTime)}</span>
-                          <span class="meta-tag">${ICON.pin} ${esc(l.venue)}</span>
-                        </div>
-                      </div>
-                      ${l.estimatedCourtFee > 0 ? `
-                        <div class="fee-col">
-                          <div class="fee-total mono">$${l.estimatedCourtFee.toLocaleString()}</div>
-                          <div class="fee-sub mono">預估 $${estPer.toLocaleString()}/人</div>
-                        </div>
-                      ` : ""}
-                    </div>
-                    ${l.levelNote ? `<p style="margin-top:8px;font-size:0.8rem;color:var(--text-secondary);">程度：${esc(l.levelNote)}</p>` : ""}
-                    <div class="progress-wrap">
-                      <div class="progress-head"><span>報名人數：${count} / ${l.maxPlayers} 人</span><span class="mono">${pct}%</span></div>
-                      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-                    </div>
-                    <div class="chip-row">
-                      ${l.signups.length === 0 ? `<span style="font-size:0.8rem;color:var(--text-muted);">目前尚未有人報名</span>` : l.signups.map(s => `<span class="chip ${s.userId === user.id ? "selected" : ""}">${esc(s.playerName)}${s.userId === user.id ? "（我）" : ""}</span>`).join("")}
-                    </div>
-                    <div class="card-actions">
-                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                        ${(!isHost && (l.status === "open" || hasJoined)) ? `
-                          <button type="button" class="btn btn-sm ${hasJoined ? "btn-secondary" : "btn-primary"}" data-join-lobby="${l.id}" ${!hasJoined && isFull ? "disabled" : ""}>
-                            ${hasJoined ? `${ICON.x} 取消報名` : isFull ? "名額已滿" : `${ICON.plus} 我要 +1`}
+                    ${r.transfers.length > 0 ? `
+                      <div class="transfer-list" style="margin-top:12px;">
+                        ${r.transfers.map(t => `
+                          <button type="button" class="transfer-item transfer-btn ${t.isPaid ? "paid" : "unpaid"}" data-toggle-transfer="${r.id}:${t.id}">
+                            <span>${esc(t.from)} 給 ${esc(t.to)}</span>
+                            <span class="mono">${t.isPaid ? `${ICON.check} 已付` : `$${t.amount.toLocaleString()}`}</span>
                           </button>
-                        ` : ""}
-                        ${isHost && l.status !== "converted" ? `<button type="button" class="btn btn-secondary btn-sm" data-convert-lobby="${l.id}">${ICON.arrowRight} 轉入分帳</button>` : ""}
+                        `).join("")}
                       </div>
-                      ${isHost ? `
-                        <div style="display:flex;gap:4px;">
-                          ${l.status !== "converted" ? `<button type="button" class="btn btn-ghost btn-sm" data-toggle-lobby="${l.id}">${l.status === "open" ? "關閉" : "重開"}</button>` : ""}
-                          <button type="button" class="btn btn-danger-ghost btn-sm" data-delete-lobby="${l.id}">${ICON.trash}</button>
-                        </div>
-                      ` : ""}
+                    ` : `<p style="margin-top:10px;font-size:0.8rem;color:var(--paid-text);font-weight:600;">全員出資已扯平</p>`}
+
+                    <div class="card-actions">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm" data-copy-record="${r.id}">${ICON.copy} ${ui.copiedId === r.id ? "已複製" : "複製結算"}</button>
+                        ${pending > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-mark-all="${r.id}">${ICON.check} 全部結清</button>` : ""}
+                      </div>
+                      <button type="button" class="btn btn-danger-ghost btn-sm" data-delete-record="${r.id}">${ICON.trash} 刪除</button>
                     </div>
                   </article>
                 `;
@@ -1175,7 +976,7 @@
           <div class="brand">
             <div class="brand-mark">${ICON.shuttle}</div>
             <div>
-              <span class="brand-title">羽球分帳</span>
+              <span class="brand-title">羽球記帳</span>
               <span class="brand-sub">CourtSplit</span>
             </div>
           </div>
@@ -1196,11 +997,6 @@
           <button type="button" class="bnav-btn ${ui.activeTab === "history" ? "active" : ""}" data-tab="history">
             ${ICON.history}
             <span>帳本</span>
-          </button>
-          <button type="button" class="bnav-btn ${ui.activeTab === "plaza" ? "active" : ""}" data-tab="plaza">
-            ${ICON.plaza}
-            <span>開團廣場</span>
-            ${openLobbyCount > 0 ? `<span class="bnav-badge mono">${openLobbyCount}</span>` : ""}
           </button>
         </nav>
 
@@ -1259,13 +1055,9 @@
         render();
         return;
       }
-
-      // Open Custom Date Picker Sheet
       if (target.dataset.openDate) {
-        const t = target.dataset.openDate;
-        const val = t === "match" ? ui.playDate : ui.lobbyDate;
-        const [y, m] = val.split("-").map(Number);
-        ui.activeSheet = { type: "date", target: t, year: y, month: m - 1 };
+        const [y, m] = ui.playDate.split("-").map(Number);
+        ui.activeSheet = { type: "date", year: y, month: m - 1 };
         render();
         return;
       }
@@ -1277,53 +1069,49 @@
         return;
       }
       if (target.dataset.pickDate && ui.activeSheet?.type === "date") {
-        if (ui.activeSheet.target === "match") ui.playDate = target.dataset.pickDate;
-        else ui.lobbyDate = target.dataset.pickDate;
+        ui.playDate = target.dataset.pickDate;
+        ui.activeSheet = null;
+        render();
+        return;
+      }
+      if (target.dataset.openSelect === "sort-matches") {
+        ui.activeSheet = { type: "select", id: "sort-matches", title: "選擇排序方式", options: SORT_OPTIONS, currentValue: ui.sortBy };
+        render();
+        return;
+      }
+      if (target.dataset.sheetSelect === "sort-matches") {
+        ui.sortBy = target.dataset.value;
         ui.activeSheet = null;
         render();
         return;
       }
 
-      // Open Custom Select Sheet
-      if (target.dataset.openSelect) {
-        const id = target.dataset.openSelect;
-        if (id === "match-hours") {
-          ui.activeSheet = { type: "select", id, title: "選擇打球時數", options: HOUR_OPTIONS, currentValue: ui.hours };
-        } else if (id === "sort-matches") {
-          ui.activeSheet = { type: "select", id, title: "選擇排序方式", options: SORT_OPTIONS, currentValue: ui.sortBy };
-        } else if (id === "lobby-time") {
-          ui.activeSheet = { type: "select", id, title: "選擇打球時段", options: TIME_SLOT_OPTIONS, currentValue: ui.lobbyTime, allowCustom: true, customPlaceholder: "例 20:30 - 22:30" };
-        } else if (id === "lobby-level") {
-          ui.activeSheet = { type: "select", id, title: "選擇程度說明", options: LEVEL_OPTIONS, currentValue: ui.lobbyLevel, allowCustom: true, customPlaceholder: "自訂程度說明..." };
-        }
+      if (target.dataset.stepPlayers) {
+        setPlayerCount(ui.playerCount + Number(target.dataset.stepPlayers));
         render();
         return;
       }
-      if (target.dataset.sheetSelect) {
-        const id = target.dataset.sheetSelect;
-        const val = target.dataset.value;
-        if (id === "match-hours") ui.hours = val;
-        if (id === "sort-matches") ui.sortBy = val;
-        if (id === "lobby-time") ui.lobbyTime = val;
-        if (id === "lobby-level") ui.lobbyLevel = val;
-        ui.activeSheet = null;
+      if (target.dataset.stepCourt) {
+        ui.courtCount = Math.max(1, Math.min(20, ui.courtCount + Number(target.dataset.stepCourt)));
         render();
         return;
       }
-      if (target.dataset.sheetCustomApply) {
-        const id = target.dataset.sheetCustomApply;
-        const inp = document.getElementById("sheet-custom-input");
-        const val = inp ? inp.value.trim() : "";
-        if (val) {
-          if (id === "lobby-time") ui.lobbyTime = val;
-          if (id === "lobby-level") ui.lobbyLevel = val;
-          ui.activeSheet = null;
+      if (target.dataset.stepHours) {
+        const next = Math.max(0.5, Math.min(12, ui.hours + Number(target.dataset.stepHours)));
+        ui.hours = Math.round(next * 2) / 2;
+        render();
+        return;
+      }
+      if (target.dataset.stepShuttle) {
+        const [idxStr, deltaStr] = target.dataset.stepShuttle.split(":");
+        const p = ui.players[Number(idxStr)];
+        if (p) {
+          p.shuttles = Math.max(0, (p.shuttles || 0) + Number(deltaStr));
           render();
         }
         return;
       }
 
-      // Saved venues
       if (target.dataset.pickVenue) {
         ui.venue = target.dataset.pickVenue;
         render();
@@ -1331,178 +1119,111 @@
       }
       if (target.dataset.delVenue) {
         const user = currentUser();
-        if (user) removeSavedVenue(user.id, target.dataset.delVenue);
-        render();
-        return;
-      }
-      if (target.dataset.pickLobbyVenue) {
-        ui.lobbyVenue = target.dataset.pickLobbyVenue;
-        render();
-        return;
-      }
-
-      // Steppers & Presets
-      if (target.dataset.stepCourt) {
-        ui.courtCount = Math.max(1, Math.min(20, ui.courtCount + Number(target.dataset.stepCourt)));
-        render();
-        return;
-      }
-      if (target.dataset.stepHours) {
-        const next = Math.max(0.5, Math.min(12, Number(ui.hours) + Number(target.dataset.stepHours)));
-        ui.hours = String(Math.round(next * 2) / 2);
-        render();
-        return;
-      }
-      if (target.dataset.stepMax) {
-        ui.lobbyMaxPlayers = Math.max(2, Math.min(32, ui.lobbyMaxPlayers + Number(target.dataset.stepMax)));
-        render();
-        return;
-      }
-      if (target.dataset.feePreset) {
-        ui.totalCourtFee = Number(target.dataset.feePreset);
+        if (user) {
+          store.savedVenuesByUser[user.id] = getUserVenues(user.id).filter(v => v !== target.dataset.delVenue);
+          saveStore();
+        }
         render();
         return;
       }
 
-      // Players
-      if (target.id === "add-player-btn") {
-        const name = ui.playerInput.trim();
-        if (name && !ui.players.includes(name)) ui.players.push(name);
-        ui.playerInput = "";
-        ui.formError = "";
-        render();
-        return;
-      }
-      if (target.dataset.toggleFp) {
-        const name = target.dataset.toggleFp;
-        ui.players = ui.players.includes(name) ? ui.players.filter(p => p !== name) : [...ui.players, name];
-        render();
-        return;
-      }
-      if (target.dataset.removePlayer) {
-        ui.players = ui.players.filter(p => p !== target.dataset.removePlayer);
+      // Quick fill a remembered friend name into first default "球友 X" slot
+      if (target.dataset.fillFriend) {
+        const fname = target.dataset.fillFriend;
+        if (!ui.players.some(p => p.name === fname)) {
+          const slot = ui.players.find(p => /^球友\s*\d+$/.test(p.name));
+          if (slot) slot.name = fname;
+        }
         render();
         return;
       }
 
-      // History actions
       if (target.dataset.statusFilter) { ui.statusFilter = target.dataset.statusFilter; render(); return; }
-      if (target.dataset.lobbyFilter) { ui.lobbyFilter = target.dataset.lobbyFilter; render(); return; }
-      if (target.dataset.togglePaid) {
-        const [mid, pid] = target.dataset.togglePaid.split(":");
-        const m = store.matches.find(x => x.id === mid);
-        const p = m?.participants.find(x => x.id === pid);
-        if (p) { p.isPaid = !p.isPaid; saveStore(); render(); }
+
+      if (target.dataset.toggleTransfer) {
+        const [rid, tid] = target.dataset.toggleTransfer.split(":");
+        const r = store.records.find(x => x.id === rid);
+        const t = r?.transfers.find(x => x.id === tid);
+        if (t) { t.isPaid = !t.isPaid; saveStore(); render(); }
         return;
       }
       if (target.dataset.markAll) {
-        const m = store.matches.find(x => x.id === target.dataset.markAll);
-        if (m) { m.participants.forEach(p => p.isPaid = true); saveStore(); render(); }
+        const r = store.records.find(x => x.id === target.dataset.markAll);
+        if (r) { r.transfers.forEach(t => t.isPaid = true); saveStore(); render(); }
         return;
       }
-      if (target.dataset.deleteMatch) {
-        store.matches = store.matches.filter(x => x.id !== target.dataset.deleteMatch);
+      if (target.dataset.deleteRecord) {
+        store.records = store.records.filter(x => x.id !== target.dataset.deleteRecord);
         saveStore();
         render();
         return;
       }
-      if (target.dataset.copyMatch) {
-        const m = store.matches.find(x => x.id === target.dataset.copyMatch);
-        if (m && navigator.clipboard) {
-          const per = m.participants[0]?.amountDue || 0;
+      if (target.dataset.copyRecord) {
+        const r = store.records.find(x => x.id === target.dataset.copyRecord);
+        if (r && navigator.clipboard) {
           const lines = [
-            `[羽球分帳] ${m.title} (${m.playDate})`,
-            `場館：${m.venue}（${m.courtCount}面場 / ${m.hours}小時）`,
-            `總場地費：$${m.totalCourtFee} / ${m.participants.length}人 = 每人 $${per}`,
+            `[羽球記帳] ${r.title} (${r.playDate})`,
+            r.venue ? `場館：${r.venue}（${r.courtCount}面 / ${r.hours}小時）` : `規格：${r.courtCount}面 / ${r.hours}小時`,
+            `總花費：$${r.totalCost} / ${r.players.length}人 = 每人 $${r.perPerson}`,
             "",
-            ...m.participants.map(p => `- ${p.name}：$${p.amountDue}（${p.isPaid ? "已付" : "未付"}）`)
+            ...r.transfers.map(t => `- ${t.from} 給 ${t.to}：$${t.amount}（${t.isPaid ? "已付" : "未付"}）`)
           ];
           navigator.clipboard.writeText(lines.join("\n"));
-          ui.copiedId = m.id;
+          ui.copiedId = r.id;
           render();
           setTimeout(() => { ui.copiedId = null; render(); }, 1800);
         }
-        return;
-      }
-
-      // Plaza actions
-      if (target.id === "toggle-lobby-form") {
-        ui.lobbyShowForm = !ui.lobbyShowForm;
-        render();
-        return;
-      }
-      if (target.dataset.pickTime) {
-        ui.lobbyTime = target.dataset.pickTime;
-        render();
-        return;
-      }
-      if (target.dataset.joinLobby) {
-        const user = currentUser();
-        const l = store.lobbies.find(x => x.id === target.dataset.joinLobby);
-        if (!l || !user || l.hostUserId === user.id) return;
-        const idx = l.signups.findIndex(s => s.userId === user.id);
-        if (idx >= 0) l.signups.splice(idx, 1);
-        else if (l.status === "open" && l.signups.length < l.maxPlayers) l.signups.push({ userId: user.id, playerName: user.displayName });
-        saveStore();
-        render();
-        return;
-      }
-      if (target.dataset.toggleLobby) {
-        const l = store.lobbies.find(x => x.id === target.dataset.toggleLobby);
-        if (l) { l.status = l.status === "open" ? "closed" : "open"; saveStore(); render(); }
-        return;
-      }
-      if (target.dataset.deleteLobby) {
-        store.lobbies = store.lobbies.filter(x => x.id !== target.dataset.deleteLobby);
-        saveStore();
-        render();
-        return;
-      }
-      if (target.dataset.convertLobby) {
-        const user = currentUser();
-        const l = store.lobbies.find(x => x.id === target.dataset.convertLobby);
-        if (!l || !user || l.signups.length === 0) return;
-        const fee = l.estimatedCourtFee > 0 ? l.estimatedCourtFee : 1000;
-        const per = Math.round(fee / l.signups.length);
-        store.matches.unshift({
-          id: uid(), userId: user.id, title: l.title, playDate: l.playDate,
-          venue: l.venue, courtCount: 1, hours: 2, totalCourtFee: fee,
-          notes: `從揪團廣場轉入（${l.playTime}）`,
-          participants: l.signups.map(s => ({ id: uid(), name: s.playerName, amountDue: per, isPaid: false }))
-        });
-        l.status = "converted";
-        ui.activeTab = "history";
-        saveStore();
-        render();
       }
     });
 
     document.addEventListener("input", (e) => {
       const t = e.target;
-      if (t.id === "match-venue-input") ui.venue = t.value;
-      if (t.id === "match-title") ui.title = t.value;
-      if (t.id === "match-fee") { ui.totalCourtFee = Math.max(0, Number(t.value) || 0); render(); }
-      if (t.id === "player-name-input") ui.playerInput = t.value;
-      if (t.id === "search-matches-input") { ui.searchQuery = t.value; render(); }
-      if (t.id === "lobby-title") ui.lobbyTitle = t.value;
-      if (t.id === "lobby-time-input") ui.lobbyTime = t.value;
-      if (t.id === "lobby-venue-input") ui.lobbyVenue = t.value;
-      if (t.id === "lobby-fee") ui.lobbyEstFee = Math.max(0, Number(t.value) || 0);
-      if (t.id === "lobby-join-self") ui.lobbyJoinSelf = t.checked;
-      if (t.id === "search-lobbies-input") { ui.lobbySearch = t.value; render(); }
+      if (t.id === "venue-input") ui.venue = t.value;
+      if (t.id === "title-input") ui.title = t.value;
+      if (t.id === "shuttle-price-input") { ui.shuttlePrice = Math.max(0, Number(t.value) || 0); render(); }
+      if (t.id === "search-input") { ui.searchQuery = t.value; render(); }
+
+      if (t.dataset.playerName !== undefined) {
+        const idx = Number(t.dataset.playerName);
+        if (ui.players[idx]) ui.players[idx].name = t.value;
+      }
+      if (t.dataset.playerCash !== undefined) {
+        const idx = Number(t.dataset.playerCash);
+        if (ui.players[idx]) {
+          ui.players[idx].paidCash = Math.max(0, Number(t.value) || 0);
+          // Re-render only summary & net pills without losing input focus
+          const s = computeSettlement(ui.players, ui.shuttlePrice);
+          const cards = document.querySelectorAll(".player-contrib-card");
+          s.items.forEach((item, i) => {
+            const pill = cards[i]?.querySelector(".net-pill");
+            if (pill) {
+              pill.className = `net-pill mono ${item.net > 0 ? "receive" : item.net < 0 ? "owe" : "even"}`;
+              pill.textContent = item.net > 0 ? `應收 +$${item.net}` : item.net < 0 ? `應付 -$${Math.abs(item.net)}` : "已扯平";
+            }
+          });
+          const summaryBox = document.querySelector(".summary-box");
+          if (summaryBox) {
+            summaryBox.innerHTML = `
+              <div class="summary-row"><span>出錢合計（場地/現金）</span><span class="mono" style="font-weight:700;">NT$ ${s.totalCash.toLocaleString()}</span></div>
+              <div class="summary-row"><span>出球合計（${s.items.reduce((acc, i) => acc + i.shuttles, 0)} 顆 × $${ui.shuttlePrice}）</span><span class="mono" style="font-weight:700;">NT$ ${s.totalShuttleCost.toLocaleString()}</span></div>
+              <div class="summary-row" style="padding-top:6px;border-top:1px solid var(--border-light);font-weight:700;"><span>總花費 / ${ui.playerCount} 人平分</span><span class="mono" style="color:var(--accent);font-size:1.15rem;">每人 NT$ ${s.perPerson.toLocaleString()}</span></div>
+              ${s.transfers.length > 0 ? `
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-light);">
+                  <div style="font-size:0.78rem;font-weight:600;color:var(--text-secondary);">平分轉帳建議</div>
+                  <div class="transfer-list">
+                    ${s.transfers.map(tr => `<div class="transfer-item"><span>${esc(tr.from)} ${ICON.arrowRight} ${esc(tr.to)}</span><span class="mono" style="color:var(--accent-ink);">NT$ ${tr.amount.toLocaleString()}</span></div>`).join("")}
+                  </div>
+                </div>
+              ` : ""}
+            `;
+          }
+        }
+      }
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && ui.activeSheet) {
         ui.activeSheet = null;
-        render();
-      }
-      if (e.key === "Enter" && e.target.id === "player-name-input") {
-        e.preventDefault();
-        const name = ui.playerInput.trim();
-        if (name && !ui.players.includes(name)) ui.players.push(name);
-        ui.playerInput = "";
-        ui.formError = "";
         render();
       }
     });
@@ -1531,42 +1252,36 @@
         }
       }
 
-      if (e.target.id === "match-form") {
+      if (e.target.id === "record-form") {
         const user = currentUser();
+        const s = computeSettlement(ui.players, ui.shuttlePrice);
+        if (s.totalCost <= 0) {
+          ui.formError = "請至少填入一位球友的「出錢」或「出球」";
+          render();
+          return;
+        }
         const cleanVenue = ui.venue.trim();
-        if (!cleanVenue && !ui.title.trim()) { ui.formError = "請輸入場館名稱或開團標題"; render(); return; }
-        if (ui.totalCourtFee <= 0) { ui.formError = "總場地費需大於 0"; render(); return; }
-        if (ui.players.length === 0) { ui.formError = "請至少加入 1 位球友"; render(); return; }
         if (cleanVenue) rememberVenue(user.id, cleanVenue);
-        const per = Math.round(ui.totalCourtFee / ui.players.length);
-        store.matches.unshift({
-          id: uid(), userId: user.id,
-          title: ui.title.trim() || `${cleanVenue} 羽球團`,
-          playDate: ui.playDate, venue: cleanVenue || ui.title.trim(),
-          courtCount: ui.courtCount, hours: ui.hours, totalCourtFee: ui.totalCourtFee,
-          notes: "",
-          participants: ui.players.map(n => ({ id: uid(), name: n, amountDue: per, isPaid: false }))
-        });
-        ui.title = ""; ui.players = []; ui.formError = ""; ui.activeTab = "history";
-        saveStore();
-        render();
-      }
+        rememberFriends(user.id, s.items.map(i => i.name));
 
-      if (e.target.id === "lobby-form") {
-        const user = currentUser();
-        const cleanVenue = ui.lobbyVenue.trim();
-        if (!cleanVenue && !ui.lobbyTitle.trim()) { ui.lobbyError = "請輸入場館地點或揪團標題"; render(); return; }
-        if (cleanVenue) rememberVenue(user.id, cleanVenue);
-        store.lobbies.unshift({
-          id: uid(), hostUserId: user.id, hostName: user.displayName,
-          title: ui.lobbyTitle.trim() || `${cleanVenue} 揪打羽球`,
-          playDate: ui.lobbyDate, playTime: ui.lobbyTime,
-          venue: cleanVenue || ui.lobbyTitle.trim(),
-          levelNote: ui.lobbyLevel, maxPlayers: ui.lobbyMaxPlayers,
-          estimatedCourtFee: ui.lobbyEstFee, status: "open",
-          signups: ui.lobbyJoinSelf ? [{ userId: user.id, playerName: user.displayName }] : []
+        store.records.unshift({
+          id: uid(),
+          userId: user.id,
+          title: ui.title.trim() || (cleanVenue ? `${cleanVenue} 羽球記帳` : `${ui.playDate} 羽球記帳`),
+          playDate: ui.playDate,
+          venue: cleanVenue,
+          courtCount: ui.courtCount,
+          hours: ui.hours,
+          totalCost: s.totalCost,
+          perPerson: s.perPerson,
+          players: s.items.map(i => ({ name: i.name.trim() || "球友", cash: i.cash, shuttles: i.shuttles })),
+          transfers: s.transfers
         });
-        ui.lobbyTitle = ""; ui.lobbyError = ""; ui.lobbyShowForm = false;
+
+        ui.title = "";
+        ui.formError = "";
+        ui.players = makeDefaultPlayers(ui.playerCount);
+        ui.activeTab = "history";
         saveStore();
         render();
       }
