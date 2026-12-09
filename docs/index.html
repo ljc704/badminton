@@ -231,6 +231,7 @@
       background: var(--bg-subtle); border: 1px solid var(--border-light);
     }
     .summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; margin-bottom: 6px; gap: 8px; }
+    .summary-row span { white-space: nowrap; }
     .summary-row:last-child { margin-bottom: 0; }
     .transfer-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
     .transfer-item {
@@ -304,6 +305,10 @@
       padding: 18px 18px 20px; max-height: 84dvh; overflow-y: auto;
       animation: slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    .sheet-backdrop.no-anim,
+    .sheet-backdrop.no-anim .sheet-panel {
+      animation: none !important;
+    }
     .sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .sheet-title { font-size: 1rem; font-weight: 700; }
     .sheet-option {
@@ -352,6 +357,7 @@
 </head>
 <body>
   <div id="app" class="phone-shell"></div>
+  <div id="sheet-root"></div>
 
   <script>
     const STORAGE_KEY = "courtsplit_pwa_v6";
@@ -824,8 +830,8 @@
                 <div class="summary-row"><span>場地費（${split.courtPayerNames.length > 0 ? esc(split.courtPayerNames.join("、")) : "未選"}）</span><span class="mono" style="font-weight:700;">NT$ ${split.courtFee.toLocaleString()}</span></div>
                 <div class="summary-row"><span>球費（${split.shuttlePayerNames.length > 0 ? esc(split.shuttlePayerNames.join("、")) : "未選"}）</span><span class="mono" style="font-weight:700;">NT$ ${split.shuttleCost.toLocaleString()}</span></div>
                 <div class="summary-row" style="padding-top:6px;border-top:1px solid var(--border-light);font-weight:700;">
-                  <span>總花費 $${split.totalCost.toLocaleString()} / ${ui.players.length} 人平分</span>
-                  <span class="mono" style="color:var(--accent);font-size:1.15rem;">每人 NT$ ${split.perPerson.toLocaleString()}</span>
+                  <span>總計 $${split.totalCost.toLocaleString()} ÷ ${ui.players.length} 人</span>
+                  <span class="mono" style="color:var(--accent);font-size:1.08rem;">每人 $${split.perPerson.toLocaleString()}</span>
                 </div>
                 ${split.transfers.length > 0 ? `
                   <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-light);">
@@ -952,9 +958,21 @@
             <span>帳本</span>
           </button>
         </nav>
-
-        ${renderBottomSheet()}
       `;
+    }
+
+    function renderSheet(animate = true) {
+      const root = document.getElementById("sheet-root");
+      if (!root) return;
+      if (!ui.activeSheet) {
+        root.innerHTML = "";
+        return;
+      }
+      let html = renderBottomSheet();
+      if (!animate) {
+        html = html.replace('class="sheet-backdrop"', 'class="sheet-backdrop no-anim"');
+      }
+      root.innerHTML = html;
     }
 
     function updateSummaryOnly() {
@@ -965,8 +983,8 @@
         <div class="summary-row"><span>場地費（${s.courtPayerNames.length > 0 ? esc(s.courtPayerNames.join("、")) : "未選"}）</span><span class="mono" style="font-weight:700;">NT$ ${s.courtFee.toLocaleString()}</span></div>
         <div class="summary-row"><span>球費（${s.shuttlePayerNames.length > 0 ? esc(s.shuttlePayerNames.join("、")) : "未選"}）</span><span class="mono" style="font-weight:700;">NT$ ${s.shuttleCost.toLocaleString()}</span></div>
         <div class="summary-row" style="padding-top:6px;border-top:1px solid var(--border-light);font-weight:700;">
-          <span>總花費 $${s.totalCost.toLocaleString()} / ${ui.players.length} 人平分</span>
-          <span class="mono" style="color:var(--accent);font-size:1.15rem;">每人 NT$ ${s.perPerson.toLocaleString()}</span>
+          <span>總計 $${s.totalCost.toLocaleString()} ÷ ${ui.players.length} 人</span>
+          <span class="mono" style="color:var(--accent);font-size:1.08rem;">每人 $${s.perPerson.toLocaleString()}</span>
         </div>
         ${s.transfers.length > 0 ? `
           <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-light);">
@@ -988,10 +1006,10 @@
     }
 
     document.addEventListener("click", async (e) => {
-      if (e.target.dataset && e.target.dataset.closeSheet) { ui.activeSheet = null; render(); return; }
+      if (e.target.dataset && e.target.dataset.closeSheet) { ui.activeSheet = null; renderSheet(); render(); return; }
       const closeBtn = e.target.closest("[data-close-sheet]");
-      if (closeBtn && !e.target.closest(".sheet-panel")) { ui.activeSheet = null; render(); return; }
-      if (closeBtn && closeBtn.tagName === "BUTTON") { ui.activeSheet = null; render(); return; }
+      if (closeBtn && !e.target.closest(".sheet-panel")) { ui.activeSheet = null; renderSheet(); render(); return; }
+      if (closeBtn && closeBtn.tagName === "BUTTON") { ui.activeSheet = null; renderSheet(); render(); return; }
 
       const target = e.target.closest("button, [data-del-roster-friend]");
       if (!target) return;
@@ -1003,7 +1021,7 @@
           deferredPrompt = null;
         } else {
           ui.activeSheet = { type: "install" };
-          render();
+          renderSheet(true);
         }
         return;
       }
@@ -1013,30 +1031,32 @@
       if (target.dataset.openDate) {
         const [y, m] = ui.playDate.split("-").map(Number);
         ui.activeSheet = { type: "date", year: y, month: m - 1 };
-        render();
+        renderSheet(true);
         return;
       }
       if (target.dataset.calNav && ui.activeSheet?.type === "date") {
         const dt = new Date(ui.activeSheet.year, ui.activeSheet.month + Number(target.dataset.calNav), 1);
         ui.activeSheet.year = dt.getFullYear();
         ui.activeSheet.month = dt.getMonth();
-        render();
+        renderSheet(false);
         return;
       }
       if (target.dataset.pickDate && ui.activeSheet?.type === "date") {
         ui.playDate = target.dataset.pickDate;
         ui.activeSheet = null;
+        renderSheet();
         render();
         return;
       }
       if (target.dataset.openSelect === "sort-matches") {
         ui.activeSheet = { type: "select", id: "sort-matches", title: "選擇排序方式", options: SORT_OPTIONS, currentValue: ui.sortBy };
-        render();
+        renderSheet(true);
         return;
       }
       if (target.dataset.sheetSelect === "sort-matches") {
         ui.sortBy = target.dataset.value;
         ui.activeSheet = null;
+        renderSheet();
         render();
         return;
       }
@@ -1048,33 +1068,33 @@
         } else {
           ui.activeSheet = { type: "amount", target: t, draft: ui.shuttlePrice > 0 ? String(ui.shuttlePrice) : "", draftCount: ui.shuttleCount };
         }
-        render();
+        renderSheet(true);
         return;
       }
       if (target.dataset.kpCount && ui.activeSheet?.type === "amount") {
         ui.activeSheet.draftCount = Math.max(0, (ui.activeSheet.draftCount || 0) + Number(target.dataset.kpCount));
-        render();
+        renderSheet(false);
         return;
       }
       if (target.dataset.kpPreset !== undefined && ui.activeSheet?.type === "amount") {
         ui.activeSheet.draft = String(target.dataset.kpPreset);
-        render();
+        renderSheet(false);
         return;
       }
       if (target.dataset.kpDigit && ui.activeSheet?.type === "amount") {
         const next = (ui.activeSheet.draft === "0" ? "" : ui.activeSheet.draft) + target.dataset.kpDigit;
         if (next.length <= 6) ui.activeSheet.draft = next;
-        render();
+        renderSheet(false);
         return;
       }
       if (target.dataset.kpAction && ui.activeSheet?.type === "amount") {
         const act = target.dataset.kpAction;
         if (act === "clear") {
           ui.activeSheet.draft = "";
-          render();
+          renderSheet(false);
         } else if (act === "back") {
           ui.activeSheet.draft = ui.activeSheet.draft.slice(0, -1);
-          render();
+          renderSheet(false);
         } else if (act === "confirm") {
           const val = Math.max(0, Math.round(Number(ui.activeSheet.draft) || 0));
           if (ui.activeSheet.target === "court") {
@@ -1084,23 +1104,26 @@
             ui.shuttleCount = Math.max(0, ui.activeSheet.draftCount || 0);
           }
           ui.activeSheet = null;
+          renderSheet();
           render();
         }
         return;
       }
 
-      if (target.dataset.openRoster) { ui.activeSheet = { type: "roster" }; render(); return; }
+      if (target.dataset.openRoster) { ui.activeSheet = { type: "roster" }; renderSheet(true); return; }
       if (target.id === "roster-add-btn") {
         if (ui.rosterInput.trim()) {
           addFriendToList(ui.rosterInput);
           ui.rosterInput = "";
           saveStore();
+          renderSheet(false);
           render();
         }
         return;
       }
       if (target.dataset.delRosterFriend) {
         removeFriendFromList(target.dataset.delRosterFriend);
+        renderSheet(false);
         render();
         return;
       }
