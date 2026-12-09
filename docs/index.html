@@ -704,18 +704,27 @@
             <h2 class="section-title">${ICON.calc} 羽球記帳</h2>
             ${ui.formError ? `<div class="alert-error">${esc(ui.formError)}</div>` : ""}
             <form id="record-form">
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label">打球日期</label>
-                  <button type="button" class="picker-btn" data-open-date="true">
-                    <span class="picker-left">${ICON.calendar} <span class="picker-text mono">${esc(ui.playDate)}</span></span>
-                    ${ICON.chevron}
-                  </button>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">場地費 (NT$)</label>
-                  <input id="court-fee-input" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.courtFee || ""}" placeholder="0" />
-                </div>
+              <div class="form-group">
+                <label class="form-label">打球日期</label>
+                <button type="button" class="picker-btn" data-open-date="true">
+                  <span class="picker-left">${ICON.calendar} <span class="picker-text mono">${esc(ui.playDate)}</span></span>
+                  ${ICON.chevron}
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">場館名稱（記憶常用）</label>
+                <input id="venue-input" class="input" type="text" placeholder="請輸入場館名稱" value="${esc(ui.venue)}" />
+                ${savedVenues.length > 0 ? `
+                  <div class="chip-row">
+                    ${savedVenues.map(v => `
+                      <span class="chip ${ui.venue === v ? "selected" : ""}">
+                        <span data-pick-venue="${esc(v)}">${esc(v)}</span>
+                        <span class="chip-x" data-del-venue="${esc(v)}">${ICON.x}</span>
+                      </span>
+                    `).join("")}
+                  </div>
+                ` : ""}
               </div>
 
               <div class="grid-2">
@@ -737,6 +746,11 @@
                 </div>
               </div>
 
+              <div class="form-group">
+                <label class="form-label" for="court-fee-input">場地多少錢 (NT$)</label>
+                <input id="court-fee-input" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.courtFee || ""}" placeholder="請輸入場地總金額，例如 1000" />
+              </div>
+
               <div class="grid-2">
                 <div class="form-group">
                   <label class="form-label">用球數（顆）</label>
@@ -747,24 +761,9 @@
                   </div>
                 </div>
                 <div class="form-group">
-                  <label class="form-label">每顆單價 (NT$)</label>
+                  <label class="form-label">每顆球多少錢 (NT$)</label>
                   <input id="shuttle-price-input" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.shuttlePrice || ""}" placeholder="60" />
                 </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">場館名稱（記憶常用）</label>
-                <input id="venue-input" class="input" type="text" placeholder="請輸入場館名稱" value="${esc(ui.venue)}" />
-                ${savedVenues.length > 0 ? `
-                  <div class="chip-row">
-                    ${savedVenues.map(v => `
-                      <span class="chip ${ui.venue === v ? "selected" : ""}">
-                        <span data-pick-venue="${esc(v)}">${esc(v)}</span>
-                        <span class="chip-x" data-del-venue="${esc(v)}">${ICON.x}</span>
-                      </span>
-                    `).join("")}
-                  </div>
-                ` : ""}
               </div>
 
               <div class="form-group">
