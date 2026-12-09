@@ -2,422 +2,496 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>羽球分帳 CourtSplit｜場地費均分與揪團廣場</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>羽球分帳 CourtSplit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: hsl(156, 20%, 96.5%);
+      --bg-outer: hsl(160, 14%, 92%);
+      --bg-canvas: hsl(156, 18%, 97%);
       --bg-surface: hsl(0, 0%, 100%);
-      --bg-subtle: hsl(156, 16%, 94%);
+      --bg-subtle: hsl(156, 14%, 94%);
       --text-primary: hsl(215, 28%, 14%);
       --text-secondary: hsl(215, 16%, 42%);
-      --text-muted: hsl(215, 14%, 56%);
-      --border-light: hsl(160, 14%, 88%);
+      --text-muted: hsl(215, 12%, 58%);
+      --border-light: hsl(160, 14%, 89%);
       --border-strong: hsl(160, 14%, 78%);
       --accent: hsl(174, 78%, 26%);
       --accent-hover: hsl(174, 80%, 21%);
       --accent-soft: hsl(171, 68%, 94%);
       --accent-ink: hsl(174, 82%, 19%);
       --paid-bg: hsl(142, 72%, 93%);
-      --paid-text: hsl(142, 72%, 26%);
-      --unpaid-bg: hsl(42, 92%, 92%);
-      --unpaid-text: hsl(32, 86%, 32%);
+      --paid-text: hsl(142, 72%, 25%);
+      --unpaid-bg: hsl(40, 92%, 92%);
+      --unpaid-text: hsl(30, 86%, 32%);
       --danger-bg: hsl(350, 88%, 95%);
       --danger-text: hsl(346, 76%, 40%);
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 12px 32px -6px rgba(15, 23, 42, 0.1);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+      --shadow-sheet: 0 -8px 32px rgba(15, 23, 42, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
       --radius-full: 9999px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       min-height: 100%;
-      background-color: var(--bg-canvas);
+      background: var(--bg-outer);
       color: var(--text-primary);
       font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, textarea { font-family: inherit; }
+    button, input { font-family: inherit; }
 
     .mono {
       font-family: "JetBrains Mono", monospace;
       font-variant-numeric: tabular-nums;
     }
 
+    /* Mobile-First App Shell */
+    .phone-shell {
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-canvas);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Top Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-light);
-    }
-
-    .topbar-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 12px 20px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .brand { display: flex; align-items: center; gap: 10px; }
-
     .brand-mark {
-      width: 36px; height: 36px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #ffffff;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent); color: #fff;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: -2px; }
+
+    .main-scroll {
+      flex: 1;
+      padding: 16px 16px 96px;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-light);
       display: grid;
-      place-items: center;
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
-      flex-shrink: 0;
-    }
-
-    .brand-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
-    .brand-sub { font-size: 0.74rem; color: var(--text-muted); display: block; margin-top: -2px; }
-
-    .nav-tabs {
-      display: inline-flex;
-      align-items: center;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
       gap: 4px;
-      background: var(--bg-subtle);
-      padding: 4px;
-      border-radius: var(--radius-md);
     }
 
-    .nav-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .bnav-btn {
       border: none;
       background: transparent;
-      padding: 7px 14px;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .nav-tab:hover { color: var(--text-primary); }
-    .nav-tab.active {
-      background: var(--bg-surface);
-      color: var(--accent-ink);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .nav-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
       font-size: 0.72rem;
-      padding: 1px 6px;
-      border-radius: var(--radius-full);
-      background: var(--accent-soft);
-      color: var(--accent-ink);
-      font-weight: 700;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease, background 0.15s ease;
     }
 
-    .container { max-width: 1160px; margin: 0 auto; padding: 24px 20px 64px; }
+    .bnav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
 
-    /* Auth */
-    .auth-wrapper { min-height: calc(100vh - 68px); display: grid; place-items: center; padding: 28px 20px; }
-    .auth-card {
-      width: 100%; max-width: 420px;
+    .bnav-badge {
+      position: absolute;
+      top: 4px;
+      right: 22%;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: var(--radius-full);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Auth Screen */
+    .auth-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+
+    .card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
     }
-    .auth-header { text-align: center; margin-bottom: 22px; }
-    .auth-header h1 { font-size: 1.4rem; font-weight: 700; margin-top: 12px; }
-    .auth-header p { font-size: 0.86rem; color: var(--text-secondary); margin-top: 6px; }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
 
     .segmented {
       display: grid; grid-template-columns: 1fr 1fr;
-      background: var(--bg-subtle); padding: 4px; border-radius: var(--radius-md); margin-bottom: 18px;
+      background: var(--bg-subtle); padding: 4px; border-radius: var(--radius-sm); margin-bottom: 16px;
     }
     .segmented-btn {
-      border: none; background: transparent; padding: 8px 12px; border-radius: 9px;
-      font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); cursor: pointer;
+      border: none; background: transparent; padding: 9px 10px; border-radius: 7px;
+      font-size: 0.86rem; font-weight: 600; color: var(--text-secondary); cursor: pointer;
     }
     .segmented-btn.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
 
-    /* Forms */
+    /* Form Controls */
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .form-label { font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
+    .form-label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
     .input {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm); background: var(--bg-surface);
-      color: var(--text-primary); font-size: 0.92rem;
+      width: 100%; height: 44px; padding: 0 12px;
+      border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+      background: var(--bg-surface); color: var(--text-primary); font-size: 0.94rem;
     }
     .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
 
-    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .input-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Custom Picker Trigger */
+    .picker-btn {
+      width: 100%; height: 44px; padding: 0 12px;
+      border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+      background: var(--bg-surface); color: var(--text-primary); font-size: 0.92rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; text-align: left;
+    }
+    .picker-btn.compact { height: 36px; padding: 0 10px; font-size: 0.82rem; font-weight: 600; }
+    .picker-btn:active { background: var(--bg-subtle); }
+    .picker-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .picker-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .picker-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Stepper */
+    .stepper {
+      height: 44px; display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+      background: var(--bg-surface); padding: 4px;
+    }
+    .stepper-btn {
+      width: 34px; height: 34px; border: none; border-radius: 7px;
+      background: var(--bg-subtle); color: var(--text-primary);
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+    }
+    .stepper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .stepper-val { font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
 
     /* Buttons */
     .btn {
+      height: 44px; padding: 0 16px; border-radius: var(--radius-sm);
+      font-size: 0.92rem; font-weight: 600; border: 1px solid transparent;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 16px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600;
-      border: 1px solid transparent; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: all 0.15s ease;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-sm { height: 36px; padding: 0 12px; font-size: 0.82rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:active { background: var(--accent-hover); }
     .btn-secondary { background: var(--bg-surface); border-color: var(--border-light); color: var(--text-primary); }
-    .btn-secondary:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--border-strong); }
-    .btn-ghost { background: transparent; color: var(--text-secondary); padding: 6px 10px; }
-    .btn-ghost:hover:not(:disabled) { background: var(--bg-subtle); color: var(--text-primary); }
-    .btn-danger-ghost { background: transparent; color: var(--danger-text); padding: 6px 10px; }
-    .btn-danger-ghost:hover:not(:disabled) { background: var(--danger-bg); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); padding: 0 10px; }
+    .btn-danger-ghost { background: transparent; color: var(--danger-text); padding: 0 10px; }
     .btn-full { width: 100%; }
-    .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
 
-    .alert-error {
-      padding: 10px 12px; border-radius: var(--radius-sm);
-      background: var(--danger-bg); color: var(--danger-text);
-      font-size: 0.85rem; font-weight: 500; margin-bottom: 14px;
-    }
-
-    .demo-divider {
-      display: flex; align-items: center; gap: 10px; margin: 18px 0 14px;
-      color: var(--text-muted); font-size: 0.8rem;
-    }
-    .demo-divider::before, .demo-divider::after { content: ""; flex: 1; height: 1px; background: var(--border-light); }
-
-    /* Stats & Workspace */
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
-    .stat-card {
-      background: var(--bg-surface); border: 1px solid var(--border-light);
-      border-radius: var(--radius-md); padding: 16px 18px; box-shadow: var(--shadow-sm);
-    }
-    .stat-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
-    .stat-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
-    .stat-value.accent { color: var(--accent); }
-    .stat-value.warn { color: var(--unpaid-text); }
-
-    .workspace-grid { display: grid; grid-template-columns: 420px 1fr; gap: 24px; align-items: start; }
-    .panel {
-      background: var(--bg-surface); border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 22px;
-    }
-    .panel-title { font-size: 1.06rem; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-
+    /* Chips */
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .chip-btn {
-      padding: 5px 10px; border-radius: var(--radius-full); border: 1px solid var(--border-light);
-      background: var(--bg-subtle); color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-light); background: var(--bg-subtle);
+      color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; cursor: pointer;
     }
-    .chip-btn:hover, .chip-btn.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+    .chip.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+    .chip-x {
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-left: 2px; opacity: 0.6;
+    }
 
     .player-add-row { display: flex; gap: 8px; }
     .player-add-row .input { flex: 1; min-width: 0; }
 
-    .player-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .player-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
     .player-tag {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
       border-radius: var(--radius-full); background: var(--accent-soft); color: var(--accent-ink);
       font-size: 0.84rem; font-weight: 600;
     }
-    .player-tag button { border: none; background: transparent; color: var(--accent-ink); cursor: pointer; font-weight: 700; }
+    .player-tag button { border: none; background: transparent; color: var(--accent-ink); cursor: pointer; display: inline-flex; }
 
+    /* Split Preview */
     .split-preview {
-      margin: 18px 0; padding: 16px; border-radius: var(--radius-md);
+      margin: 16px 0; padding: 14px 16px; border-radius: var(--radius-md);
       background: var(--bg-subtle); border: 1px solid var(--border-light);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .split-preview-label { font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; }
-    .split-preview-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
-    .split-preview-amount { font-size: 1.6rem; font-weight: 700; color: var(--accent); text-align: right; }
+    .split-amount { font-size: 1.55rem; font-weight: 700; color: var(--accent); }
 
-    /* Toolbar & Cards */
-    .history-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 16px;
+    /* Stats Strip (2x2 on mobile) */
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-card {
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); padding: 12px 14px;
     }
-    .filter-tabs {
-      display: inline-flex; background: var(--bg-surface);
-      border: 1px solid var(--border-light); padding: 3px; border-radius: var(--radius-sm);
-    }
-    .filter-tab {
-      border: none; background: transparent; padding: 6px 11px; border-radius: 6px;
-      font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); cursor: pointer;
-    }
-    .filter-tab.active { background: var(--accent); color: #ffffff; }
+    .stat-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+    .stat-val { font-size: 1.2rem; font-weight: 700; margin-top: 2px; }
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.warn { color: var(--unpaid-text); }
 
-    .search-box { position: relative; min-width: 190px; flex: 1; max-width: 250px; }
-    .search-box input { padding-left: 32px; }
+    /* Filter Bar */
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .toolbar-row { display: flex; gap: 8px; align-items: center; }
+    .search-box { position: relative; flex: 1; }
+    .search-box input { padding-left: 34px; height: 38px; font-size: 0.86rem; }
     .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
 
-    .match-list { display: flex; flex-direction: column; gap: 16px; }
-    .match-card {
-      background: var(--bg-surface); border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 20px;
+    .filter-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .filter-pill {
+      padding: 6px 12px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-light); background: var(--bg-surface);
+      color: var(--text-secondary); font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
     }
-    .match-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .match-title { font-size: 1.05rem; font-weight: 700; }
-    .match-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; font-size: 0.82rem; color: var(--text-secondary); }
-    .match-fee-box { text-align: right; flex-shrink: 0; }
-    .match-total { font-size: 1.15rem; font-weight: 700; }
-    .match-per-person { font-size: 0.8rem; color: var(--accent-ink); font-weight: 600; }
+    .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .progress-wrap { margin: 14px 0 12px; }
-    .progress-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-    .progress-track { height: 7px; border-radius: var(--radius-full); background: var(--bg-subtle); overflow: hidden; }
+    /* Match & Lobby Cards */
+    .list-stack { display: flex; flex-direction: column; gap: 12px; }
+    .item-card {
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm);
+    }
+    .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .item-title { font-size: 1rem; font-weight: 700; }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 5px; font-size: 0.78rem; color: var(--text-secondary); }
+    .meta-tag { display: inline-flex; align-items: center; gap: 4px; }
+    .fee-col { text-align: right; flex-shrink: 0; }
+    .fee-total { font-size: 1.05rem; font-weight: 700; }
+    .fee-sub { font-size: 0.76rem; color: var(--accent-ink); font-weight: 600; }
+
+    .progress-wrap { margin: 12px 0; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; }
+    .progress-track { height: 6px; border-radius: var(--radius-full); background: var(--bg-subtle); overflow: hidden; }
     .progress-fill { height: 100%; border-radius: var(--radius-full); background: var(--accent); transition: width 0.25s ease; }
 
-    .participant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
+    .participant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .participant-btn {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--border-light);
-      cursor: pointer; text-align: left; transition: transform 0.12s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-light);
+      cursor: pointer; text-align: left;
     }
-    .participant-btn:hover { transform: translateY(-1px); }
     .participant-btn.paid { background: var(--paid-bg); border-color: hsl(142, 48%, 80%); color: var(--paid-text); }
-    .participant-btn.unpaid { background: var(--unpaid-bg); border-color: hsl(42, 70%, 80%); color: var(--unpaid-text); }
-    .participant-name { font-size: 0.86rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .participant-status { font-size: 0.74rem; font-weight: 700; flex-shrink: 0; }
+    .participant-btn.unpaid { background: var(--unpaid-bg); border-color: hsl(40, 70%, 80%); color: var(--unpaid-text); }
+    .p-name { font-size: 0.84rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .p-stat { font-size: 0.74rem; font-weight: 700; flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; }
 
-    .match-actions {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-light);
+    .card-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-light); flex-wrap: wrap;
     }
-    .match-actions-left, .match-actions-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    .lobby-status-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700; }
-    .lobby-status-badge.open { background: var(--paid-bg); color: var(--paid-text); }
-    .lobby-status-badge.closed { background: var(--bg-subtle); color: var(--text-secondary); }
-    .lobby-status-badge.converted { background: var(--accent-soft); color: var(--accent-ink); }
-
-    .signup-chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .signup-chip {
-      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
-      border-radius: var(--radius-full); background: var(--bg-subtle);
-      border: 1px solid var(--border-light); font-size: 0.82rem; font-weight: 600;
+    .status-badge {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 700;
     }
-    .signup-chip.me { background: var(--accent-soft); border-color: hsl(171, 50%, 80%); color: var(--accent-ink); }
+    .status-badge.open { background: var(--paid-bg); color: var(--paid-text); }
+    .status-badge.closed { background: var(--bg-subtle); color: var(--text-secondary); }
+    .status-badge.converted { background: var(--accent-soft); color: var(--accent-ink); }
+
+    .alert-error {
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--danger-bg); color: var(--danger-text);
+      font-size: 0.84rem; font-weight: 500; margin-bottom: 12px;
+    }
 
     .empty-state {
       background: var(--bg-surface); border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg); padding: 38px 20px; text-align: center; color: var(--text-secondary);
+      border-radius: var(--radius-lg); padding: 32px 16px; text-align: center; color: var(--text-secondary);
     }
-    .empty-state p { margin-top: 6px; font-size: 0.88rem; color: var(--text-muted); }
+    .empty-state p { font-size: 0.84rem; color: var(--text-muted); margin-top: 4px; }
 
-    /* Custom Menus & Steppers */
-    .menu-wrap { position: relative; width: 100%; }
-    .menu-trigger {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border: 1px solid var(--border-light); border-radius: var(--radius-sm);
-      background: var(--bg-surface); color: var(--text-primary); font-size: 0.9rem; font-weight: 500;
+    /* Bottom Sheet Backdrop & Modal (for Menus & Custom Calendar) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-surface);
+      border-radius: 20px 20px 0 0;
+      box-shadow: var(--shadow-sheet);
+      padding: 12px 18px calc(20px + env(safe-area-inset-bottom));
+      max-height: 82dvh;
+      overflow-y: auto;
+      animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sheet-handle {
+      width: 38px; height: 4px; border-radius: 99px;
+      background: var(--border-strong); margin: 0 auto 12px;
+    }
+
+    .sheet-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sheet-title { font-size: 1rem; font-weight: 700; }
+
+    .sheet-option {
+      width: 100%; padding: 12px; border: none; border-radius: var(--radius-sm);
+      background: transparent; color: var(--text-primary);
+      font-size: 0.92rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       cursor: pointer; text-align: left;
     }
-    .menu-trigger.compact { padding: 7px 10px; font-size: 0.82rem; font-weight: 600; }
-    .menu-trigger.open { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
-    .menu-trigger-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-    .menu-trigger-text.placeholder { color: var(--text-muted); }
-    .menu-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .sheet-option:active, .sheet-option:hover { background: var(--bg-subtle); }
+    .sheet-option.selected { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
 
-    .menu-popover {
-      position: absolute; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: 300px;
-      z-index: 70; background: var(--bg-surface); border: 1px solid var(--border-light);
-      border-radius: var(--radius-md); box-shadow: var(--shadow-lg); padding: 6px;
-    }
-    .menu-popover.align-right { left: auto; right: 0; }
-    .menu-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
-    .menu-item {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px; border: none; border-radius: 8px; background: transparent;
-      color: var(--text-primary); font-size: 0.85rem; font-weight: 500; cursor: pointer; text-align: left;
-    }
-    .menu-item:hover { background: var(--bg-subtle); }
-    .menu-item.selected { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
-    .menu-item.danger { color: var(--danger-text); }
-    .menu-item.danger:hover { background: var(--danger-bg); }
-    .menu-item-sub { display: block; font-size: 0.72rem; color: var(--text-muted); }
-    .menu-custom-box { display: flex; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-light); }
-    .menu-custom-input { flex: 1; min-width: 0; padding: 6px 8px; font-size: 0.82rem; }
-    .menu-divider { height: 1px; background: var(--border-light); margin: 5px 4px; }
-
-    .stepper {
+    /* Custom Calendar inside Bottom Sheet */
+    .cal-head {
       display: flex; align-items: center; justify-content: space-between;
-      border: 1px solid var(--border-light); border-radius: var(--radius-sm);
-      background: var(--bg-surface); padding: 4px; height: 41px;
+      margin-bottom: 12px;
     }
-    .stepper-btn {
-      width: 30px; height: 31px; border: none; border-radius: 6px; background: var(--bg-subtle);
-      color: var(--text-primary); font-weight: 700; cursor: pointer; flex-shrink: 0;
+    .cal-month { font-size: 1rem; font-weight: 700; }
+    .cal-nav { display: flex; gap: 6px; }
+    .cal-weekdays {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      text-align: center; font-size: 0.76rem; font-weight: 600; color: var(--text-muted);
+      margin-bottom: 6px;
     }
-    .stepper-btn:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent-ink); }
-    .stepper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .stepper-value { font-size: 0.88rem; font-weight: 700; padding: 0 6px; white-space: nowrap; }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    }
+    .cal-day {
+      height: 40px; border: none; border-radius: 10px;
+      background: transparent; color: var(--text-primary);
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .cal-day.muted { color: var(--text-muted); opacity: 0.45; }
+    .cal-day.today { border: 1px solid var(--accent); color: var(--accent); }
+    .cal-day.selected { background: var(--accent); color: #fff; }
 
-    .user-menu-trigger {
-      display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 5px;
+    .user-pill-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 5px;
       border-radius: var(--radius-full); border: 1px solid var(--border-light);
-      background: var(--bg-surface); font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      background: var(--bg-surface); font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
     .user-avatar {
-      width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff;
-      font-size: 0.78rem; font-weight: 700; display: grid; place-items: center;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700;
+      display: grid; place-items: center;
     }
 
-    @media (max-width: 920px) {
-      .workspace-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 540px) {
-      .input-row, .input-row-3 { grid-template-columns: 1fr; }
-    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
   </style>
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app" class="phone-shell"></div>
 
   <script>
-    const STORAGE_KEY = "courtsplit_badminton_v1";
+    const STORAGE_KEY = "courtsplit_mobile_v2";
 
-    const VENUE_OPTIONS = [
-      { value: "大安運動中心 3F", label: "大安運動中心 3F", sublabel: "台北市大安區" },
-      { value: "內湖運動中心 7F", label: "內湖運動中心 7F", sublabel: "台北市內湖區" },
-      { value: "信義運動中心 6F", label: "信義運動中心 6F", sublabel: "台北市信義區" },
-      { value: "松山運動中心", label: "松山運動中心", sublabel: "台北市松山區" },
-      { value: "南港運動中心", label: "南港運動中心", sublabel: "台北市南港區" },
-      { value: "中山運動中心", label: "中山運動中心", sublabel: "台北市中山區" },
-      { value: "板橋國民運動中心", label: "板橋國民運動中心", sublabel: "新北市板橋區" }
-    ];
+    // Crisp inline SVG icons (zero emojis)
+    const ICON = {
+      shuttle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="M9.5 18.5 5 5l4 1.5L12 3l3 3.5L19 5l-4.5 13.5"/><path d="M7.5 11.5h9"/></svg>`,
+      calc: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="14" y2="18"/><line x1="12" x2="12" y1="14" y2="14.01"/><line x1="16" x2="16" y1="14" y2="14.01"/><line x1="12" x2="12" y1="18" y2="18.01"/><line x1="16" x2="16" y1="18" y2="18.01"/></svg>`,
+      history: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>`,
+      plaza: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
+      pin: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      clock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      users: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+      chevron: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+      chevLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+      chevRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+      plus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`,
+      minus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>`,
+      check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+      copy: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
+      trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
+      x: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+      arrowRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="m12 16 4-4-4-4"/></svg>`,
+      sort: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>`
+    };
 
     const HOUR_OPTIONS = [
       { value: "1", label: "1 小時" },
       { value: "1.5", label: "1.5 小時" },
-      { value: "2", label: "2 小時", sublabel: "最常見時段" },
+      { value: "2", label: "2 小時" },
       { value: "3", label: "3 小時" },
       { value: "4", label: "4 小時" }
     ];
 
     const TIME_SLOT_OPTIONS = [
-      { value: "08:00 - 10:00", label: "08:00 - 10:00", sublabel: "早鳥晨間場" },
-      { value: "09:00 - 11:00", label: "09:00 - 11:00", sublabel: "週末上午場" },
-      { value: "14:00 - 16:00", label: "14:00 - 16:00", sublabel: "午後休閒場" },
-      { value: "18:00 - 20:00", label: "18:00 - 20:00", sublabel: "下班第一場" },
-      { value: "19:00 - 21:00", label: "19:00 - 21:00", sublabel: "晚間熱門時段" },
-      { value: "19:30 - 21:30", label: "19:30 - 21:30", sublabel: "晚間黃金時段" },
-      { value: "20:00 - 22:00", label: "20:00 - 22:00", sublabel: "晚間暢打場" }
+      { value: "08:00 - 10:00", label: "08:00 - 10:00" },
+      { value: "09:00 - 11:00", label: "09:00 - 11:00" },
+      { value: "14:00 - 16:00", label: "14:00 - 16:00" },
+      { value: "18:00 - 20:00", label: "18:00 - 20:00" },
+      { value: "19:00 - 21:00", label: "19:00 - 21:00" },
+      { value: "19:30 - 21:30", label: "19:30 - 21:30" },
+      { value: "20:00 - 22:00", label: "20:00 - 22:00" }
     ];
 
     const LEVEL_OPTIONS = [
@@ -429,17 +503,25 @@
     ];
 
     const SORT_OPTIONS = [
-      { value: "date_desc", label: "日期：新 → 舊" },
-      { value: "date_asc", label: "日期：舊 → 新" },
-      { value: "unpaid_desc", label: "待收款：高 → 低" },
-      { value: "fee_desc", label: "總金額：高 → 低" }
+      { value: "date_desc", label: "日期：新到舊" },
+      { value: "date_asc", label: "日期：舊到新" },
+      { value: "unpaid_desc", label: "待收款：高到低" },
+      { value: "fee_desc", label: "總金額：高到低" }
     ];
 
     const FEE_PRESETS = [600, 800, 900, 1000, 1200, 1400, 1600];
 
-    function todayStr() {
-      const d = new Date();
-      return d.toISOString().slice(0, 10);
+    function formatDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function addDays(baseStr, days) {
+      const [y, m, d] = baseStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      return formatDate(dt);
     }
 
     function uid() {
@@ -453,15 +535,18 @@
       }
       const seeded = {
         users: [
-          { id: "u_demo", username: "demo", displayName: "示範團長（阿傑）", password: "demo1234" },
-          { id: "u_amy", username: "amy_lin", displayName: "Amy（內湖團主）", password: "demo1234" }
+          { id: "u_demo", username: "demo", displayName: "阿傑", password: "demo1234" },
+          { id: "u_amy", username: "amy_lin", displayName: "Amy", password: "demo1234" }
         ],
         currentUserId: null,
+        savedVenuesByUser: {
+          u_demo: ["大安運動中心", "內湖運動中心"]
+        },
         matches: [
           {
             id: "m_1", userId: "u_demo", title: "週三晚間暢打團", playDate: "2026-12-02",
-            venue: "大安運動中心 3F", courtCount: 2, hours: 2, totalCourtFee: 1400,
-            notes: "2面場打2小時，含冷氣",
+            venue: "大安運動中心", courtCount: 2, hours: 2, totalCourtFee: 1400,
+            notes: "2面場打2小時",
             participants: [
               { id: "p1", name: "阿傑", amountDue: 200, isPaid: true },
               { id: "p2", name: "小宇", amountDue: 200, isPaid: true },
@@ -471,37 +556,16 @@
               { id: "p6", name: "佩珊", amountDue: 200, isPaid: true },
               { id: "p7", name: "大頭", amountDue: 200, isPaid: true }
             ]
-          },
-          {
-            id: "m_2", userId: "u_demo", title: "週末早鳥歡樂場", playDate: "2026-11-28",
-            venue: "內湖運動中心 7F", courtCount: 1, hours: 2, totalCourtFee: 900,
-            notes: "週六早上 08:00-10:00",
-            participants: [
-              { id: "p8", name: "阿傑", amountDue: 150, isPaid: true },
-              { id: "p9", name: "小宇", amountDue: 150, isPaid: true },
-              { id: "p10", name: "怡君", amountDue: 150, isPaid: true },
-              { id: "p11", name: "佩珊", amountDue: 150, isPaid: true },
-              { id: "p12", name: "阿哲", amountDue: 150, isPaid: true },
-              { id: "p13", name: "Mia", amountDue: 150, isPaid: true }
-            ]
           }
         ],
         lobbies: [
           {
-            id: "l_1", hostUserId: "u_amy", hostName: "Amy（內湖團主）",
-            title: "週五晚間內湖歡樂雙打團（缺 3 人）", playDate: "2026-12-11",
-            playTime: "19:30 - 21:30", venue: "內湖運動中心 7F",
+            id: "l_1", hostUserId: "u_amy", hostName: "Amy",
+            title: "週五晚間歡樂雙打團（缺 3 人）", playDate: "2026-12-11",
+            playTime: "19:30 - 21:30", venue: "內湖運動中心",
             levelNote: "初階～中下（懂基本輪轉）", maxPlayers: 8, estimatedCourtFee: 1200,
             status: "open",
-            signups: [{ userId: "u_amy", playerName: "Amy（內湖團主）" }]
-          },
-          {
-            id: "l_2", hostUserId: "u_demo", hostName: "示範團長（阿傑）",
-            title: "週日早上大安早鳥流汗局", playDate: "2026-12-13",
-            playTime: "09:00 - 11:00", venue: "大安運動中心 3F",
-            levelNote: "中階雙打（有來回多拍）", maxPlayers: 6, estimatedCourtFee: 900,
-            status: "open",
-            signups: [{ userId: "u_demo", playerName: "示範團長（阿傑）" }]
+            signups: [{ userId: "u_amy", playerName: "Amy" }]
           }
         ]
       };
@@ -518,10 +582,10 @@
     const ui = {
       authMode: "login",
       authError: "",
-      activeTab: "ledger",
-      openMenuId: null,
-      // Ledger form
-      playDate: todayStr(),
+      activeTab: "split", // "split" | "history" | "plaza"
+      activeSheet: null, // null | { type: "date", target: "match" | "lobby", year, month } | { type: "select", id, title, options, allowCustom } | { type: "user" }
+      // Split form
+      playDate: formatDate(new Date()),
       venue: "",
       title: "",
       courtCount: 1,
@@ -531,13 +595,15 @@
       playerInput: "",
       players: [],
       formError: "",
+      // History
       statusFilter: "all",
       sortBy: "date_desc",
       searchQuery: "",
       copiedId: null,
-      // Plaza form
+      // Plaza
+      lobbyShowForm: false,
       lobbyTitle: "",
-      lobbyDate: todayStr(),
+      lobbyDate: formatDate(new Date()),
       lobbyTime: "19:30 - 21:30",
       lobbyVenue: "",
       lobbyMaxPlayers: 8,
@@ -561,51 +627,138 @@
       return store.users.find(u => u.id === store.currentUserId) || null;
     }
 
-    function shuttlecockSvg() {
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="M9.5 18.5 5 5l4 1.5L12 3l3 3.5L19 5l-4.5 13.5"/><path d="M7.5 11.5h9"/></svg>`;
+    function getUserVenues(userId) {
+      if (!store.savedVenuesByUser) store.savedVenuesByUser = {};
+      return store.savedVenuesByUser[userId] || [];
     }
 
-    function renderSelectMenu({ id, value, options, placeholder = "請選擇...", allowCustom = false, customPlaceholder = "輸入自訂...", compact = false, alignRight = false }) {
-      const isOpen = ui.openMenuId === id;
-      const selected = options.find(o => o.value === value);
-      const label = selected ? selected.label : (value || placeholder);
-      const dot = selected?.dotColor ? `<span class="menu-dot" style="background:${selected.dotColor}"></span>` : "";
+    function rememberVenue(userId, venueName) {
+      const clean = venueName.trim();
+      if (!clean) return;
+      if (!store.savedVenuesByUser) store.savedVenuesByUser = {};
+      const list = store.savedVenuesByUser[userId] || [];
+      store.savedVenuesByUser[userId] = [clean, ...list.filter(v => v !== clean)].slice(0, 8);
+    }
 
-      return `
-        <div class="menu-wrap" data-menu-root="${id}">
-          <button type="button" class="menu-trigger ${compact ? "compact" : ""} ${isOpen ? "open" : ""}" data-toggle-menu="${id}">
-            <span style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
-              ${dot}
-              <span class="menu-trigger-text ${!value ? "placeholder" : ""}">${esc(label)}</span>
-            </span>
-            <span style="color:var(--text-muted);font-size:0.75rem;">${isOpen ? "▲" : "▼"}</span>
-          </button>
-          ${isOpen ? `
-            <div class="menu-popover ${alignRight ? "align-right" : ""}">
-              <div class="menu-list">
+    function removeSavedVenue(userId, venueName) {
+      if (!store.savedVenuesByUser) return;
+      store.savedVenuesByUser[userId] = (store.savedVenuesByUser[userId] || []).filter(v => v !== venueName);
+      saveStore();
+    }
+
+    function renderBottomSheet() {
+      if (!ui.activeSheet) return "";
+
+      if (ui.activeSheet.type === "user") {
+        const user = currentUser();
+        return `
+          <div class="sheet-backdrop" data-close-sheet="true">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <div class="sheet-header">
+                <span class="sheet-title">帳號資訊</span>
+                <button type="button" class="btn btn-ghost btn-sm" data-close-sheet="true">${ICON.x}</button>
+              </div>
+              <div style="padding:10px 12px;background:var(--bg-subtle);border-radius:var(--radius-sm);margin-bottom:14px;">
+                <div style="font-weight:700;font-size:0.98rem;">${esc(user.displayName)}</div>
+                <div class="mono" style="font-size:0.78rem;color:var(--text-muted);">@${esc(user.username)}</div>
+              </div>
+              <button type="button" id="logout-btn" class="btn btn-full" style="background:var(--danger-bg);color:var(--danger-text);">登出帳號</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.activeSheet.type === "date") {
+        const { target, year, month } = ui.activeSheet;
+        const currentVal = target === "match" ? ui.playDate : ui.lobbyDate;
+        const today = formatDate(new Date());
+        const tomorrow = addDays(today, 1);
+
+        const firstDay = new Date(year, month, 1);
+        const startOffset = firstDay.getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const prevMonthDays = new Date(year, month, 0).getDate();
+
+        const cells = [];
+        for (let i = startOffset - 1; i >= 0; i--) {
+          const dt = new Date(year, month - 1, prevMonthDays - i);
+          cells.push({ date: formatDate(dt), num: dt.getDate(), muted: true });
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(year, month, d);
+          cells.push({ date: formatDate(dt), num: d, muted: false });
+        }
+        while (cells.length % 7 !== 0) {
+          const nextIdx = cells.length - (startOffset + daysInMonth) + 1;
+          const dt = new Date(year, month + 1, nextIdx);
+          cells.push({ date: formatDate(dt), num: dt.getDate(), muted: true });
+        }
+
+        return `
+          <div class="sheet-backdrop" data-close-sheet="true">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <div class="sheet-header">
+                <span class="sheet-title">選擇打球日期</span>
+                <button type="button" class="btn btn-ghost btn-sm" data-close-sheet="true">${ICON.x}</button>
+              </div>
+              <div class="chip-row" style="margin-bottom:14px;">
+                <button type="button" class="chip ${currentVal === today ? "selected" : ""}" data-pick-date="${today}">今天</button>
+                <button type="button" class="chip ${currentVal === tomorrow ? "selected" : ""}" data-pick-date="${tomorrow}">明天</button>
+              </div>
+              <div class="cal-head">
+                <span class="cal-month">${year} 年 ${month + 1} 月</span>
+                <div class="cal-nav">
+                  <button type="button" class="stepper-btn" data-cal-nav="-1">${ICON.chevLeft}</button>
+                  <button type="button" class="stepper-btn" data-cal-nav="1">${ICON.chevRight}</button>
+                </div>
+              </div>
+              <div class="cal-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+              <div class="cal-grid">
+                ${cells.map(c => `
+                  <button type="button" class="cal-day ${c.muted ? "muted" : ""} ${c.date === today ? "today" : ""} ${c.date === currentVal ? "selected" : ""}" data-pick-date="${c.date}">
+                    ${c.num}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.activeSheet.type === "select") {
+        const { id, title, options, currentValue, allowCustom, customPlaceholder } = ui.activeSheet;
+        return `
+          <div class="sheet-backdrop" data-close-sheet="true">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <div class="sheet-header">
+                <span class="sheet-title">${esc(title)}</span>
+                <button type="button" class="btn btn-ghost btn-sm" data-close-sheet="true">${ICON.x}</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
                 ${options.map(opt => `
-                  <button type="button" class="menu-item ${opt.value === value ? "selected" : ""}" data-select-menu="${id}" data-value="${esc(opt.value)}">
-                    <span style="display:flex;align-items:center;gap:8px;">
-                      ${opt.dotColor ? `<span class="menu-dot" style="background:${opt.dotColor}"></span>` : ""}
-                      <span>
-                        <span>${esc(opt.label)}</span>
-                        ${opt.sublabel ? `<span class="menu-item-sub">${esc(opt.sublabel)}</span>` : ""}
-                      </span>
+                  <button type="button" class="sheet-option ${opt.value === currentValue ? "selected" : ""}" data-sheet-select="${id}" data-value="${esc(opt.value)}">
+                    <span style="display:flex;align-items:center;gap:10px;">
+                      ${opt.dotColor ? `<span class="picker-dot" style="background:${opt.dotColor}"></span>` : ""}
+                      <span>${esc(opt.label)}</span>
                     </span>
-                    ${opt.value === value ? `<span style="color:var(--accent);font-weight:700;">✓</span>` : ""}
+                    ${opt.value === currentValue ? ICON.check : ""}
                   </button>
                 `).join("")}
               </div>
               ${allowCustom ? `
-                <div class="menu-custom-box">
-                  <input type="text" class="input menu-custom-input" id="custom-input-${id}" placeholder="${esc(customPlaceholder)}" />
-                  <button type="button" class="btn btn-primary btn-sm" data-apply-custom="${id}">套用</button>
+                <div style="display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-light);">
+                  <input type="text" class="input" id="sheet-custom-input" placeholder="${esc(customPlaceholder || "自訂內容...")}" />
+                  <button type="button" class="btn btn-primary" data-sheet-custom-apply="${id}">套用</button>
                 </div>
               ` : ""}
             </div>
-          ` : ""}
-        </div>
-      `;
+          </div>
+        `;
+      }
+      return "";
     }
 
     function render() {
@@ -615,22 +768,19 @@
       if (!user) {
         app.innerHTML = `
           <header class="topbar">
-            <div class="topbar-inner">
-              <div class="brand">
-                <div class="brand-mark">${shuttlecockSvg()}</div>
-                <div>
-                  <span class="brand-title">羽球分帳 CourtSplit</span>
-                  <span class="brand-sub">場地費均分、收款追蹤與揪團廣場</span>
-                </div>
+            <div class="brand">
+              <div class="brand-mark">${ICON.shuttle}</div>
+              <div>
+                <span class="brand-title">羽球分帳 CourtSplit</span>
+                <span class="brand-sub">手機版場地分帳與揪團</span>
               </div>
             </div>
           </header>
-          <main class="auth-wrapper">
-            <section class="auth-card">
-              <div class="auth-header">
-                <div class="brand-mark" style="margin:0 auto;width:44px;height:44px;">${shuttlecockSvg()}</div>
-                <h1>${ui.authMode === "login" ? "登入您的羽球團帳本" : "建立新團長帳號"}</h1>
-                <p>記錄每次場地費用、自動均分金額並與球友揪團互動</p>
+          <main class="auth-wrap">
+            <div class="card">
+              <div style="text-align:center;margin-bottom:18px;">
+                <h1 style="font-size:1.3rem;font-weight:700;">${ui.authMode === "login" ? "登入羽球分帳" : "註冊新帳號"}</h1>
+                <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">輕鬆計算場地費、追蹤收款與揪團</p>
               </div>
               <div class="segmented">
                 <button type="button" class="segmented-btn ${ui.authMode === "login" ? "active" : ""}" data-auth-mode="login">帳號登入</button>
@@ -639,8 +789,8 @@
               ${ui.authError ? `<div class="alert-error">${esc(ui.authError)}</div>` : ""}
               <form id="auth-form">
                 <div class="form-group">
-                  <label class="form-label">帳號（英數字）</label>
-                  <input id="auth-username" class="input" type="text" placeholder="例如：jason_badminton" required />
+                  <label class="form-label">帳號</label>
+                  <input id="auth-username" class="input" type="text" placeholder="請輸入英文或數字帳號" required />
                 </div>
                 ${ui.authMode === "register" ? `
                   <div class="form-group">
@@ -652,16 +802,17 @@
                   <label class="form-label">密碼</label>
                   <input id="auth-password" class="input" type="password" placeholder="至少 4 個字元" required />
                 </div>
-                <button type="submit" class="btn btn-primary btn-full">${ui.authMode === "login" ? "登入帳本" : "註冊並開始使用"}</button>
+                <button type="submit" class="btn btn-primary btn-full">${ui.authMode === "login" ? "登入" : "註冊並開始"}</button>
               </form>
-              <div class="demo-divider">或快速體驗</div>
+              <div style="text-align:center;margin:14px 0;font-size:0.78rem;color:var(--text-muted);">或</div>
               <button type="button" id="demo-login-btn" class="btn btn-secondary btn-full">使用示範帳號登入（demo / demo1234）</button>
-            </section>
+            </div>
           </main>
         `;
         return;
       }
 
+      const savedVenues = getUserVenues(user.id);
       const myMatches = store.matches.filter(m => m.userId === user.id);
       const freqMap = new Map();
       myMatches.forEach(m => m.participants.forEach(p => freqMap.set(p.name, (freqMap.get(p.name) || 0) + 1)));
@@ -672,7 +823,6 @@
       const totalSlots = myMatches.reduce((s, m) => s + m.participants.length, 0);
       const paidSlots = myMatches.reduce((s, m) => s + m.participants.filter(p => p.isPaid).length, 0);
       const collectionRate = totalSlots > 0 ? Math.round((paidSlots / totalSlots) * 100) : 100;
-
       const openLobbyCount = store.lobbies.filter(l => l.status === "open").length;
       const initial = user.displayName.slice(0, 1).toUpperCase();
 
@@ -702,354 +852,404 @@
         return l.title.toLowerCase().includes(q) || l.venue.toLowerCase().includes(q) || l.hostName.toLowerCase().includes(q);
       });
 
-      const exactPerPerson = ui.players.length > 0 ? ui.totalCourtFee / ui.players.length : 0;
-      const roundedPerPerson = ui.players.length > 0 ? Math.round(exactPerPerson) : 0;
+      const roundedPerPerson = ui.players.length > 0 ? Math.round(ui.totalCourtFee / ui.players.length) : 0;
+      const sortLabel = SORT_OPTIONS.find(o => o.value === ui.sortBy)?.label || "排序";
+      const hourLabel = HOUR_OPTIONS.find(o => o.value === ui.hours)?.label || `${ui.hours} 小時`;
+      const levelOpt = LEVEL_OPTIONS.find(o => o.value === ui.lobbyLevel);
+
+      let mainHtml = "";
+
+      if (ui.activeTab === "split") {
+        mainHtml = `
+          <div class="card">
+            <h2 class="section-title">${ICON.calc} 新增開團分帳</h2>
+            ${ui.formError ? `<div class="alert-error">${esc(ui.formError)}</div>` : ""}
+            <form id="match-form">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">打球日期</label>
+                  <button type="button" class="picker-btn" data-open-date="match">
+                    <span class="picker-left">${ICON.calendar} <span class="picker-text mono">${esc(ui.playDate)}</span></span>
+                    ${ICON.chevron}
+                  </button>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">場地數</label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-step-court="-1" ${ui.courtCount <= 1 ? "disabled" : ""}>${ICON.minus}</button>
+                    <span class="stepper-val mono">${ui.courtCount} 面</span>
+                    <button type="button" class="stepper-btn" data-step-court="1">${ICON.plus}</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">場館名稱（無預設，將自動記憶常用場館）</label>
+                <input id="match-venue-input" class="input" type="text" placeholder="請輸入場館名稱" value="${esc(ui.venue)}" />
+                ${savedVenues.length > 0 ? `
+                  <div class="chip-row">
+                    ${savedVenues.map(v => `
+                      <span class="chip ${ui.venue === v ? "selected" : ""}">
+                        <span data-pick-venue="${esc(v)}">${esc(v)}</span>
+                        <span class="chip-x" data-del-venue="${esc(v)}" title="移除記憶">${ICON.x}</span>
+                      </span>
+                    `).join("")}
+                  </div>
+                ` : ""}
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">打球時數</label>
+                  <button type="button" class="picker-btn" data-open-select="match-hours">
+                    <span class="picker-left">${ICON.clock} <span class="picker-text">${esc(hourLabel)}</span></span>
+                    ${ICON.chevron}
+                  </button>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">總場地費 (NT$)</label>
+                  <input id="match-fee" class="input mono" type="number" inputmode="numeric" min="1" value="${ui.totalCourtFee}" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">場地費快選</span>
+                <div class="chip-row">
+                  ${FEE_PRESETS.map(p => `<button type="button" class="chip mono ${ui.totalCourtFee === p ? "selected" : ""}" data-fee-preset="${p}">$${p}</button>`).join("")}
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">新增球友名單（目前 ${ui.players.length} 人）</label>
+                <div class="player-add-row">
+                  <input id="player-name-input" class="input" type="text" placeholder="輸入球友名稱後按加入" value="${esc(ui.playerInput)}" />
+                  <button type="button" id="add-player-btn" class="btn btn-secondary">加入</button>
+                </div>
+                ${frequentPlayers.length > 0 ? `
+                  <div class="chip-row" style="margin-top:8px;">
+                    ${frequentPlayers.map(fp => {
+                      const added = ui.players.includes(fp);
+                      return `<button type="button" class="chip ${added ? "selected" : ""}" data-toggle-fp="${esc(fp)}">${added ? "已選 " : "+ "}${esc(fp)}</button>`;
+                    }).join("")}
+                  </div>
+                ` : ""}
+                ${ui.players.length > 0 ? `
+                  <div class="player-tags">
+                    ${ui.players.map(p => `<span class="player-tag">${esc(p)} <button type="button" data-remove-player="${esc(p)}">${ICON.x}</button></span>`).join("")}
+                  </div>
+                ` : ""}
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">開團標題 / 備註（選填）</label>
+                <input id="match-title" class="input" type="text" placeholder="例如：週三晚間歡樂局" value="${esc(ui.title)}" />
+              </div>
+
+              <div class="split-preview">
+                <div>
+                  <div style="font-size:0.8rem;font-weight:600;color:var(--text-secondary);">每人應付試算</div>
+                  <div class="mono" style="font-size:0.76rem;color:var(--text-muted);">${ui.players.length > 0 ? `$${ui.totalCourtFee.toLocaleString()} / ${ui.players.length} 人` : "請先加入球友"}</div>
+                </div>
+                <div class="split-amount mono">NT$ ${roundedPerPerson.toLocaleString()}</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">儲存本次開團紀錄</button>
+            </form>
+          </div>
+        `;
+      } else if (ui.activeTab === "history") {
+        mainHtml = `
+          <section class="stats-grid">
+            <div class="stat-card"><div class="stat-label">開團次數</div><div class="stat-val mono">${myMatches.length} 場</div></div>
+            <div class="stat-card"><div class="stat-label">累計支出</div><div class="stat-val mono">$${totalSpent.toLocaleString()}</div></div>
+            <div class="stat-card"><div class="stat-label">尚待收款</div><div class="stat-val mono ${totalUnpaid > 0 ? "warn" : "accent"}">$${totalUnpaid.toLocaleString()}</div></div>
+            <div class="stat-card"><div class="stat-label">收款進度</div><div class="stat-val mono accent">${collectionRate}%</div></div>
+          </section>
+
+          <div class="toolbar">
+            <div class="toolbar-row">
+              <div class="search-box">
+                <span class="search-icon">${ICON.search}</span>
+                <input id="search-matches-input" class="input" type="search" placeholder="搜尋場館、團名或球友..." value="${esc(ui.searchQuery)}" />
+              </div>
+              <div style="width:136px;flex-shrink:0;">
+                <button type="button" class="picker-btn compact" data-open-select="sort-matches">
+                  <span class="picker-left">${ICON.sort} <span class="picker-text">${esc(sortLabel)}</span></span>
+                  ${ICON.chevron}
+                </button>
+              </div>
+            </div>
+            <div class="filter-pills">
+              <button type="button" class="filter-pill ${ui.statusFilter === "all" ? "active" : ""}" data-status-filter="all">全部 (${myMatches.length})</button>
+              <button type="button" class="filter-pill ${ui.statusFilter === "unpaid" ? "active" : ""}" data-status-filter="unpaid">尚有未收</button>
+              <button type="button" class="filter-pill ${ui.statusFilter === "settled" ? "active" : ""}" data-status-filter="settled">已結清</button>
+            </div>
+          </div>
+
+          ${filteredMatches.length === 0 ? `
+            <div class="empty-state"><strong>尚無開團紀錄</strong><p>前往「開團分帳」分頁建立第一筆紀錄。</p></div>
+          ` : `
+            <div class="list-stack">
+              ${filteredMatches.map(m => {
+                const paidCount = m.participants.filter(p => p.isPaid).length;
+                const unpaid = m.participants.filter(p => !p.isPaid).reduce((s, p) => s + p.amountDue, 0);
+                const pct = m.participants.length > 0 ? Math.round((paidCount / m.participants.length) * 100) : 100;
+                const perPerson = m.participants[0]?.amountDue || 0;
+                return `
+                  <article class="item-card">
+                    <div class="item-head">
+                      <div>
+                        <h3 class="item-title">${esc(m.title)}</h3>
+                        <div class="item-meta">
+                          <span class="meta-tag">${ICON.calendar} ${esc(m.playDate)}</span>
+                          <span class="meta-tag">${ICON.pin} ${esc(m.venue)}</span>
+                          <span class="meta-tag">${ICON.clock} ${m.courtCount}面 · ${m.hours}hr</span>
+                        </div>
+                      </div>
+                      <div class="fee-col">
+                        <div class="fee-total mono">$${m.totalCourtFee.toLocaleString()}</div>
+                        <div class="fee-sub mono">每人 $${perPerson.toLocaleString()}</div>
+                      </div>
+                    </div>
+                    <div class="progress-wrap">
+                      <div class="progress-head">
+                        <span>已收 ${paidCount} / ${m.participants.length} 人</span>
+                        <span class="mono">${unpaid > 0 ? `待收 $${unpaid.toLocaleString()}` : "全數結清"}</span>
+                      </div>
+                      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                    </div>
+                    <div class="participant-grid">
+                      ${m.participants.map(p => `
+                        <button type="button" class="participant-btn ${p.isPaid ? "paid" : "unpaid"}" data-toggle-paid="${m.id}:${p.id}">
+                          <span class="p-name">${esc(p.name)}</span>
+                          <span class="p-stat mono">${p.isPaid ? `${ICON.check} 已付` : `$${p.amountDue}`}</span>
+                        </button>
+                      `).join("")}
+                    </div>
+                    <div class="card-actions">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm" data-copy-match="${m.id}">${ICON.copy} ${ui.copiedId === m.id ? "已複製" : "複製明細"}</button>
+                        ${unpaid > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-mark-all="${m.id}">${ICON.check} 全部已付</button>` : ""}
+                      </div>
+                      <button type="button" class="btn btn-danger-ghost btn-sm" data-delete-match="${m.id}">${ICON.trash} 刪除</button>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          `}
+        `;
+      } else {
+        mainHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h2 style="font-size:1.05rem;font-weight:700;">揪團廣場</h2>
+            <button type="button" id="toggle-lobby-form" class="btn btn-sm ${ui.lobbyShowForm ? "btn-secondary" : "btn-primary"}">
+              ${ui.lobbyShowForm ? "收起表單" : `${ICON.plus} 我要開團`}
+            </button>
+          </div>
+
+          ${ui.lobbyShowForm ? `
+            <div class="card" style="margin-bottom:16px;">
+              <h3 class="section-title">發起新揪團</h3>
+              ${ui.lobbyError ? `<div class="alert-error">${esc(ui.lobbyError)}</div>` : ""}
+              <form id="lobby-form">
+                <div class="form-group">
+                  <label class="form-label">揪團標題</label>
+                  <input id="lobby-title" class="input" type="text" placeholder="例如：週五晚上歡樂雙打（缺3人）" value="${esc(ui.lobbyTitle)}" />
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">打球日期</label>
+                    <button type="button" class="picker-btn" data-open-date="lobby">
+                      <span class="picker-left">${ICON.calendar} <span class="picker-text mono">${esc(ui.lobbyDate)}</span></span>
+                      ${ICON.chevron}
+                    </button>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">打球時段</label>
+                    <button type="button" class="picker-btn" data-open-select="lobby-time">
+                      <span class="picker-left">${ICON.clock} <span class="picker-text mono">${esc(ui.lobbyTime)}</span></span>
+                      ${ICON.chevron}
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">場館地點（輸入後將記憶常用）</label>
+                  <input id="lobby-venue-input" class="input" type="text" placeholder="請輸入場館名稱" value="${esc(ui.lobbyVenue)}" />
+                  ${savedVenues.length > 0 ? `
+                    <div class="chip-row">
+                      ${savedVenues.map(v => `<button type="button" class="chip ${ui.lobbyVenue === v ? "selected" : ""}" data-pick-lobby-venue="${esc(v)}">${esc(v)}</button>`).join("")}
+                    </div>
+                  ` : ""}
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">人數上限</label>
+                    <div class="stepper">
+                      <button type="button" class="stepper-btn" data-step-max="-1" ${ui.lobbyMaxPlayers <= 2 ? "disabled" : ""}>${ICON.minus}</button>
+                      <span class="stepper-val mono">${ui.lobbyMaxPlayers} 人</span>
+                      <button type="button" class="stepper-btn" data-step-max="1">${ICON.plus}</button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">預估總場地費</label>
+                    <input id="lobby-fee" class="input mono" type="number" inputmode="numeric" min="0" value="${ui.lobbyEstFee}" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">程度說明</label>
+                  <button type="button" class="picker-btn" data-open-select="lobby-level">
+                    <span class="picker-left">
+                      ${levelOpt?.dotColor ? `<span class="picker-dot" style="background:${levelOpt.dotColor}"></span>` : ""}
+                      <span class="picker-text">${esc(ui.lobbyLevel)}</span>
+                    </span>
+                    ${ICON.chevron}
+                  </button>
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-secondary);margin-bottom:14px;cursor:pointer;">
+                  <input id="lobby-join-self" type="checkbox" ${ui.lobbyJoinSelf ? "checked" : ""} />
+                  發布時自己也先佔 1 個名額（+1）
+                </label>
+                <button type="submit" class="btn btn-primary btn-full">發布到揪團廣場</button>
+              </form>
+            </div>
+          ` : ""}
+
+          <div class="toolbar">
+            <div class="search-box">
+              <span class="search-icon">${ICON.search}</span>
+              <input id="search-lobbies-input" class="input" type="search" placeholder="搜尋場館、標題或團主..." value="${esc(ui.lobbySearch)}" />
+            </div>
+            <div class="filter-pills">
+              <button type="button" class="filter-pill ${ui.lobbyFilter === "all" ? "active" : ""}" data-lobby-filter="all">全部 (${store.lobbies.length})</button>
+              <button type="button" class="filter-pill ${ui.lobbyFilter === "open" ? "active" : ""}" data-lobby-filter="open">開放報名 (${openLobbyCount})</button>
+              <button type="button" class="filter-pill ${ui.lobbyFilter === "mine" ? "active" : ""}" data-lobby-filter="mine">我開的 / 已報名</button>
+            </div>
+          </div>
+
+          ${filteredLobbies.length === 0 ? `
+            <div class="empty-state"><strong>目前沒有揪團</strong><p>點擊右上角「我要開團」發起第一場揪團！</p></div>
+          ` : `
+            <div class="list-stack">
+              ${filteredLobbies.map(l => {
+                const isHost = l.hostUserId === user.id;
+                const hasJoined = l.signups.some(s => s.userId === user.id);
+                const count = l.signups.length;
+                const isFull = count >= l.maxPlayers;
+                const pct = Math.min(100, Math.round((count / l.maxPlayers) * 100));
+                const estPer = l.estimatedCourtFee > 0 ? Math.round(l.estimatedCourtFee / Math.max(1, count || l.maxPlayers)) : 0;
+                const badge = l.status === "converted" ? "已轉入分帳" : l.status === "closed" ? "已關閉" : isFull ? "已額滿" : `缺 ${l.maxPlayers - count} 人`;
+                return `
+                  <article class="item-card">
+                    <div class="item-head">
+                      <div>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                          <h3 class="item-title">${esc(l.title)}</h3>
+                          <span class="status-badge ${l.status}">${badge}</span>
+                        </div>
+                        <div class="item-meta">
+                          <span class="meta-tag">${ICON.users} 團主：${esc(l.hostName)}</span>
+                          <span class="meta-tag">${ICON.calendar} ${esc(l.playDate)} · ${esc(l.playTime)}</span>
+                          <span class="meta-tag">${ICON.pin} ${esc(l.venue)}</span>
+                        </div>
+                      </div>
+                      ${l.estimatedCourtFee > 0 ? `
+                        <div class="fee-col">
+                          <div class="fee-total mono">$${l.estimatedCourtFee.toLocaleString()}</div>
+                          <div class="fee-sub mono">預估 $${estPer.toLocaleString()}/人</div>
+                        </div>
+                      ` : ""}
+                    </div>
+                    ${l.levelNote ? `<p style="margin-top:8px;font-size:0.8rem;color:var(--text-secondary);">程度：${esc(l.levelNote)}</p>` : ""}
+                    <div class="progress-wrap">
+                      <div class="progress-head"><span>報名人數：${count} / ${l.maxPlayers} 人</span><span class="mono">${pct}%</span></div>
+                      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                    </div>
+                    <div class="chip-row">
+                      ${l.signups.length === 0 ? `<span style="font-size:0.8rem;color:var(--text-muted);">目前尚未有人報名</span>` : l.signups.map(s => `<span class="chip ${s.userId === user.id ? "selected" : ""}">${esc(s.playerName)}${s.userId === user.id ? "（我）" : ""}</span>`).join("")}
+                    </div>
+                    <div class="card-actions">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        ${(l.status === "open" || hasJoined) ? `
+                          <button type="button" class="btn btn-sm ${hasJoined ? "btn-secondary" : "btn-primary"}" data-join-lobby="${l.id}" ${!hasJoined && isFull ? "disabled" : ""}>
+                            ${hasJoined ? `${ICON.x} 取消報名` : isFull ? "名額已滿" : `${ICON.plus} 我要 +1`}
+                          </button>
+                        ` : ""}
+                        ${isHost && l.status !== "converted" ? `<button type="button" class="btn btn-secondary btn-sm" data-convert-lobby="${l.id}">${ICON.arrowRight} 轉入分帳</button>` : ""}
+                      </div>
+                      ${isHost ? `
+                        <div style="display:flex;gap:4px;">
+                          ${l.status !== "converted" ? `<button type="button" class="btn btn-ghost btn-sm" data-toggle-lobby="${l.id}">${l.status === "open" ? "關閉" : "重開"}</button>` : ""}
+                          <button type="button" class="btn btn-danger-ghost btn-sm" data-delete-lobby="${l.id}">${ICON.trash}</button>
+                        </div>
+                      ` : ""}
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          `}
+        `;
+      }
 
       app.innerHTML = `
         <header class="topbar">
-          <div class="topbar-inner">
-            <div class="brand">
-              <div class="brand-mark">${shuttlecockSvg()}</div>
-              <div>
-                <span class="brand-title">羽球分帳 CourtSplit</span>
-                <span class="brand-sub">場地費均分與揪團廣場</span>
-              </div>
-            </div>
-
-            <nav class="nav-tabs">
-              <button type="button" class="nav-tab ${ui.activeTab === "ledger" ? "active" : ""}" data-tab="ledger">分帳與紀錄</button>
-              <button type="button" class="nav-tab ${ui.activeTab === "plaza" ? "active" : ""}" data-tab="plaza">
-                揪團廣場 ${openLobbyCount > 0 ? `<span class="nav-badge mono">${openLobbyCount}</span>` : ""}
-              </button>
-            </nav>
-
-            <div class="menu-wrap" style="width:auto;" data-menu-root="user-menu">
-              <button type="button" class="user-menu-trigger" data-toggle-menu="user-menu">
-                <span class="user-avatar">${esc(initial)}</span>
-                <span>${esc(user.displayName)}</span>
-                <span style="color:var(--text-muted);font-size:0.7rem;">▼</span>
-              </button>
-              ${ui.openMenuId === "user-menu" ? `
-                <div class="menu-popover align-right" style="min-width:210px;">
-                  <div style="padding:8px 10px;">
-                    <div style="font-weight:700;font-size:0.9rem;">${esc(user.displayName)}</div>
-                    <div class="mono" style="font-size:0.75rem;color:var(--text-muted);">@${esc(user.username)}</div>
-                  </div>
-                  <div class="menu-divider"></div>
-                  <button type="button" class="menu-item ${ui.activeTab === "ledger" ? "selected" : ""}" data-tab="ledger">分帳與紀錄</button>
-                  <button type="button" class="menu-item ${ui.activeTab === "plaza" ? "selected" : ""}" data-tab="plaza">揪團廣場</button>
-                  <div class="menu-divider"></div>
-                  <button type="button" class="menu-item danger" id="logout-btn">登出帳號</button>
-                </div>
-              ` : ""}
+          <div class="brand">
+            <div class="brand-mark">${ICON.shuttle}</div>
+            <div>
+              <span class="brand-title">羽球分帳</span>
+              <span class="brand-sub">CourtSplit</span>
             </div>
           </div>
+          <button type="button" class="user-pill-btn" data-open-user="true">
+            <span class="user-avatar">${esc(initial)}</span>
+            <span>${esc(user.displayName)}</span>
+            ${ICON.chevron}
+          </button>
         </header>
 
-        <main class="container">
-          ${ui.activeTab === "ledger" ? `
-            <section class="stats-grid">
-              <div class="stat-card"><div class="stat-label">累計開團次數</div><div class="stat-value mono">${myMatches.length} 場</div></div>
-              <div class="stat-card"><div class="stat-label">累計場地總支出</div><div class="stat-value mono">NT$ ${totalSpent.toLocaleString()}</div></div>
-              <div class="stat-card"><div class="stat-label">尚待收款總額</div><div class="stat-value mono ${totalUnpaid > 0 ? "warn" : "accent"}">NT$ ${totalUnpaid.toLocaleString()}</div></div>
-              <div class="stat-card"><div class="stat-label">整體收款進度</div><div class="stat-value mono accent">${collectionRate}%</div></div>
-            </section>
+        <main class="main-scroll">${mainHtml}</main>
 
-            <div class="workspace-grid">
-              <section class="panel">
-                <h2 class="panel-title">＋ 新增開團計算</h2>
-                ${ui.formError ? `<div class="alert-error">${esc(ui.formError)}</div>` : ""}
-                <form id="match-form">
-                  <div class="input-row">
-                    <div class="form-group">
-                      <label class="form-label">打球日期</label>
-                      <input id="match-date" class="input" type="date" value="${esc(ui.playDate)}" required />
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">場館名稱</label>
-                      ${renderSelectMenu({ id: "match-venue", value: ui.venue, options: VENUE_OPTIONS, placeholder: "選擇或輸入場館...", allowCustom: true, customPlaceholder: "自訂場館名稱..." })}
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">開團標題（選填）</label>
-                    <input id="match-title" class="input" type="text" placeholder="例如：週三晚間暢打團" value="${esc(ui.title)}" />
-                  </div>
-                  <div class="input-row-3">
-                    <div class="form-group">
-                      <label class="form-label">場地數</label>
-                      <div class="stepper">
-                        <button type="button" class="stepper-btn" data-step-court="-1" ${ui.courtCount <= 1 ? "disabled" : ""}>－</button>
-                        <span class="stepper-value mono">${ui.courtCount} 面</span>
-                        <button type="button" class="stepper-btn" data-step-court="1">＋</button>
-                      </div>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">時數</label>
-                      ${renderSelectMenu({ id: "match-hours", value: ui.hours, options: HOUR_OPTIONS })}
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">總場地費 (NT$)</label>
-                      <input id="match-fee" class="input mono" type="number" min="1" value="${ui.totalCourtFee}" required />
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <span class="form-label">常用場地費快選</span>
-                    <div class="chip-row">
-                      ${FEE_PRESETS.map(p => `<button type="button" class="chip-btn mono ${ui.totalCourtFee === p ? "selected" : ""}" data-fee-preset="${p}">$${p}</button>`).join("")}
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">打球球友名單（已加入 ${ui.players.length} 人）</label>
-                    <div class="player-add-row">
-                      <input id="player-name-input" class="input" type="text" placeholder="輸入球友暱稱後按 Enter" value="${esc(ui.playerInput)}" />
-                      <button type="button" id="add-player-btn" class="btn btn-secondary">加入</button>
-                    </div>
-                    ${frequentPlayers.length > 0 ? `
-                      <div class="chip-row" style="margin-top:8px;">
-                        ${frequentPlayers.map(fp => {
-                          const added = ui.players.includes(fp);
-                          return `<button type="button" class="chip-btn ${added ? "selected" : ""}" data-toggle-fp="${esc(fp)}">${added ? "✓ " : "+ "}${esc(fp)}</button>`;
-                        }).join("")}
-                      </div>
-                    ` : ""}
-                    ${ui.players.length > 0 ? `
-                      <div class="player-tags">
-                        ${ui.players.map(p => `<span class="player-tag">${esc(p)} <button type="button" data-remove-player="${esc(p)}">×</button></span>`).join("")}
-                      </div>
-                    ` : ""}
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">備註（選填）</label>
-                    <input id="match-notes" class="input" type="text" placeholder="例如：第 2、3 號場地" value="${esc(ui.notes)}" />
-                  </div>
-                  <div class="split-preview">
-                    <div>
-                      <div class="split-preview-label">即時均分試算</div>
-                      <div class="split-preview-sub mono">${ui.players.length > 0 ? `$${ui.totalCourtFee.toLocaleString()} ÷ ${ui.players.length} 人` : "請加入球友以計算每人金額"}</div>
-                    </div>
-                    <div class="split-preview-amount mono">NT$ ${roundedPerPerson.toLocaleString()}</div>
-                  </div>
-                  <button type="submit" class="btn btn-primary btn-full">儲存本次開團紀錄</button>
-                </form>
-              </section>
+        <nav class="bottom-nav">
+          <button type="button" class="bnav-btn ${ui.activeTab === "split" ? "active" : ""}" data-tab="split">
+            ${ICON.calc}
+            <span>開團分帳</span>
+          </button>
+          <button type="button" class="bnav-btn ${ui.activeTab === "history" ? "active" : ""}" data-tab="history">
+            ${ICON.history}
+            <span>歷史紀錄</span>
+          </button>
+          <button type="button" class="bnav-btn ${ui.activeTab === "plaza" ? "active" : ""}" data-tab="plaza">
+            ${ICON.plaza}
+            <span>揪團廣場</span>
+            ${openLobbyCount > 0 ? `<span class="bnav-badge mono">${openLobbyCount}</span>` : ""}
+          </button>
+        </nav>
 
-              <section>
-                <div class="history-toolbar">
-                  <div class="filter-tabs">
-                    <button type="button" class="filter-tab ${ui.statusFilter === "all" ? "active" : ""}" data-status-filter="all">全部 (${myMatches.length})</button>
-                    <button type="button" class="filter-tab ${ui.statusFilter === "unpaid" ? "active" : ""}" data-status-filter="unpaid">尚有未收</button>
-                    <button type="button" class="filter-tab ${ui.statusFilter === "settled" ? "active" : ""}" data-status-filter="settled">已結清</button>
-                  </div>
-                  <div style="display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap;">
-                    <div style="width:160px;">
-                      ${renderSelectMenu({ id: "sort-matches", value: ui.sortBy, options: SORT_OPTIONS, compact: true, alignRight: true })}
-                    </div>
-                    <div class="search-box">
-                      <span class="search-icon">🔍</span>
-                      <input id="search-matches-input" class="input" type="search" placeholder="搜尋場館、團名或球友..." value="${esc(ui.searchQuery)}" />
-                    </div>
-                  </div>
-                </div>
-
-                ${filteredMatches.length === 0 ? `
-                  <div class="empty-state"><strong>尚無符合條件的開團紀錄</strong><p>在左側建立一筆新的羽球開團分帳即可開始追蹤。</p></div>
-                ` : `
-                  <div class="match-list">
-                    ${filteredMatches.map(m => {
-                      const paidCount = m.participants.filter(p => p.isPaid).length;
-                      const unpaid = m.participants.filter(p => !p.isPaid).reduce((s, p) => s + p.amountDue, 0);
-                      const pct = m.participants.length > 0 ? Math.round((paidCount / m.participants.length) * 100) : 100;
-                      const perPerson = m.participants[0]?.amountDue || 0;
-                      return `
-                        <article class="match-card">
-                          <div class="match-head">
-                            <div>
-                              <h3 class="match-title">${esc(m.title)}</h3>
-                              <div class="match-meta">
-                                <span>📅 ${esc(m.playDate)}</span>
-                                <span>📍 ${esc(m.venue)}</span>
-                                <span>⏱ ${m.courtCount} 面場 · ${m.hours} hr</span>
-                                <span>👥 ${m.participants.length} 人</span>
-                              </div>
-                            </div>
-                            <div class="match-fee-box">
-                              <div class="match-total mono">NT$ ${m.totalCourtFee.toLocaleString()}</div>
-                              <div class="match-per-person mono">每人 NT$ ${perPerson.toLocaleString()}</div>
-                            </div>
-                          </div>
-                          ${m.notes ? `<p style="margin-top:8px;font-size:0.82rem;color:var(--text-muted);">備註：${esc(m.notes)}</p>` : ""}
-                          <div class="progress-wrap">
-                            <div class="progress-head">
-                              <span>收款進度：${paidCount} / ${m.participants.length} 人已付</span>
-                              <span class="mono">${unpaid > 0 ? `待收 NT$ ${unpaid.toLocaleString()}` : "全數結清"}</span>
-                            </div>
-                            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-                          </div>
-                          <div class="participant-grid">
-                            ${m.participants.map(p => `
-                              <button type="button" class="participant-btn ${p.isPaid ? "paid" : "unpaid"}" data-toggle-paid="${m.id}:${p.id}">
-                                <span class="participant-name">${esc(p.name)}</span>
-                                <span class="participant-status mono">${p.isPaid ? "✓ 已付" : `$${p.amountDue}`}</span>
-                              </button>
-                            `).join("")}
-                          </div>
-                          <div class="match-actions">
-                            <div class="match-actions-left">
-                              <button type="button" class="btn btn-secondary btn-sm" data-copy-match="${m.id}">${ui.copiedId === m.id ? "已複製明細！" : "📋 複製結算明細"}</button>
-                              ${unpaid > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-mark-all="${m.id}">✓ 全部標記已付</button>` : ""}
-                            </div>
-                            <div class="match-actions-right">
-                              <button type="button" class="btn btn-danger-ghost btn-sm" data-delete-match="${m.id}">刪除</button>
-                            </div>
-                          </div>
-                        </article>
-                      `;
-                    }).join("")}
-                  </div>
-                `}
-              </section>
-            </div>
-          ` : `
-            <div class="workspace-grid">
-              <section class="panel">
-                <h2 class="panel-title">🏸 發起新揪團</h2>
-                ${ui.lobbyError ? `<div class="alert-error">${esc(ui.lobbyError)}</div>` : ""}
-                <form id="lobby-form">
-                  <div class="form-group">
-                    <label class="form-label">揪團標題</label>
-                    <input id="lobby-title" class="input" type="text" placeholder="例如：週五晚上信義歡樂雙打（缺3人）" value="${esc(ui.lobbyTitle)}" />
-                  </div>
-                  <div class="input-row">
-                    <div class="form-group">
-                      <label class="form-label">打球日期</label>
-                      <input id="lobby-date" class="input" type="date" value="${esc(ui.lobbyDate)}" required />
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">時段</label>
-                      ${renderSelectMenu({ id: "lobby-time", value: ui.lobbyTime, options: TIME_SLOT_OPTIONS, allowCustom: true, customPlaceholder: "例 20:30 - 22:30" })}
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">場館地點</label>
-                    ${renderSelectMenu({ id: "lobby-venue", value: ui.lobbyVenue, options: VENUE_OPTIONS, placeholder: "選擇或輸入場館...", allowCustom: true, customPlaceholder: "自訂場館名稱..." })}
-                  </div>
-                  <div class="input-row">
-                    <div class="form-group">
-                      <label class="form-label">人數上限</label>
-                      <div class="stepper">
-                        <button type="button" class="stepper-btn" data-step-max="-1" ${ui.lobbyMaxPlayers <= 2 ? "disabled" : ""}>－</button>
-                        <span class="stepper-value mono">${ui.lobbyMaxPlayers} 人</span>
-                        <button type="button" class="stepper-btn" data-step-max="1">＋</button>
-                      </div>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">預估總場地費 (NT$)</label>
-                      <input id="lobby-fee" class="input mono" type="number" min="0" value="${ui.lobbyEstFee}" />
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">程度 / 備註說明</label>
-                    ${renderSelectMenu({ id: "lobby-level", value: ui.lobbyLevel, options: LEVEL_OPTIONS, allowCustom: true, customPlaceholder: "自訂程度說明..." })}
-                  </div>
-                  <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;color:var(--text-secondary);margin-bottom:16px;cursor:pointer;">
-                    <input id="lobby-join-self" type="checkbox" ${ui.lobbyJoinSelf ? "checked" : ""} />
-                    發布時自己也先佔 1 個名額（+1）
-                  </label>
-                  <button type="submit" class="btn btn-primary btn-full">發布到揪團廣場</button>
-                </form>
-              </section>
-
-              <section>
-                <div class="history-toolbar">
-                  <div class="filter-tabs">
-                    <button type="button" class="filter-tab ${ui.lobbyFilter === "all" ? "active" : ""}" data-lobby-filter="all">全部 (${store.lobbies.length})</button>
-                    <button type="button" class="filter-tab ${ui.lobbyFilter === "open" ? "active" : ""}" data-lobby-filter="open">開放報名 (${openLobbyCount})</button>
-                    <button type="button" class="filter-tab ${ui.lobbyFilter === "mine" ? "active" : ""}" data-lobby-filter="mine">我開的 / 已報名</button>
-                  </div>
-                  <div class="search-box">
-                    <span class="search-icon">🔍</span>
-                    <input id="search-lobbies-input" class="input" type="search" placeholder="搜尋場館、標題或團主..." value="${esc(ui.lobbySearch)}" />
-                  </div>
-                </div>
-
-                ${filteredLobbies.length === 0 ? `
-                  <div class="empty-state"><strong>目前沒有符合條件的揪團</strong><p>在左側發起一場新揪團，看看誰有空一起來揮拍！</p></div>
-                ` : `
-                  <div class="match-list">
-                    ${filteredLobbies.map(l => {
-                      const isHost = l.hostUserId === user.id;
-                      const hasJoined = l.signups.some(s => s.userId === user.id);
-                      const count = l.signups.length;
-                      const isFull = count >= l.maxPlayers;
-                      const pct = Math.min(100, Math.round((count / l.maxPlayers) * 100));
-                      const estPer = l.estimatedCourtFee > 0 ? Math.round(l.estimatedCourtFee / Math.max(1, count || l.maxPlayers)) : 0;
-                      const badge = l.status === "converted" ? "已轉入分帳" : l.status === "closed" ? "已關閉報名" : isFull ? "已額滿" : `缺 ${l.maxPlayers - count} 人`;
-                      return `
-                        <article class="match-card">
-                          <div class="match-head">
-                            <div>
-                              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                                <h3 class="match-title">${esc(l.title)}</h3>
-                                <span class="lobby-status-badge ${l.status}">${badge}</span>
-                              </div>
-                              <div class="match-meta">
-                                <span>團主：${esc(l.hostName)}</span>
-                                <span>📅 ${esc(l.playDate)} · ${esc(l.playTime)}</span>
-                                <span>📍 ${esc(l.venue)}</span>
-                              </div>
-                            </div>
-                            ${l.estimatedCourtFee > 0 ? `
-                              <div class="match-fee-box">
-                                <div class="match-total mono">NT$ ${l.estimatedCourtFee.toLocaleString()}</div>
-                                <div class="match-per-person mono">預估每人 NT$ ${estPer.toLocaleString()}</div>
-                              </div>
-                            ` : ""}
-                          </div>
-                          ${l.levelNote ? `<p style="margin-top:8px;font-size:0.82rem;color:var(--text-secondary);">說明：${esc(l.levelNote)}</p>` : ""}
-                          <div class="progress-wrap">
-                            <div class="progress-head"><span>報名人數：${count} / ${l.maxPlayers} 人</span><span class="mono">${pct}%</span></div>
-                            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-                          </div>
-                          <div class="signup-chip-list">
-                            ${l.signups.length === 0 ? `<span style="font-size:0.82rem;color:var(--text-muted);">目前尚未有人報名，搶先 +1 吧！</span>` : l.signups.map(s => `<span class="signup-chip ${s.userId === user.id ? "me" : ""}">${esc(s.playerName)}${s.userId === user.id ? "（我）" : ""}</span>`).join("")}
-                          </div>
-                          <div class="match-actions">
-                            <div class="match-actions-left">
-                              ${(l.status === "open" || hasJoined) ? `
-                                <button type="button" class="btn btn-sm ${hasJoined ? "btn-secondary" : "btn-primary"}" data-join-lobby="${l.id}" ${!hasJoined && isFull ? "disabled" : ""}>
-                                  ${hasJoined ? "× 取消報名" : isFull ? "名額已滿" : "＋ 我要 +1 報名"}
-                                </button>
-                              ` : ""}
-                              ${isHost && l.status !== "converted" ? `<button type="button" class="btn btn-secondary btn-sm" data-convert-lobby="${l.id}">➔ 一鍵轉入分帳</button>` : ""}
-                            </div>
-                            ${isHost ? `
-                              <div class="match-actions-right">
-                                ${l.status !== "converted" ? `<button type="button" class="btn btn-ghost btn-sm" data-toggle-lobby="${l.id}">${l.status === "open" ? "關閉報名" : "重開報名"}</button>` : ""}
-                                <button type="button" class="btn btn-danger-ghost btn-sm" data-delete-lobby="${l.id}">刪除</button>
-                              </div>
-                            ` : ""}
-                          </div>
-                        </article>
-                      `;
-                    }).join("")}
-                  </div>
-                `}
-              </section>
-            </div>
-          `}
-        </main>
+        ${renderBottomSheet()}
       `;
     }
 
     document.addEventListener("click", (e) => {
-      const target = e.target.closest("button, [data-toggle-menu]");
-      if (!target) {
-        if (ui.openMenuId && !e.target.closest("[data-menu-root]")) {
-          ui.openMenuId = null;
-          render();
-        }
+      if (e.target.dataset && e.target.dataset.closeSheet) {
+        ui.activeSheet = null;
+        render();
         return;
       }
+      const closeBtn = e.target.closest("[data-close-sheet]");
+      if (closeBtn && !e.target.closest(".sheet-panel")) {
+        ui.activeSheet = null;
+        render();
+        return;
+      }
+      if (closeBtn && closeBtn.tagName === "BUTTON") {
+        ui.activeSheet = null;
+        render();
+        return;
+      }
+
+      const target = e.target.closest("button, [data-pick-venue], [data-del-venue]");
+      if (!target) return;
 
       if (target.dataset.authMode) {
         ui.authMode = target.dataset.authMode;
@@ -1057,83 +1257,130 @@
         render();
         return;
       }
-
       if (target.id === "demo-login-btn") {
         store.currentUserId = "u_demo";
         saveStore();
         render();
         return;
       }
-
       if (target.id === "logout-btn") {
         store.currentUserId = null;
-        ui.openMenuId = null;
+        ui.activeSheet = null;
         saveStore();
         render();
         return;
       }
-
+      if (target.dataset.openUser) {
+        ui.activeSheet = { type: "user" };
+        render();
+        return;
+      }
       if (target.dataset.tab) {
         ui.activeTab = target.dataset.tab;
-        ui.openMenuId = null;
+        window.scrollTo({ top: 0 });
         render();
         return;
       }
 
-      if (target.dataset.toggleMenu) {
-        const id = target.dataset.toggleMenu;
-        ui.openMenuId = ui.openMenuId === id ? null : id;
+      // Open Custom Date Picker Sheet
+      if (target.dataset.openDate) {
+        const t = target.dataset.openDate;
+        const val = t === "match" ? ui.playDate : ui.lobbyDate;
+        const [y, m] = val.split("-").map(Number);
+        ui.activeSheet = { type: "date", target: t, year: y, month: m - 1 };
+        render();
+        return;
+      }
+      if (target.dataset.calNav && ui.activeSheet?.type === "date") {
+        const dt = new Date(ui.activeSheet.year, ui.activeSheet.month + Number(target.dataset.calNav), 1);
+        ui.activeSheet.year = dt.getFullYear();
+        ui.activeSheet.month = dt.getMonth();
+        render();
+        return;
+      }
+      if (target.dataset.pickDate && ui.activeSheet?.type === "date") {
+        if (ui.activeSheet.target === "match") ui.playDate = target.dataset.pickDate;
+        else ui.lobbyDate = target.dataset.pickDate;
+        ui.activeSheet = null;
         render();
         return;
       }
 
-      if (target.dataset.selectMenu) {
-        const id = target.dataset.selectMenu;
+      // Open Custom Select Sheet
+      if (target.dataset.openSelect) {
+        const id = target.dataset.openSelect;
+        if (id === "match-hours") {
+          ui.activeSheet = { type: "select", id, title: "選擇打球時數", options: HOUR_OPTIONS, currentValue: ui.hours };
+        } else if (id === "sort-matches") {
+          ui.activeSheet = { type: "select", id, title: "選擇排序方式", options: SORT_OPTIONS, currentValue: ui.sortBy };
+        } else if (id === "lobby-time") {
+          ui.activeSheet = { type: "select", id, title: "選擇打球時段", options: TIME_SLOT_OPTIONS, currentValue: ui.lobbyTime, allowCustom: true, customPlaceholder: "例 20:30 - 22:30" };
+        } else if (id === "lobby-level") {
+          ui.activeSheet = { type: "select", id, title: "選擇程度說明", options: LEVEL_OPTIONS, currentValue: ui.lobbyLevel, allowCustom: true, customPlaceholder: "自訂程度說明..." };
+        }
+        render();
+        return;
+      }
+      if (target.dataset.sheetSelect) {
+        const id = target.dataset.sheetSelect;
         const val = target.dataset.value;
-        if (id === "match-venue") ui.venue = val;
         if (id === "match-hours") ui.hours = val;
         if (id === "sort-matches") ui.sortBy = val;
         if (id === "lobby-time") ui.lobbyTime = val;
-        if (id === "lobby-venue") ui.lobbyVenue = val;
         if (id === "lobby-level") ui.lobbyLevel = val;
-        ui.openMenuId = null;
+        ui.activeSheet = null;
         render();
         return;
       }
-
-      if (target.dataset.applyCustom) {
-        const id = target.dataset.applyCustom;
-        const inp = document.getElementById("custom-input-" + id);
+      if (target.dataset.sheetCustomApply) {
+        const id = target.dataset.sheetCustomApply;
+        const inp = document.getElementById("sheet-custom-input");
         const val = inp ? inp.value.trim() : "";
         if (val) {
-          if (id === "match-venue") ui.venue = val;
           if (id === "lobby-time") ui.lobbyTime = val;
-          if (id === "lobby-venue") ui.lobbyVenue = val;
           if (id === "lobby-level") ui.lobbyLevel = val;
-          ui.openMenuId = null;
+          ui.activeSheet = null;
           render();
         }
         return;
       }
 
+      // Saved venues
+      if (target.dataset.pickVenue) {
+        ui.venue = target.dataset.pickVenue;
+        render();
+        return;
+      }
+      if (target.dataset.delVenue) {
+        const user = currentUser();
+        if (user) removeSavedVenue(user.id, target.dataset.delVenue);
+        render();
+        return;
+      }
+      if (target.dataset.pickLobbyVenue) {
+        ui.lobbyVenue = target.dataset.pickLobbyVenue;
+        render();
+        return;
+      }
+
+      // Steppers & Presets
       if (target.dataset.stepCourt) {
         ui.courtCount = Math.max(1, Math.min(20, ui.courtCount + Number(target.dataset.stepCourt)));
         render();
         return;
       }
-
       if (target.dataset.stepMax) {
         ui.lobbyMaxPlayers = Math.max(2, Math.min(32, ui.lobbyMaxPlayers + Number(target.dataset.stepMax)));
         render();
         return;
       }
-
       if (target.dataset.feePreset) {
         ui.totalCourtFee = Number(target.dataset.feePreset);
         render();
         return;
       }
 
+      // Players
       if (target.id === "add-player-btn") {
         const name = ui.playerInput.trim();
         if (name && !ui.players.includes(name)) ui.players.push(name);
@@ -1142,33 +1389,21 @@
         render();
         return;
       }
-
       if (target.dataset.toggleFp) {
         const name = target.dataset.toggleFp;
         ui.players = ui.players.includes(name) ? ui.players.filter(p => p !== name) : [...ui.players, name];
         render();
         return;
       }
-
       if (target.dataset.removePlayer) {
-        const name = target.dataset.removePlayer;
-        ui.players = ui.players.filter(p => p !== name);
+        ui.players = ui.players.filter(p => p !== target.dataset.removePlayer);
         render();
         return;
       }
 
-      if (target.dataset.statusFilter) {
-        ui.statusFilter = target.dataset.statusFilter;
-        render();
-        return;
-      }
-
-      if (target.dataset.lobbyFilter) {
-        ui.lobbyFilter = target.dataset.lobbyFilter;
-        render();
-        return;
-      }
-
+      // History actions
+      if (target.dataset.statusFilter) { ui.statusFilter = target.dataset.statusFilter; render(); return; }
+      if (target.dataset.lobbyFilter) { ui.lobbyFilter = target.dataset.lobbyFilter; render(); return; }
       if (target.dataset.togglePaid) {
         const [mid, pid] = target.dataset.togglePaid.split(":");
         const m = store.matches.find(x => x.id === mid);
@@ -1176,30 +1411,27 @@
         if (p) { p.isPaid = !p.isPaid; saveStore(); render(); }
         return;
       }
-
       if (target.dataset.markAll) {
         const m = store.matches.find(x => x.id === target.dataset.markAll);
         if (m) { m.participants.forEach(p => p.isPaid = true); saveStore(); render(); }
         return;
       }
-
       if (target.dataset.deleteMatch) {
         store.matches = store.matches.filter(x => x.id !== target.dataset.deleteMatch);
         saveStore();
         render();
         return;
       }
-
       if (target.dataset.copyMatch) {
         const m = store.matches.find(x => x.id === target.dataset.copyMatch);
         if (m && navigator.clipboard) {
           const per = m.participants[0]?.amountDue || 0;
           const lines = [
-            `🏸 ${m.title} (${m.playDate})`,
-            `📍 場館：${m.venue}（${m.courtCount}面場 / ${m.hours}小時）`,
-            `💰 總場地費：$${m.totalCourtFee} ÷ ${m.participants.length}人 = 每人 $${per}`,
+            `[羽球分帳] ${m.title} (${m.playDate})`,
+            `場館：${m.venue}（${m.courtCount}面場 / ${m.hours}小時）`,
+            `總場地費：$${m.totalCourtFee} / ${m.participants.length}人 = 每人 $${per}`,
             "",
-            ...m.participants.map(p => `${p.isPaid ? "✅" : "⏳"} ${p.name}：$${p.amountDue}${p.isPaid ? "（已付）" : "（未付）"}`)
+            ...m.participants.map(p => `- ${p.name}：$${p.amountDue}（${p.isPaid ? "已付" : "未付"}）`)
           ];
           navigator.clipboard.writeText(lines.join("\n"));
           ui.copiedId = m.id;
@@ -1209,34 +1441,34 @@
         return;
       }
 
+      // Plaza actions
+      if (target.id === "toggle-lobby-form") {
+        ui.lobbyShowForm = !ui.lobbyShowForm;
+        render();
+        return;
+      }
       if (target.dataset.joinLobby) {
         const user = currentUser();
         const l = store.lobbies.find(x => x.id === target.dataset.joinLobby);
         if (!l || !user) return;
         const idx = l.signups.findIndex(s => s.userId === user.id);
-        if (idx >= 0) {
-          l.signups.splice(idx, 1);
-        } else if (l.status === "open" && l.signups.length < l.maxPlayers) {
-          l.signups.push({ userId: user.id, playerName: user.displayName });
-        }
+        if (idx >= 0) l.signups.splice(idx, 1);
+        else if (l.status === "open" && l.signups.length < l.maxPlayers) l.signups.push({ userId: user.id, playerName: user.displayName });
         saveStore();
         render();
         return;
       }
-
       if (target.dataset.toggleLobby) {
         const l = store.lobbies.find(x => x.id === target.dataset.toggleLobby);
         if (l) { l.status = l.status === "open" ? "closed" : "open"; saveStore(); render(); }
         return;
       }
-
       if (target.dataset.deleteLobby) {
         store.lobbies = store.lobbies.filter(x => x.id !== target.dataset.deleteLobby);
         saveStore();
         render();
         return;
       }
-
       if (target.dataset.convertLobby) {
         const user = currentUser();
         const l = store.lobbies.find(x => x.id === target.dataset.convertLobby);
@@ -1250,7 +1482,7 @@
           participants: l.signups.map(s => ({ id: uid(), name: s.playerName, amountDue: per, isPaid: false }))
         });
         l.status = "converted";
-        ui.activeTab = "ledger";
+        ui.activeTab = "history";
         saveStore();
         render();
       }
@@ -1258,22 +1490,21 @@
 
     document.addEventListener("input", (e) => {
       const t = e.target;
-      if (t.id === "match-date") ui.playDate = t.value;
+      if (t.id === "match-venue-input") ui.venue = t.value;
       if (t.id === "match-title") ui.title = t.value;
       if (t.id === "match-fee") { ui.totalCourtFee = Math.max(0, Number(t.value) || 0); render(); }
-      if (t.id === "match-notes") ui.notes = t.value;
       if (t.id === "player-name-input") ui.playerInput = t.value;
       if (t.id === "search-matches-input") { ui.searchQuery = t.value; render(); }
       if (t.id === "lobby-title") ui.lobbyTitle = t.value;
-      if (t.id === "lobby-date") ui.lobbyDate = t.value;
+      if (t.id === "lobby-venue-input") ui.lobbyVenue = t.value;
       if (t.id === "lobby-fee") ui.lobbyEstFee = Math.max(0, Number(t.value) || 0);
       if (t.id === "lobby-join-self") ui.lobbyJoinSelf = t.checked;
       if (t.id === "search-lobbies-input") { ui.lobbySearch = t.value; render(); }
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && ui.openMenuId) {
-        ui.openMenuId = null;
+      if (e.key === "Escape" && ui.activeSheet) {
+        ui.activeSheet = null;
         render();
       }
       if (e.key === "Enter" && e.target.id === "player-name-input") {
@@ -1312,36 +1543,40 @@
 
       if (e.target.id === "match-form") {
         const user = currentUser();
-        if (!ui.venue && !ui.title.trim()) { ui.formError = "請選擇場館或輸入開團標題"; render(); return; }
+        const cleanVenue = ui.venue.trim();
+        if (!cleanVenue && !ui.title.trim()) { ui.formError = "請輸入場館名稱或開團標題"; render(); return; }
         if (ui.totalCourtFee <= 0) { ui.formError = "總場地費需大於 0"; render(); return; }
         if (ui.players.length === 0) { ui.formError = "請至少加入 1 位球友"; render(); return; }
+        if (cleanVenue) rememberVenue(user.id, cleanVenue);
         const per = Math.round(ui.totalCourtFee / ui.players.length);
         store.matches.unshift({
           id: uid(), userId: user.id,
-          title: ui.title.trim() || `${ui.venue} 羽球團`,
-          playDate: ui.playDate, venue: ui.venue || ui.title.trim(),
+          title: ui.title.trim() || `${cleanVenue} 羽球團`,
+          playDate: ui.playDate, venue: cleanVenue || ui.title.trim(),
           courtCount: ui.courtCount, hours: ui.hours, totalCourtFee: ui.totalCourtFee,
-          notes: ui.notes.trim(),
+          notes: "",
           participants: ui.players.map(n => ({ id: uid(), name: n, amountDue: per, isPaid: false }))
         });
-        ui.title = ""; ui.notes = ""; ui.players = []; ui.formError = "";
+        ui.title = ""; ui.players = []; ui.formError = ""; ui.activeTab = "history";
         saveStore();
         render();
       }
 
       if (e.target.id === "lobby-form") {
         const user = currentUser();
-        if (!ui.lobbyVenue && !ui.lobbyTitle.trim()) { ui.lobbyError = "請選擇場館或輸入揪團標題"; render(); return; }
+        const cleanVenue = ui.lobbyVenue.trim();
+        if (!cleanVenue && !ui.lobbyTitle.trim()) { ui.lobbyError = "請輸入場館地點或揪團標題"; render(); return; }
+        if (cleanVenue) rememberVenue(user.id, cleanVenue);
         store.lobbies.unshift({
           id: uid(), hostUserId: user.id, hostName: user.displayName,
-          title: ui.lobbyTitle.trim() || `${ui.lobbyVenue} 揪打羽球`,
+          title: ui.lobbyTitle.trim() || `${cleanVenue} 揪打羽球`,
           playDate: ui.lobbyDate, playTime: ui.lobbyTime,
-          venue: ui.lobbyVenue || ui.lobbyTitle.trim(),
+          venue: cleanVenue || ui.lobbyTitle.trim(),
           levelNote: ui.lobbyLevel, maxPlayers: ui.lobbyMaxPlayers,
           estimatedCourtFee: ui.lobbyEstFee, status: "open",
           signups: ui.lobbyJoinSelf ? [{ userId: user.id, playerName: user.displayName }] : []
         });
-        ui.lobbyTitle = ""; ui.lobbyError = "";
+        ui.lobbyTitle = ""; ui.lobbyError = ""; ui.lobbyShowForm = false;
         saveStore();
         render();
       }
